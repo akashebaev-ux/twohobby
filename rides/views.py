@@ -306,6 +306,27 @@ def request_ride(request, pk):
 
                 ride_request.save()
 
+                # The client search already saved an open
+                # request for this trip; it is replaced by
+                # this ride-specific one.
+                open_request_id = request.POST.get(
+                    "open_request",
+                    "",
+                )
+
+                RideRequest.objects.filter(
+                    pk=(
+                        int(open_request_id)
+                        if open_request_id.isdigit()
+                        else None
+                    ),
+                    passenger=request.user,
+                    ride__isnull=True,
+                    status=RideRequest.STATUS_PENDING,
+                ).update(
+                    status=RideRequest.STATUS_CANCELLED,
+                )
+
                 messages.success(
                     request,
                     "Your ride request has been sent.",
@@ -351,6 +372,10 @@ def request_ride(request, pk):
         {
             "form": form,
             "ride": ride,
+            "open_request": request.POST.get(
+                "open_request",
+                request.GET.get("open_request", ""),
+            ),
         },
     )
 
@@ -671,6 +696,7 @@ def client_ride_list(request):
                             ),
                             "seats_requested": seats_requested,
                             "offered_price": offered_price,
+                            "open_request": submitted_request.pk,
                         }
                     )
                 )

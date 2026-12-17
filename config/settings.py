@@ -28,7 +28,12 @@ TEMPLATES_DIR = os.path.join(BASE_DIR, 'templates')
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.environ.get("SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# Debug is off on Heroku (which sets DYNO) and on locally, unless the
+# DEBUG environment variable says otherwise.
+DEBUG = os.environ.get(
+    "DEBUG",
+    "False" if "DYNO" in os.environ else "True",
+).lower() in ("1", "true", "yes")
 
 ALLOWED_HOSTS = ['.herokuapp.com', '127.0.0.1', 'localhost']
 
@@ -253,6 +258,9 @@ if "test" in sys.argv:
     }
 
 
-GEOCODING_USER_AGENT = (
-    "TwoHobby/1.0 (akashebaev@email.com)"
+# Nominatim asks clients to identify themselves; set a contact
+# address in the environment if you want to include one.
+GEOCODING_USER_AGENT = os.environ.get(
+    "GEOCODING_USER_AGENT",
+    "TwoHobby/1.0 (RideBody ride sharing)",
 )

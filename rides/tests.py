@@ -586,6 +586,84 @@ class RideFormGeocodingTests(TestCase):
         self.assertIsNone(form.save(commit=False).start_latitude)
 
 
+class ClientSearchRequestTests(TestCase):
+    def setUp(self):
+        from matches.models import Swipe
+
+        self.driver = make_user("driver")
+        self.passenger = make_user("passenger")
+
+        for a, b in (
+            (self.driver, self.passenger),
+            (self.passenger, self.driver),
+        ):
+            Swipe.objects.create(from_user=a, to_user=b, action="like")
+
+        self.ride = Ride.objects.create(
+            driver=self.driver,
+            start_name="Abay",
+            destination_name="Dostyk",
+            departure_time=timezone.now() + timedelta(days=1),
+            available_seats=3,
+        )
+        self.client.force_login(self.passenger)
+
+    def test_choosing_a_driver_replaces_the_saved_search_request(self):
+        departure = timezone.localtime(self.ride.departure_time)
+        self.client.post(
+            reverse("rides:client_ride_list"),
+            {
+                "start_name": "Abay",
+                "destination_name": "Dostyk",
+                "preferred_date": departure.date().isoformat(),
+                "preferred_time": departure.strftime("%H:%M"),
+                "seats_requested": 1,
+                "offered_price": "1500",
+            },
+        )
+        search_request = RideRequest.objects.get(ride__isnull=True)
+
+        response = self.client.post(
+            reverse("rides:request_ride", kwargs={"pk": self.ride.pk}),
+            {
+                "pickup_point": "Abay",
+                "dropoff_point": "Dostyk",
+                "seats_requested": 1,
+                "offered_price": "1500",
+                "trip_type": "single",
+                "open_request": str(search_request.pk),
+            },
+        )
+
+        self.assertEqual(response.status_code, 302)
+        search_request.refresh_from_db()
+        self.assertEqual(
+            search_request.status,
+            RideRequest.STATUS_CANCELLED,
+        )
+        self.assertEqual(
+            RideRequest.objects.filter(
+                status=RideRequest.STATUS_PENDING,
+            ).count(),
+            1,
+        )
+
+    def test_bad_open_request_value_is_ignored(self):
+        response = self.client.post(
+            reverse("rides:request_ride", kwargs={"pk": self.ride.pk}),
+            {
+                "pickup_point": "Abay",
+                "dropoff_point": "Dostyk",
+                "seats_requested": 1,
+                "offered_price": "1500",
+                "trip_type": "single",
+                "open_request": "not-a-number",
+            },
+        )
+
+        self.assertEqual(response.status_code, 302)
+
+
 class LiveMapConsumerTests(TransactionTestCase):
     def setUp(self):
         self.viewer = make_user("viewer")

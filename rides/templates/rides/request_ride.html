@@ -17,6 +17,14 @@
     <form method="POST">
         {% csrf_token %}
 
+        {% if open_request %}
+            <input
+                type="hidden"
+                name="open_request"
+                value="{{ open_request }}"
+            >
+        {% endif %}
+
         {{ form.as_p }}
 
         <button type="submit">
