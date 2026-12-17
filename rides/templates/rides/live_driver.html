@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    Drive now
+{% endblock %}
+
+{% block extra_css %}
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+    <link
+        rel="stylesheet"
+        href="{% static 'css/live-map.css' %}?v=1"
+    >
+{% endblock %}
+
+{% block filter_button %}{% endblock %}
+
+{% block content %}
+<section class="live-map-page" aria-label="Live driver map">
+    {% csrf_token %}
+
+    <div
+        id="live-map"
+        data-tile-url="{{ ride_map_tile_url|default:'' }}"
+        data-tile-attribution="{{ ride_map_tile_attribution|default:'' }}"
+    ></div>
+
+    <div class="live-top-row">
+        <a
+            href="{% url 'rides:ride_home' %}"
+            class="live-back-btn"
+            aria-label="Back to RideBody"
+        >
+            ←
+        </a>
+
+        <span
+            id="live-connection"
+            class="live-chip"
+            role="status"
+        >
+            <span class="live-dot" aria-hidden="true"></span>
+            <span data-chip-text>Offline</span>
+        </span>
+    </div>
+
+    <button
+        id="live-locate"
+        type="button"
+        class="live-locate-btn"
+        style="top: 120px;"
+        aria-label="Center on my car"
+        title="Center on my car"
+    >
+        ◎
+    </button>
+
+    <p id="live-map-hint" class="live-map-hint" hidden></p>
+
+    <section
+        id="live-sheet"
+        class="live-sheet"
+        aria-label="Driver panel"
+    >
+        <button
+            type="button"
+            class="live-sheet-handle"
+            aria-label="Show or hide the driver panel"
+            aria-expanded="true"
+        >
+            <span></span>
+        </button>
+
+        <div class="live-sheet-body">
+            <!-- Offline: car details -->
+            <form
+                id="live-online-form"
+                class="live-panel"
+                novalidate
+            >
+                <h2>Ready to drive?</h2>
+
+                <p class="live-muted">
+                    Go online to share your car on the map
+                    and see client bids around you.
+                </p>
+
+                <div class="live-fields">
+                    <div class="live-field">
+                        <label for="live-car-brand">Car brand</label>
+                        <input
+                            id="live-car-brand"
+                            name="car_brand"
+                            type="text"
+                            maxlength="100"
+                            value="{{ presence.car_brand }}"
+                            placeholder="Toyota"
+                        >
+                    </div>
+
+                    <div class="live-field">
+                        <label for="live-car-model">Model</label>
+                        <input
+                            id="live-car-model"
+                            name="car_model"
+                            type="text"
+                            maxlength="100"
+                            value="{{ presence.car_model }}"
+                            placeholder="Camry"
+                        >
+                    </div>
+
+                    <div class="live-field">
+                        <label for="live-car-seats">Seats for clients</label>
+                        <input
+                            id="live-car-seats"
+                            name="seats"
+                            type="number"
+                            min="1"
+                            max="8"
+                            value="{{ presence.seats }}"
+                            inputmode="numeric"
+                        >
+                    </div>
+                </div>
+
+                <p id="live-online-error" class="live-error" role="alert"></p>
+            </form>
+
+            <!-- Online -->
+            <div id="live-online-panel" class="live-panel" hidden>
+                <div id="live-trip" hidden></div>
+
+                <div class="live-list-header">
+                    <h2>
+                        Client bids
+                        <span class="live-muted" id="live-bid-count"></span>
+                    </h2>
+
+                    <label class="live-select-all">
+                        <input id="live-select-all" type="checkbox">
+                        Select all
+                    </label>
+                </div>
+
+                <ul
+                    id="live-bid-list"
+                    class="live-bid-list"
+                    aria-live="polite"
+                ></ul>
+
+                <button
+                    id="live-go-offline"
+                    type="button"
+                    class="live-secondary-btn"
+                >
+                    Go offline
+                </button>
+            </div>
+        </div>
+
+        <div id="live-online-footer" class="live-sheet-footer">
+            <button
+                id="live-go-online"
+                type="submit"
+                form="live-online-form"
+                class="live-primary-btn"
+            >
+                Go online
+            </button>
+        </div>
+
+        <div id="live-pick-footer" class="live-sheet-footer" hidden>
+            <button
+                id="live-pick"
+                type="button"
+                class="live-primary-btn"
+                disabled
+            >
+                Select clients on the map
+            </button>
+
+            <p id="live-pick-error" class="live-error" role="alert"></p>
+        </div>
+    </section>
+</section>
+
+{{ config|json_script:"live-config" }}
+{% endblock %}
+
+{% block extra_js %}
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    ></script>
+
+    <script
+        src="{% static 'js/live-map-core.js' %}?v=1"
+    ></script>
+
+    <script
+        src="{% static 'js/live-driver.js' %}?v=1"
+    ></script>
+{% endblock %}

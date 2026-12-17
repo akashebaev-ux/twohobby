@@ -1,0 +1,292 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    Order a ride
+{% endblock %}
+
+{% block extra_css %}
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+    <link
+        rel="stylesheet"
+        href="{% static 'css/live-map.css' %}?v=1"
+    >
+{% endblock %}
+
+{% block filter_button %}{% endblock %}
+
+{% block content %}
+<section class="live-map-page" aria-label="Live ride map">
+    {% csrf_token %}
+
+    <div
+        id="live-map"
+        data-tile-url="{{ ride_map_tile_url|default:'' }}"
+        data-tile-attribution="{{ ride_map_tile_attribution|default:'' }}"
+    ></div>
+
+    <div class="live-top-row">
+        <a
+            href="{% url 'rides:ride_home' %}"
+            class="live-back-btn"
+            aria-label="Back to RideBody"
+        >
+            ←
+        </a>
+
+        <span
+            id="live-connection"
+            class="live-chip"
+            role="status"
+        >
+            <span class="live-dot" aria-hidden="true"></span>
+            <span data-chip-text>Connecting…</span>
+        </span>
+    </div>
+
+    <button
+        id="live-locate"
+        type="button"
+        class="live-locate-btn"
+        style="top: 120px;"
+        aria-label="Use my location as pickup"
+        title="Use my location as pickup"
+    >
+        ◎
+    </button>
+
+    <p id="live-map-hint" class="live-map-hint" hidden></p>
+
+    <section
+        id="live-sheet"
+        class="live-sheet"
+        aria-label="Ride order"
+    >
+        <button
+            type="button"
+            class="live-sheet-handle"
+            aria-label="Show or hide the order panel"
+            aria-expanded="true"
+        >
+            <span></span>
+        </button>
+
+        <div class="live-sheet-body">
+            {% for trip in current_trips %}
+                <div class="live-current-trip">
+                    <p>
+                        <strong>
+                            {{ trip.ride.driver.profile.display_name|default:trip.ride.driver.username }}
+                        </strong>
+                        is picking you up at
+                        {{ trip.pickup_point }}
+                    </p>
+
+                    <a
+                        href="{% url 'rides:ride_tracking' trip.pk %}"
+                        class="live-inline-btn"
+                    >
+                        Track
+                    </a>
+                </div>
+            {% endfor %}
+
+            <!-- Compose a bid -->
+            <form
+                id="live-bid-form"
+                class="live-panel"
+                novalidate
+            >
+                <h2>Where to?</h2>
+
+                <div class="live-route-box">
+                    <div
+                        class="live-route-row is-active"
+                        data-point="pickup"
+                    >
+                        <span class="live-route-dot" aria-hidden="true"></span>
+
+                        <input
+                            id="live-pickup-name"
+                            name="pickup_name"
+                            type="text"
+                            maxlength="255"
+                            placeholder="Pickup: tap the map or type"
+                            autocomplete="off"
+                            aria-label="Pickup point"
+                        >
+
+                        <button
+                            type="button"
+                            class="live-pin-btn"
+                            data-pin="pickup"
+                        >
+                            On map
+                        </button>
+                    </div>
+
+                    <div
+                        class="live-route-row"
+                        data-point="dropoff"
+                    >
+                        <span
+                            class="live-route-dot live-route-dot--dropoff"
+                            aria-hidden="true"
+                        ></span>
+
+                        <input
+                            id="live-dropoff-name"
+                            name="dropoff_name"
+                            type="text"
+                            maxlength="255"
+                            placeholder="Destination: tap the map or type"
+                            autocomplete="off"
+                            aria-label="Destination"
+                        >
+
+                        <button
+                            type="button"
+                            class="live-pin-btn"
+                            data-pin="dropoff"
+                        >
+                            On map
+                        </button>
+                    </div>
+                </div>
+
+                <div class="live-fields">
+                    <div class="live-field">
+                        <label for="live-seats">Passengers</label>
+                        <input
+                            id="live-seats"
+                            name="seats_requested"
+                            type="number"
+                            min="1"
+                            max="8"
+                            value="1"
+                            inputmode="numeric"
+                        >
+                    </div>
+
+                    <div class="live-field">
+                        <label for="live-price">Your offer</label>
+                        <div class="live-price-input">
+                            <input
+                                id="live-price"
+                                name="offered_price"
+                                type="number"
+                                min="1"
+                                step="100"
+                                placeholder="1500"
+                                inputmode="numeric"
+                            >
+                            <span aria-hidden="true">₸</span>
+                        </div>
+                    </div>
+
+                    <div class="live-field live-field--wide">
+                        <label for="live-message">Note for the driver</label>
+                        <input
+                            id="live-message"
+                            name="message"
+                            type="text"
+                            maxlength="500"
+                            placeholder="Optional, e.g. entrance 2"
+                        >
+                    </div>
+                </div>
+
+                <p id="live-bid-error" class="live-error" role="alert"></p>
+            </form>
+
+            <!-- Waiting for a driver -->
+            <div id="live-waiting" class="live-panel" hidden>
+                <div class="live-searching">
+                    <span class="live-pulse" aria-hidden="true"></span>
+
+                    <div>
+                        <h2>Looking for a driver</h2>
+                        <p class="live-muted">
+                            Drivers nearby can see your offer
+                            and pick you up.
+                        </p>
+                    </div>
+                </div>
+
+                <p class="live-muted" id="live-waiting-route"></p>
+
+                <div class="live-summary-grid">
+                    <div>
+                        <strong id="live-waiting-price">–</strong>
+                        <span>Your offer</span>
+                    </div>
+                    <div>
+                        <strong id="live-waiting-seats">–</strong>
+                        <span>Passengers</span>
+                    </div>
+                    <div>
+                        <strong id="live-waiting-cars">0</strong>
+                        <span>Cars nearby</span>
+                    </div>
+                </div>
+
+                <button
+                    id="live-cancel-bid"
+                    type="button"
+                    class="live-secondary-btn"
+                >
+                    Cancel my bid
+                </button>
+
+                <p id="live-cancel-error" class="live-error" role="alert"></p>
+            </div>
+
+            <!-- A driver picked the bid -->
+            <div id="live-accepted" class="live-panel" hidden>
+                <h2>Your driver is on the way</h2>
+                <p class="live-muted" id="live-accepted-text"></p>
+            </div>
+        </div>
+
+        <div id="live-bid-footer" class="live-sheet-footer">
+            <button
+                id="live-submit-bid"
+                type="submit"
+                form="live-bid-form"
+                class="live-primary-btn"
+            >
+                Offer your price
+            </button>
+        </div>
+
+        <div id="live-accepted-footer" class="live-sheet-footer" hidden>
+            <a
+                id="live-track-link"
+                href="#"
+                class="live-primary-btn live-link-btn"
+            >
+                Track my driver
+            </a>
+        </div>
+    </section>
+</section>
+
+{{ config|json_script:"live-config" }}
+{% endblock %}
+
+{% block extra_js %}
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    ></script>
+
+    <script
+        src="{% static 'js/live-map-core.js' %}?v=1"
+    ></script>
+
+    <script
+        src="{% static 'js/live-client.js' %}?v=1"
+    ></script>
+{% endblock %}

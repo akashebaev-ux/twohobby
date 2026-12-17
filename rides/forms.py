@@ -1,10 +1,22 @@
+from decimal import ROUND_HALF_UP, Decimal
+
 from django import forms
 
+from .geocoding import (
+    GeocodingError,
+    GeocodingUnavailable,
+    geocode_location,
+    is_inside_almaty,
+    reverse_geocode,
+)
 from .models import (
     Ride,
     RideRequest,
     TRIP_RECURRING,
 )
+
+COORDINATE_STEP = Decimal("0.000001")
+MAX_LIVE_SEATS = 8
 
 CAR_MODELS = {
     "Toyota": [
@@ -358,10 +370,60 @@ class RideForm(forms.ModelForm):
                 ),
             )
 
+        self.geocoded = {}
+        self.geocoding_unavailable = False
+
+        self._geocode_field(
+            "start_name",
+            "start_latitude",
+        )
+        self._geocode_field(
+            "destination_name",
+            "destination_latitude",
+        )
+
         return cleaned_data
+
+    def _geocode_field(self, field_name, latitude_attr):
+        """
+        Look up map coordinates for a place name so
+        the ride can be drawn on the maps. A ride is
+        still saved if the geocoding service is down.
+        """
+
+        name = (self.cleaned_data.get(field_name) or "").strip()
+
+        if not name:
+            return
+
+        already_located = (
+            self.instance.pk
+            and field_name not in self.changed_data
+            and getattr(self.instance, latitude_attr) is not None
+        )
+
+        if already_located:
+            return
+
+        try:
+            self.geocoded[field_name] = geocode_location(name)
+        except GeocodingUnavailable:
+            self.geocoding_unavailable = True
+            self.geocoded[field_name] = (None, None)
+        except GeocodingError as exc:
+            self.add_error(field_name, str(exc))
 
     def save(self, commit=True):
         ride = super().save(commit=False)
+
+        for field_name, prefix in (
+            ("start_name", "start"),
+            ("destination_name", "destination"),
+        ):
+            if field_name in getattr(self, "geocoded", {}):
+                latitude, longitude = self.geocoded[field_name]
+                setattr(ride, f"{prefix}_latitude", latitude)
+                setattr(ride, f"{prefix}_longitude", longitude)
 
         recurring_days = self.cleaned_data.get(
             "recurring_days",
@@ -533,3 +595,166 @@ class RideRequestForm(forms.ModelForm):
             bid.save()
 
         return bid
+
+
+def to_coordinate(value):
+    return Decimal(str(value)).quantize(
+        COORDINATE_STEP,
+        rounding=ROUND_HALF_UP,
+    )
+
+
+class LiveBidForm(forms.Form):
+    """
+    An instant ride bid posted from the live map.
+
+    Each point can be a map pin (coordinates, with an
+    optional name) or a typed address that is
+    geocoded on the server.
+    """
+
+    pickup_name = forms.CharField(
+        max_length=255,
+        required=False,
+    )
+    pickup_lat = forms.FloatField(required=False)
+    pickup_lng = forms.FloatField(required=False)
+
+    dropoff_name = forms.CharField(
+        max_length=255,
+        required=False,
+    )
+    dropoff_lat = forms.FloatField(required=False)
+    dropoff_lng = forms.FloatField(required=False)
+
+    seats_requested = forms.IntegerField(
+        min_value=1,
+        max_value=MAX_LIVE_SEATS,
+        initial=1,
+    )
+
+    offered_price = forms.DecimalField(
+        min_value=1,
+        max_digits=8,
+        decimal_places=2,
+    )
+
+    message = forms.CharField(
+        max_length=500,
+        required=False,
+    )
+
+    def clean(self):
+        cleaned_data = super().clean()
+
+        for prefix, label in (
+            ("pickup", "pickup point"),
+            ("dropoff", "destination"),
+        ):
+            self._resolve_point(prefix, label)
+
+        if self.errors:
+            return cleaned_data
+
+        same_place = (
+            cleaned_data["pickup_lat"]
+            == cleaned_data["dropoff_lat"]
+            and cleaned_data["pickup_lng"]
+            == cleaned_data["dropoff_lng"]
+        )
+
+        if same_place:
+            self.add_error(
+                "dropoff_name",
+                "Pickup and destination must be different.",
+            )
+
+        return cleaned_data
+
+    def _resolve_point(self, prefix, label):
+        data = self.cleaned_data
+        name_field = f"{prefix}_name"
+        name = (data.get(name_field) or "").strip()
+        latitude = data.get(f"{prefix}_lat")
+        longitude = data.get(f"{prefix}_lng")
+
+        if latitude is not None and longitude is not None:
+            latitude = to_coordinate(latitude)
+            longitude = to_coordinate(longitude)
+
+            if not is_inside_almaty(latitude, longitude):
+                self.add_error(
+                    name_field,
+                    f"The {label} must be inside Almaty.",
+                )
+                return
+
+            if not name:
+                name = (
+                    reverse_geocode(latitude, longitude)
+                    or "Pin on the map"
+                )
+
+        elif name:
+            try:
+                latitude, longitude = geocode_location(name)
+            except GeocodingError as exc:
+                self.add_error(name_field, str(exc))
+                return
+
+        else:
+            self.add_error(
+                name_field,
+                f"Choose a {label} on the map or type an address.",
+            )
+            return
+
+        data[name_field] = name
+        data[f"{prefix}_lat"] = latitude
+        data[f"{prefix}_lng"] = longitude
+
+
+class DriverOnlineForm(forms.Form):
+    seats = forms.IntegerField(
+        min_value=1,
+        max_value=MAX_LIVE_SEATS,
+    )
+
+    car_brand = forms.CharField(
+        max_length=100,
+        required=False,
+    )
+
+    car_model = forms.CharField(
+        max_length=100,
+        required=False,
+    )
+
+
+class DriverLocationForm(forms.Form):
+    latitude = forms.FloatField()
+    longitude = forms.FloatField()
+    heading = forms.FloatField(
+        required=False,
+        min_value=0,
+        max_value=360,
+    )
+
+    def clean(self):
+        cleaned_data = super().clean()
+
+        if self.errors:
+            return cleaned_data
+
+        latitude = to_coordinate(cleaned_data["latitude"])
+        longitude = to_coordinate(cleaned_data["longitude"])
+
+        if not is_inside_almaty(latitude, longitude):
+            raise forms.ValidationError(
+                "Your position is outside the Almaty service area."
+            )
+
+        cleaned_data["latitude"] = latitude
+        cleaned_data["longitude"] = longitude
+
+        return cleaned_data

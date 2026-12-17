@@ -2922,6 +2922,10 @@ a.filter-btn {
     color: #fff;
 }
 
+.tracking-eta[hidden] {
+    display: none;
+}
+
 .tracking-eta strong {
     font-size: 1.5rem;
     line-height: 1;

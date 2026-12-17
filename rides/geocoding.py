@@ -8,6 +8,10 @@ NOMINATIM_URL = (
     "https://nominatim.openstreetmap.org/search"
 )
 
+NOMINATIM_REVERSE_URL = (
+    "https://nominatim.openstreetmap.org/reverse"
+)
+
 # left, top, right, bottom
 ALMATY_VIEWBOX = (
     "76.70,43.40,"
@@ -23,6 +27,10 @@ ALMATY_MAX_LON = Decimal("77.20")
 
 class GeocodingError(Exception):
     """Raised when geocoding fails."""
+
+
+class GeocodingUnavailable(GeocodingError):
+    """Raised when the geocoding service cannot be reached."""
 
 
 def is_inside_almaty(latitude, longitude):
@@ -72,12 +80,12 @@ def geocode_location(location_name):
 
         response.raise_for_status()
 
-    except requests.RequestException as exc:
-        raise GeocodingError(
+        results = response.json()
+
+    except (requests.RequestException, ValueError) as exc:
+        raise GeocodingUnavailable(
             "Geocoding service unavailable."
         ) from exc
-
-    results = response.json()
 
     if not results:
         raise GeocodingError(
@@ -108,3 +116,50 @@ def geocode_location(location_name):
         latitude,
         longitude,
     )
+
+
+def reverse_geocode(latitude, longitude):
+    """
+    Return a short address for a map pin,
+    or an empty string if none is available.
+    """
+
+    params = {
+        "lat": str(latitude),
+        "lon": str(longitude),
+        "format": "jsonv2",
+        "zoom": 18,
+        "addressdetails": 1,
+    }
+
+    headers = {
+        "User-Agent": settings.GEOCODING_USER_AGENT,
+    }
+
+    try:
+        response = requests.get(
+            NOMINATIM_REVERSE_URL,
+            params=params,
+            headers=headers,
+            timeout=5,
+        )
+        response.raise_for_status()
+        result = response.json()
+
+    except (requests.RequestException, ValueError):
+        return ""
+
+    address = result.get("address") or {}
+
+    street = (
+        address.get("road")
+        or address.get("pedestrian")
+        or address.get("neighbourhood")
+        or ""
+    )
+    house = address.get("house_number", "")
+
+    if street:
+        return f"{street} {house}".strip()[:255]
+
+    return (result.get("name") or "")[:255]

@@ -17,11 +17,35 @@
 
     <div class="ride-role-actions">
         <a
+            href="{% url 'rides:live_client' %}"
+            class="ride-role-card"
+        >
+            <span class="ride-role-icon">📍</span>
+            <strong>Order a ride now</strong>
+            <small>
+                Pin your pickup on the live map, offer your
+                price and see cars around you.
+            </small>
+        </a>
+
+        <a
+            href="{% url 'rides:live_driver' %}"
+            class="ride-role-card"
+        >
+            <span class="ride-role-icon">🛞</span>
+            <strong>Drive now</strong>
+            <small>
+                Go online, see client bids on the map and
+                pick one or several of them.
+            </small>
+        </a>
+
+        <a
             href="{% url 'rides:driver_ride_list' %}"
             class="ride-role-card"
         >
             <span class="ride-role-icon">🚗</span>
-            <strong>Driver</strong>
+            <strong>Plan a drive</strong>
             <small>
                 Publish your driving plan and choose client bids.
             </small>
@@ -32,7 +56,7 @@
             class="ride-role-card"
         >
             <span class="ride-role-icon">👤</span>
-            <strong>Client</strong>
+            <strong>Find a planned ride</strong>
             <small>
                 Find a suitable route and offer your price.
             </small>

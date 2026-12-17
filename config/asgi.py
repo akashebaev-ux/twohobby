@@ -18,11 +18,19 @@ django_asgi_app = get_asgi_application()
 
 from channels.auth import AuthMiddlewareStack  # noqa
 from channels.routing import ProtocolTypeRouter, URLRouter  # noqa
-from chat.routing import websocket_urlpatterns  # noqa
+from chat.routing import (  # noqa
+    websocket_urlpatterns as chat_websocket_urlpatterns,
+)
+from rides.routing import (  # noqa
+    websocket_urlpatterns as rides_websocket_urlpatterns,
+)
 
 application = ProtocolTypeRouter({
     "http": django_asgi_app,
     "websocket": AuthMiddlewareStack(
-        URLRouter(websocket_urlpatterns)
+        URLRouter(
+            chat_websocket_urlpatterns
+            + rides_websocket_urlpatterns
+        )
     ),
 })

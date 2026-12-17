@@ -25,6 +25,11 @@ class Ride(models.Model):
         (STATUS_COMPLETED, "Completed"),
     ]
 
+    # Exposed on the class so templates can
+    # compare against ride.TRIP_RECURRING.
+    TRIP_SINGLE = TRIP_SINGLE
+    TRIP_RECURRING = TRIP_RECURRING
+
     driver = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -116,6 +121,12 @@ class Ride(models.Model):
         default=STATUS_PLANNED,
     )
 
+    # A live ride is created automatically when an
+    # online driver picks client bids on the live map.
+    is_live = models.BooleanField(
+        default=False,
+    )
+
     created_at = models.DateTimeField(
         auto_now_add=True,
     )
@@ -144,12 +155,17 @@ class RideRequest(models.Model):
     STATUS_PENDING = "pending"
     STATUS_ACCEPTED = "accepted"
     STATUS_REJECTED = "rejected"
+    STATUS_CANCELLED = "cancelled"
 
     STATUS_CHOICES = [
         (STATUS_PENDING, "Pending"),
         (STATUS_ACCEPTED, "Accepted"),
         (STATUS_REJECTED, "Rejected"),
+        (STATUS_CANCELLED, "Cancelled"),
     ]
+
+    TRIP_SINGLE = TRIP_SINGLE
+    TRIP_RECURRING = TRIP_RECURRING
 
     ride = models.ForeignKey(
         Ride,
@@ -181,6 +197,40 @@ class RideRequest(models.Model):
 
     dropoff_point = models.CharField(
         max_length=255,
+    )
+
+    # Instant ("ride now") bids are posted from the
+    # live map and carry exact map coordinates.
+    is_instant = models.BooleanField(
+        default=False,
+    )
+
+    pickup_latitude = models.DecimalField(
+        max_digits=9,
+        decimal_places=6,
+        null=True,
+        blank=True,
+    )
+
+    pickup_longitude = models.DecimalField(
+        max_digits=9,
+        decimal_places=6,
+        null=True,
+        blank=True,
+    )
+
+    dropoff_latitude = models.DecimalField(
+        max_digits=9,
+        decimal_places=6,
+        null=True,
+        blank=True,
+    )
+
+    dropoff_longitude = models.DecimalField(
+        max_digits=9,
+        decimal_places=6,
+        null=True,
+        blank=True,
     )
 
     offered_price = models.DecimalField(
@@ -233,4 +283,80 @@ class RideRequest(models.Model):
             f"{self.pickup_point} → "
             f"{self.dropoff_point} "
             f"({self.status})"
+        )
+
+
+class DriverPresence(models.Model):
+    """
+    A driver's live status on the ride map:
+    whether they are online, where their car is,
+    and the live ride they are currently filling.
+    """
+
+    driver = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="ride_presence",
+    )
+
+    is_online = models.BooleanField(
+        default=False,
+    )
+
+    latitude = models.DecimalField(
+        max_digits=9,
+        decimal_places=6,
+        null=True,
+        blank=True,
+    )
+
+    longitude = models.DecimalField(
+        max_digits=9,
+        decimal_places=6,
+        null=True,
+        blank=True,
+    )
+
+    heading = models.FloatField(
+        null=True,
+        blank=True,
+    )
+
+    seats = models.PositiveSmallIntegerField(
+        default=4,
+    )
+
+    car_brand = models.CharField(
+        max_length=100,
+        blank=True,
+    )
+
+    car_model = models.CharField(
+        max_length=100,
+        blank=True,
+    )
+
+    live_ride = models.ForeignKey(
+        Ride,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+    )
+
+    location_updated_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
+    def __str__(self):
+        state = "online" if self.is_online else "offline"
+        return f"{self.driver} ({state})"
+
+    @property
+    def car_label(self):
+        return " ".join(
+            part
+            for part in (self.car_brand, self.car_model)
+            if part
         )

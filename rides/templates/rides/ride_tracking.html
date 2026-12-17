@@ -16,11 +16,13 @@ Ride Tracking
 
 <section class="ride-tracking-page">
 
-    <div
-        id="ride-tracking-map"
-        data-tile-url="{{ ride_map_tile_url }}"
-        data-tile-attribution="{{ ride_map_tile_attribution }}"
-    ></div>
+    {% if map_data %}
+        <div
+            id="ride-tracking-map"
+            data-tile-url="{{ ride_map_tile_url|default:'' }}"
+            data-tile-attribution="{{ ride_map_tile_attribution|default:'' }}"
+        ></div>
+    {% endif %}
 
     <section class="tracking-status-card">
 
@@ -32,12 +34,14 @@ Ride Tracking
             </p>
         </div>
 
-        {% if estimated_minutes %}
-            <div class="tracking-eta">
-                <strong>{{ estimated_minutes }}</strong>
-                <span>min</span>
-            </div>
-        {% endif %}
+        <div
+            class="tracking-eta"
+            id="tracking-eta"
+            {% if not estimated_minutes %}hidden{% endif %}
+        >
+            <strong id="tracking-eta-minutes">{{ estimated_minutes|default:"" }}</strong>
+            <span>min</span>
+        </div>
 
     </section>
 
@@ -152,7 +156,7 @@ Ride Tracking
 ></script>
 
 <script
-    src="{% static 'js/ride-tracking-map.js' %}"
+    src="{% static 'js/ride-tracking-map.js' %}?v=2"
 ></script>
 
 {% endblock %}

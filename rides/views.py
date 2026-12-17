@@ -5,6 +5,7 @@ from django.db import transaction
 from django.http import HttpResponseForbidden
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils.http import urlencode
 from django.views.decorators.http import require_POST
 
 
@@ -14,6 +15,7 @@ from .forms import (
     RideForm,
     RideRequestForm,
 )
+from .live import estimate_minutes, online_drivers
 from .models import Ride, RideRequest
 from .services import (
     bid_matches_ride,
@@ -23,12 +25,25 @@ from .services import (
 )
 
 
+def warn_if_not_on_map(request, form):
+    if getattr(form, "geocoding_unavailable", False):
+        messages.warning(
+            request,
+            (
+                "The map service is unavailable, so this "
+                "route will not appear on the map yet. "
+                "Edit the ride later to try again."
+            ),
+        )
+
+
 @login_required
 def ride_list(request):
     rides = (
         Ride.objects
         .filter(
             status=Ride.STATUS_PLANNED,
+            is_live=False,
         )
         .select_related("driver")
         .order_by("departure_time")
@@ -106,6 +121,8 @@ def create_ride(request):
             ride.driver = request.user
             ride.save()
 
+            warn_if_not_on_map(request, form)
+
             messages.success(
                 request,
                 "Your driving plan has been created.",
@@ -177,6 +194,8 @@ def edit_ride(request, pk):
 
         if form.is_valid():
             form.save()
+
+            warn_if_not_on_map(request, form)
 
             messages.success(
                 request,
@@ -480,6 +499,7 @@ def ride_activity(request):
         .filter(
             ride__isnull=True,
             status=RideRequest.STATUS_PENDING,
+            is_instant=False,
         )
         .exclude(
             passenger=request.user,
@@ -600,6 +620,7 @@ def client_ride_list(request):
                 Ride.objects
                 .filter(
                     status=Ride.STATUS_PLANNED,
+                    is_live=False,
                     start_name__icontains=start_name,
                     destination_name__icontains=(
                         destination_name
@@ -635,6 +656,24 @@ def client_ride_list(request):
                     continue
 
                 ride.open_request = submitted_request
+                ride.bid_url = (
+                    reverse(
+                        "rides:request_ride",
+                        kwargs={"pk": ride.pk},
+                    )
+                    + "?"
+                    + urlencode(
+                        {
+                            "pickup_point": start_name,
+                            "dropoff_point": destination_name,
+                            "preferred_time": (
+                                preferred_time.strftime("%H:%M")
+                            ),
+                            "seats_requested": seats_requested,
+                            "offered_price": offered_price,
+                        }
+                    )
+                )
                 matching_rides.append(ride)
 
             messages.success(
@@ -862,24 +901,56 @@ def ride_tracking(request, pk):
 
     ride = ride_request.ride
 
-    map_data = {
-        "start_name": ride.start_name,
-        "destination_name": ride.destination_name,
-        "start_latitude": float(
-            ride.start_latitude
-        ),
-        "start_longitude": float(
-            ride.start_longitude
-        ),
-        "destination_latitude": float(
-            ride.destination_latitude
-        ),
-        "destination_longitude": float(
-            ride.destination_longitude
-        ),
-    }
+    # Prefer the passenger's own pins (live bids),
+    # then the ride's geocoded route.
+    pickup = (
+        ride_request.pickup_latitude,
+        ride_request.pickup_longitude,
+    )
+    if None in pickup:
+        pickup = (ride.start_latitude, ride.start_longitude)
 
-    estimated_minutes = 8
+    dropoff = (
+        ride_request.dropoff_latitude,
+        ride_request.dropoff_longitude,
+    )
+    if None in dropoff:
+        dropoff = (
+            ride.destination_latitude,
+            ride.destination_longitude,
+        )
+
+    map_data = None
+
+    if None not in pickup and None not in dropoff:
+        map_data = {
+            "start_name": ride_request.pickup_point,
+            "destination_name": ride_request.dropoff_point,
+            "start_latitude": float(pickup[0]),
+            "start_longitude": float(pickup[1]),
+            "destination_latitude": float(dropoff[0]),
+            "destination_longitude": float(dropoff[1]),
+            "driver_location_url": reverse(
+                "rides:tracking_driver_location",
+                kwargs={"pk": ride_request.pk},
+            ),
+        }
+
+    estimated_minutes = None
+
+    presence = (
+        online_drivers()
+        .filter(driver_id=ride.driver_id)
+        .first()
+    )
+
+    if presence is not None and None not in pickup:
+        estimated_minutes = estimate_minutes(
+            presence.latitude,
+            presence.longitude,
+            pickup[0],
+            pickup[1],
+        )
 
     return render(
         request,
