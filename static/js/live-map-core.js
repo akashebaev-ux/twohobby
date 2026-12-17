@@ -213,11 +213,17 @@
         });
     }
 
-    function priceIcon(bid, selected) {
+    function priceIcon(bid, selected, onRoute) {
+        const classes = [
+            "live-price-tag",
+            selected ? "is-selected" : "",
+            onRoute ? "is-on-route" : "",
+        ].join(" ").trim();
+
         return L.divIcon({
             className: "live-marker",
             html: `
-                <span class="live-price-tag${selected ? " is-selected" : ""}">
+                <span class="${classes}">
                     ${escapeHtml(formatPrice(bid.price))}
                     <small>· ${escapeHtml(bid.seats)}👤</small>
                 </span>

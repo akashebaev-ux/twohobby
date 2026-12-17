@@ -16,7 +16,7 @@
     >
 {% endblock %}
 
-{% block filter_button %}{% endblock %}
+{% block topbar %}{% endblock %}
 
 {% block content %}
 <section class="live-map-page" aria-label="Live driver map">
@@ -47,6 +47,15 @@
             <span class="live-dot" aria-hidden="true"></span>
             <span data-chip-text>Offline</span>
         </span>
+
+        <button
+            id="theme-toggle"
+            class="live-chip live-theme-btn"
+            type="button"
+            aria-label="Switch light or dark mode"
+        >
+            🌙
+        </button>
     </div>
 
     <button
@@ -58,6 +67,27 @@
         title="Center on my car"
     >
         ◎
+    </button>
+
+    <button
+        id="live-fit-bids"
+        type="button"
+        class="live-locate-btn"
+        style="top: 172px;"
+        aria-label="Show all client bids"
+        title="Show all client bids"
+        hidden
+    >
+        ⤢
+    </button>
+
+    <button
+        id="live-use-gps"
+        type="button"
+        class="live-chip live-gps-chip"
+        hidden
+    >
+        📍 Manual location · Use GPS
     </button>
 
     <p id="live-map-hint" class="live-map-hint" hidden></p>
@@ -75,6 +105,13 @@
         >
             <span></span>
         </button>
+
+        <p
+            id="live-sheet-summary"
+            class="live-sheet-summary"
+            aria-live="polite"
+            hidden
+        ></p>
 
         <div class="live-sheet-body">
             <!-- Offline: car details -->
@@ -134,6 +171,56 @@
 
             <!-- Online -->
             <div id="live-online-panel" class="live-panel" hidden>
+                <form id="live-destination-form" class="live-route-box" novalidate>
+                    <div class="live-route-row is-active">
+                        <span
+                            class="live-route-dot live-route-dot--dropoff"
+                            aria-hidden="true"
+                        ></span>
+
+                        <input
+                            id="live-destination-name"
+                            name="destination_name"
+                            type="text"
+                            maxlength="255"
+                            placeholder="Where are you going?"
+                            autocomplete="off"
+                            aria-label="Your destination"
+                            value="{{ presence.destination_name }}"
+                        >
+
+                        <button
+                            id="live-destination-pin"
+                            type="button"
+                            class="live-pin-btn"
+                        >
+                            On map
+                        </button>
+
+                        <button
+                            id="live-destination-clear"
+                            type="button"
+                            class="live-pin-btn"
+                            aria-label="Clear destination"
+                            hidden
+                        >
+                            ✕
+                        </button>
+                    </div>
+                </form>
+
+                <p id="live-route-info" class="live-route-info"></p>
+                <p id="live-destination-error" class="live-error" role="alert"></p>
+
+                <div id="live-route-actions" class="live-route-actions" hidden>
+                    <label class="live-switch">
+                        <input id="live-auto-pick" type="checkbox">
+                        <span>
+                            Auto-pick new bids on my route
+                        </span>
+                    </label>
+                </div>
+
                 <div id="live-trip" hidden></div>
 
                 <div class="live-list-header">

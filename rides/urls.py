@@ -65,6 +65,11 @@ urlpatterns = [
         name="live_driver_offline",
     ),
     path(
+        "live/driver/destination/",
+        live_views.driver_destination,
+        name="live_driver_destination",
+    ),
+    path(
         "live/driver/location/",
         live_views.driver_location,
         name="live_driver_location",

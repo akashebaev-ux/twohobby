@@ -158,6 +158,13 @@ body {
 
 body:has(.chat-page) {
     overflow: hidden;
+    overscroll-behavior: none;
+}
+
+/* The chat fits the visible area above the keyboard
+   (--chat-height is set by chat.js from visualViewport). */
+body:has(.chat-page) .app-wrapper {
+    height: var(--chat-height, 100dvh);
 }
 
 body:has(.chat-page) .content {
@@ -705,7 +712,7 @@ body:has(.auth-page) .app-wrapper {
 /* Chat */
 
 .chat-page {
-    height: 100dvh;
+    height: var(--chat-height, 100dvh);
     display: flex;
     flex-direction: column;
     background: #f4f4f6;

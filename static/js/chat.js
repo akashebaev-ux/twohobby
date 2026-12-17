@@ -64,33 +64,17 @@ window.chatSocket.onmessage = function(e) {
         const messageClass =
             data.username === currentUser ? "my-message" : "their-message";
 
-        const chatLog = document.querySelector("#chat-log");
+        const image = document.createElement("img");
+        image.src = String(data.image_url).replace(
+            "/upload/",
+            "/upload/f_auto,q_auto,w_300,h_300,c_fill,g_auto/"
+        );
+        image.loading = "lazy";
+        image.className = "chat-image";
+        image.alt = "Chat image";
+        image.addEventListener("load", scrollToBottom);
 
-        chatLog.insertAdjacentHTML("beforeend", `
-            <div class="chat-message ${messageClass}">
-                <img
-                    src="${data.image_url.replace(
-                        "/upload/",
-                        "/upload/f_auto,q_auto,w_300,h_300,c_fill,g_auto/"
-                    )}"
-                    loading="lazy"
-                    class="chat-image"
-                    alt="Chat image"
-                >
-                <span>${new Date().toLocaleTimeString([], {
-                    hour: "2-digit",
-                    minute: "2-digit"
-                })}</span>
-            </div>
-        `);
-
-        const newImage =
-            chatLog.querySelector(".chat-message:last-child img");
-
-        if (newImage) {
-            newImage.addEventListener("load", scrollToBottom);
-        }
-
+        appendMessage(messageClass, image);
         scrollToBottom();
         return;
     }
@@ -128,22 +112,38 @@ window.chatSocket.onmessage = function(e) {
     const messageClass =
         data.username === currentUser ? "my-message" : "their-message";
 
-    const chatLog = document.querySelector("#chat-log");
+    // Built with textContent: a message is text, never HTML.
+    const text = document.createElement("p");
+    text.textContent = data.message;
 
-    chatLog.insertAdjacentHTML("beforeend", `
-        <div class="chat-message ${messageClass}">
-            <p>${data.message}</p>
-            <span>${new Date().toLocaleTimeString([], {
-                hour: "2-digit",
-                minute: "2-digit"
-            })}</span>
-        </div>
-    `);
-
+    appendMessage(messageClass, text);
     scrollToBottom();
 };
 
-document.querySelector("#chat-message-submit").onclick = function() {
+function appendMessage(messageClass, content) {
+    const chatLog = document.querySelector("#chat-log");
+    const bubble = document.createElement("div");
+    const time = document.createElement("span");
+
+    bubble.className = `chat-message ${messageClass}`;
+    time.textContent = new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+    bubble.append(content, time);
+
+    const empty = chatLog.querySelector(".empty-chat");
+
+    if (empty) {
+        empty.remove();
+    }
+
+    chatLog.appendChild(bubble);
+}
+
+const sendButton = document.querySelector("#chat-message-submit");
+
+function sendMessage() {
     const messageInput = document.querySelector("#chat-message-input");
     const message = messageInput.value.trim();
     const imageInput = document.querySelector("#chat-image-input");
@@ -171,13 +171,24 @@ document.querySelector("#chat-message-submit").onclick = function() {
     messageInput.value = "";
     messageInput.focus();
     scrollToBottom();
-};
+}
+
+sendButton.addEventListener("click", sendMessage);
+
+// Like WhatsApp: tapping Send must not take focus from the
+// text field, or the keyboard closes after every message.
+["pointerdown", "mousedown"].forEach(function(type) {
+    sendButton.addEventListener(type, function(e) {
+        e.preventDefault();
+    });
+});
 
 document.querySelector("#chat-message-input").addEventListener(
-    "keyup",
+    "keydown",
     function(e) {
-        if (e.key === "Enter") {
-            document.querySelector("#chat-message-submit").click();
+        if (e.key === "Enter" && !e.isComposing) {
+            e.preventDefault();
+            sendMessage();
         }
     }
 );
@@ -202,15 +213,59 @@ function scrollToBottom() {
 
 const messageInput = document.querySelector("#chat-message-input");
 
-function fixIOSInputPosition() {
-    setTimeout(function() {
+function isNearBottom() {
+    const chatLog = document.querySelector("#chat-log");
+
+    return !chatLog || (
+        chatLog.scrollHeight - chatLog.scrollTop - chatLog.clientHeight < 120
+    );
+}
+
+/*
+ * Keep the input bar right above the on-screen keyboard.
+ * Mobile browsers don't shrink 100dvh when the keyboard opens
+ * (iOS Safari also scrolls the whole page up instead), so the
+ * chat takes its height from the visible viewport and the page
+ * is pinned at the top.
+ */
+function fitChatToViewport() {
+    const viewport = window.visualViewport;
+
+    if (!viewport) {
+        return;
+    }
+
+    const stickToBottom = isNearBottom();
+
+    document.documentElement.style.setProperty(
+        "--chat-height",
+        `${Math.round(viewport.height)}px`
+    );
+
+    if (window.scrollY !== 0) {
         window.scrollTo(0, 0);
+    }
+
+    if (stickToBottom) {
         scrollToBottom();
-    }, 300);
+    }
+}
+
+if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", fitChatToViewport);
+    window.visualViewport.addEventListener("scroll", fitChatToViewport);
+    fitChatToViewport();
 }
 
 if (messageInput) {
-    messageInput.addEventListener("blur", fixIOSInputPosition);
+    messageInput.addEventListener("focus", function() {
+        setTimeout(fitChatToViewport, 50);
+        setTimeout(fitChatToViewport, 300);
+    });
+
+    messageInput.addEventListener("blur", function() {
+        setTimeout(fitChatToViewport, 300);
+    });
 }
 
 window.addEventListener("load", function() {

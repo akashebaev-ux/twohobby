@@ -10,11 +10,13 @@ from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
 
 from .forms import (
+    DriverDestinationForm,
     DriverLocationForm,
     DriverOnlineForm,
     LiveBidForm,
 )
 from .live import (
+    DRIVER_STALE_AFTER,
     bid_cutoff,
     broadcast,
     estimate_minutes,
@@ -110,6 +112,17 @@ def get_presence(user):
     return presence
 
 
+def serialize_destination(presence):
+    if presence.destination_latitude is None:
+        return None
+
+    return {
+        "name": presence.destination_name,
+        "lat": float(presence.destination_latitude),
+        "lng": float(presence.destination_longitude),
+    }
+
+
 def broadcast_driver(presence):
     if (
         presence.is_online
@@ -200,6 +213,16 @@ def live_driver(request):
     presence = get_presence(request.user)
     ride = active_live_ride(presence)
 
+    # Only reuse a saved position if it is recent; an old one
+    # (from an earlier session) would put the car in the wrong
+    # place until the next GPS fix.
+    position_is_fresh = (
+        presence.latitude is not None
+        and presence.location_updated_at is not None
+        and timezone.now() - presence.location_updated_at
+        < DRIVER_STALE_AFTER
+    )
+
     config = {
         "user_id": request.user.pk,
         "online": presence.is_online,
@@ -208,9 +231,10 @@ def live_driver(request):
                 "lat": float(presence.latitude),
                 "lng": float(presence.longitude),
             }
-            if presence.latitude is not None
+            if position_is_fresh
             else None
         ),
+        "destination": serialize_destination(presence),
         "trip": serialize_trip(ride),
         "seats": presence.seats,
         "urls": {
@@ -220,6 +244,7 @@ def live_driver(request):
             "location": reverse("rides:live_driver_location"),
             "accept": reverse("rides:live_accept_bids"),
             "finish": reverse("rides:live_finish_trip"),
+            "destination": reverse("rides:live_driver_destination"),
         },
     }
 
@@ -482,6 +507,45 @@ def driver_location(request):
     broadcast_driver(presence)
 
     return JsonResponse({"ok": True})
+
+
+@login_required
+@require_POST
+def driver_destination(request):
+    """Set (pin or address) or clear where the driver is heading."""
+
+    presence = get_presence(request.user)
+
+    if request.POST.get("clear"):
+        presence.destination_name = ""
+        presence.destination_latitude = None
+        presence.destination_longitude = None
+    else:
+        form = DriverDestinationForm(request.POST)
+
+        if not form.is_valid():
+            return error_response(
+                "Could not set your destination.",
+                errors=form_errors(form),
+            )
+
+        presence.destination_name = form.cleaned_data["destination_name"]
+        presence.destination_latitude = form.cleaned_data["destination_lat"]
+        presence.destination_longitude = (
+            form.cleaned_data["destination_lng"]
+        )
+
+    presence.save(
+        update_fields=[
+            "destination_name",
+            "destination_latitude",
+            "destination_longitude",
+        ]
+    )
+
+    return JsonResponse(
+        {"ok": True, "destination": serialize_destination(presence)}
+    )
 
 
 def parse_bid_ids(request):

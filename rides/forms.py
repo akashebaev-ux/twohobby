@@ -604,6 +604,55 @@ def to_coordinate(value):
     )
 
 
+def resolve_point(form, prefix, label):
+    """
+    Turn a map pin (coordinates, optional name) or a typed
+    address into a named point inside Almaty, adding a form
+    error when that is not possible.
+    """
+
+    data = form.cleaned_data
+    name_field = f"{prefix}_name"
+    name = (data.get(name_field) or "").strip()
+    latitude = data.get(f"{prefix}_lat")
+    longitude = data.get(f"{prefix}_lng")
+
+    if latitude is not None and longitude is not None:
+        latitude = to_coordinate(latitude)
+        longitude = to_coordinate(longitude)
+
+        if not is_inside_almaty(latitude, longitude):
+            form.add_error(
+                name_field,
+                f"The {label} must be inside Almaty.",
+            )
+            return
+
+        if not name:
+            name = (
+                reverse_geocode(latitude, longitude)
+                or "Pin on the map"
+            )
+
+    elif name:
+        try:
+            latitude, longitude = geocode_location(name)
+        except GeocodingError as exc:
+            form.add_error(name_field, str(exc))
+            return
+
+    else:
+        form.add_error(
+            name_field,
+            f"Choose a {label} on the map or type an address.",
+        )
+        return
+
+    data[name_field] = name
+    data[f"{prefix}_lat"] = latitude
+    data[f"{prefix}_lng"] = longitude
+
+
 class LiveBidForm(forms.Form):
     """
     An instant ride bid posted from the live map.
@@ -672,46 +721,7 @@ class LiveBidForm(forms.Form):
         return cleaned_data
 
     def _resolve_point(self, prefix, label):
-        data = self.cleaned_data
-        name_field = f"{prefix}_name"
-        name = (data.get(name_field) or "").strip()
-        latitude = data.get(f"{prefix}_lat")
-        longitude = data.get(f"{prefix}_lng")
-
-        if latitude is not None and longitude is not None:
-            latitude = to_coordinate(latitude)
-            longitude = to_coordinate(longitude)
-
-            if not is_inside_almaty(latitude, longitude):
-                self.add_error(
-                    name_field,
-                    f"The {label} must be inside Almaty.",
-                )
-                return
-
-            if not name:
-                name = (
-                    reverse_geocode(latitude, longitude)
-                    or "Pin on the map"
-                )
-
-        elif name:
-            try:
-                latitude, longitude = geocode_location(name)
-            except GeocodingError as exc:
-                self.add_error(name_field, str(exc))
-                return
-
-        else:
-            self.add_error(
-                name_field,
-                f"Choose a {label} on the map or type an address.",
-            )
-            return
-
-        data[name_field] = name
-        data[f"{prefix}_lat"] = latitude
-        data[f"{prefix}_lng"] = longitude
+        resolve_point(self, prefix, label)
 
 
 class DriverOnlineForm(forms.Form):
@@ -729,6 +739,22 @@ class DriverOnlineForm(forms.Form):
         max_length=100,
         required=False,
     )
+
+
+class DriverDestinationForm(forms.Form):
+    """Where an online driver is heading (pin or typed address)."""
+
+    destination_name = forms.CharField(
+        max_length=255,
+        required=False,
+    )
+    destination_lat = forms.FloatField(required=False)
+    destination_lng = forms.FloatField(required=False)
+
+    def clean(self):
+        cleaned_data = super().clean()
+        resolve_point(self, "destination", "destination")
+        return cleaned_data
 
 
 class DriverLocationForm(forms.Form):

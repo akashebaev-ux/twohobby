@@ -2,9 +2,10 @@
 /* global L, RideLive */
 
 /**
- * Driver side of the live map: go online, share
- * the car position, see every client bid as a price
- * tag and pick one or several of them at once.
+ * Driver side of the live map: go online, share the car
+ * position, set a destination and see the road route to it,
+ * see every client bid as a price tag, and pick one, several,
+ * or everyone along the route (by hand or automatically).
  */
 document.addEventListener("DOMContentLoaded", function () {
     "use strict";
@@ -17,11 +18,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const SEND_EVERY_MS = 4000;
     const HEARTBEAT_MS = 45000;
+    // A fix this much rougher than a recent good one is ignored.
+    const ROUGH_FIX_FACTOR = 3;
+    const GOOD_FIX_MAX_AGE_MS = 60000;
+    const APPROXIMATE_ACCURACY_M = 300;
+    // Bids whose pickup and drop-off are this close to the
+    // route count as "on my route".
+    const ROUTE_CORRIDOR_M = 500;
+    const ROUTE_REFRESH_MOVE_M = 300;
+    const ROUTE_REFRESH_MIN_MS = 20000;
+    const NEARBY_BIDS_KM = 8;
+    const FAR_ZOOM = 14;
+    const AUTO_PICK_KEY = "ridebody-auto-pick";
 
+    const mapElement = document.getElementById("live-map");
     const map = RideLive.createMap("live-map");
     const sheet = document.getElementById("live-sheet");
+    const summary = document.getElementById("live-sheet-summary");
     const hint = document.getElementById("live-map-hint");
     const chip = document.getElementById("live-connection");
+    const useGpsButton = document.getElementById("live-use-gps");
+    const fitBidsButton = document.getElementById("live-fit-bids");
 
     const onlineForm = document.getElementById("live-online-form");
     const onlineError = document.getElementById("live-online-error");
@@ -36,15 +53,31 @@ document.addEventListener("DOMContentLoaded", function () {
     const selectAll = document.getElementById("live-select-all");
     const tripBox = document.getElementById("live-trip");
 
+    const destinationForm = document.getElementById("live-destination-form");
+    const destinationInput = document.getElementById("live-destination-name");
+    const destinationPin = document.getElementById("live-destination-pin");
+    const destinationClear = document.getElementById("live-destination-clear");
+    const destinationError = document.getElementById("live-destination-error");
+    const routeInfo = document.getElementById("live-route-info");
+    const routeActions = document.getElementById("live-route-actions");
+    const autoPickInput = document.getElementById("live-auto-pick");
+
     const bids = new Map();
     const tripLayer = L.layerGroup().addTo(map);
+    const routeLayer = L.layerGroup().addTo(map);
 
     let online = Boolean(config.online);
     let seats = Number(config.seats) || 1;
     let trip = config.trip;
+    let destination = config.destination;
+    let destinationMarker = null;
     let position = config.position;
     let heading = null;
     let selfMarker = null;
+    let accuracyCircle = null;
+    let goodFix = null;
+    let manualLocation = false;
+    let choosingDestination = false;
     let watchId = null;
     let hasGps = false;
     let lastSentAt = 0;
@@ -52,8 +85,18 @@ document.addEventListener("DOMContentLoaded", function () {
     let heartbeatTimer = null;
     let connectionStatus = "connecting";
     let centered = false;
+    let framedBids = false;
+    let picking = false;
+
+    let route = null;
+    let routeFrom = null;
+    let routeAt = 0;
+    let routeRequest = 0;
+    let routeCandidates = [];
+    const autoTried = new Set();
 
     RideLive.setupSheetHandle(sheet);
+    autoPickInput.checked = localStorage.getItem(AUTO_PICK_KEY) === "1";
 
     function showHint(text) {
         hint.textContent = text;
@@ -62,6 +105,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function freeSeats() {
         return trip ? trip.free_seats : seats;
+    }
+
+    function plural(count, word) {
+        return `${count} ${word}${count === 1 ? "" : "s"}`;
     }
 
     function updateChip() {
@@ -73,13 +120,39 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         RideLive.setConnectionChip(chip, connectionStatus, {
-            live: `Online · ${freeSeats()} free seat${
-                freeSeats() === 1 ? "" : "s"
-            }`,
+            live: `Online · ${plural(freeSeats(), "free seat")}`,
             offline: "Reconnecting…",
             connecting: "Connecting…",
         });
     }
+
+    function updateSummary() {
+        if (!online) {
+            summary.hidden = true;
+            return;
+        }
+
+        const parts = [plural(bids.size, "bid")];
+
+        if (route && destination) {
+            parts.push(`${routeCandidates.length} on your route`);
+        }
+
+        if (trip && trip.passengers.length) {
+            parts.push(`${plural(trip.passengers.length, "client")} in car`);
+        }
+
+        summary.textContent = parts.join(" · ");
+        summary.hidden = false;
+    }
+
+    // Zoomed out: compact price tags so more bids fit.
+    function updateZoomClass() {
+        mapElement.classList.toggle("live-zoom-far", map.getZoom() < FAR_ZOOM);
+    }
+
+    map.on("zoomend", updateZoomClass);
+    updateZoomClass();
 
     // Own car position
 
@@ -93,11 +166,44 @@ document.addEventListener("DOMContentLoaded", function () {
         if (selfMarker) {
             selfMarker.setLatLng(latLng);
             selfMarker.setIcon(RideLive.carIcon(heading, true));
+            return;
+        }
+
+        // Draggable so the driver can correct a wrong GPS fix.
+        selfMarker = L.marker(latLng, {
+            icon: RideLive.carIcon(heading, true),
+            keyboard: false,
+            draggable: true,
+            zIndexOffset: 500,
+            title: "Your car: drag to correct your location",
+        }).addTo(map);
+
+        selfMarker.on("dragend", function (event) {
+            const spot = event.target.getLatLng();
+            setManualLocation(spot.lat, spot.lng);
+        });
+    }
+
+    function drawAccuracy(accuracy) {
+        if (!position || manualLocation || !accuracy || accuracy < 30) {
+            if (accuracyCircle) {
+                map.removeLayer(accuracyCircle);
+                accuracyCircle = null;
+            }
+            return;
+        }
+
+        const latLng = [position.lat, position.lng];
+
+        if (accuracyCircle) {
+            accuracyCircle.setLatLng(latLng).setRadius(accuracy);
         } else {
-            selfMarker = L.marker(latLng, {
-                icon: RideLive.carIcon(heading, true),
-                keyboard: false,
-                zIndexOffset: 500,
+            accuracyCircle = L.circle(latLng, {
+                radius: accuracy,
+                color: "#A30088",
+                weight: 1,
+                fillOpacity: 0.08,
+                interactive: false,
             }).addTo(map);
         }
     }
@@ -153,22 +259,78 @@ document.addEventListener("DOMContentLoaded", function () {
         renderBidList();
         queueSend();
         centerOnCarOnce();
+        maybeRefreshRoute();
     }
 
-    // Show the car (and the bids around it) the first
-    // time we know where it is, unless a trip view
-    // has already framed the map.
-    function centerOnCarOnce() {
-        if (centered || !position) {
+    function setManualLocation(lat, lng) {
+        manualLocation = true;
+        useGpsButton.hidden = false;
+        drawAccuracy(null);
+        showHint("");
+        setPosition(lat, lng, null);
+    }
+
+    function onGps(gps) {
+        hasGps = true;
+
+        if (manualLocation) {
             return;
         }
 
-        centered = true;
+        const accuracy = gps.coords.accuracy;
+        const now = Date.now();
 
-        if (!trip || !trip.passengers.length) {
-            map.setView([position.lat, position.lng], 15);
+        // The first fixes are often rough Wi-Fi or cell guesses;
+        // don't let them replace a recent precise one.
+        if (
+            goodFix
+            && now - goodFix.at < GOOD_FIX_MAX_AGE_MS
+            && accuracy > Math.max(goodFix.accuracy * ROUGH_FIX_FACTOR, 100)
+        ) {
+            return;
+        }
+
+        if (
+            !goodFix
+            || accuracy <= goodFix.accuracy
+            || now - goodFix.at > 10000
+        ) {
+            goodFix = { accuracy, at: now };
+        }
+
+        setPosition(
+            gps.coords.latitude,
+            gps.coords.longitude,
+            gps.coords.heading
+        );
+        drawAccuracy(accuracy);
+
+        if (accuracy > APPROXIMATE_ACCURACY_M) {
+            const size = accuracy >= 1000
+                ? `${(accuracy / 1000).toFixed(1)} km`
+                : `${Math.round(accuracy)} m`;
+            showHint(
+                `Your location is approximate (±${size}). `
+                + "Drag your car to where you are."
+            );
+        } else if (!choosingDestination) {
+            showHint("");
         }
     }
+
+    function onGpsError() {
+        hasGps = false;
+
+        if (!manualLocation) {
+            showHint("Location is off. Tap the map to place your car.");
+        }
+    }
+
+    const GPS_OPTIONS = {
+        enableHighAccuracy: true,
+        maximumAge: 0,
+        timeout: 30000,
+    };
 
     function startTracking() {
         if (heartbeatTimer === null) {
@@ -180,26 +342,13 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        watchId = navigator.geolocation.watchPosition(
-            function (gps) {
-                hasGps = true;
-                if (!trip) {
-                    showHint("");
-                }
-                setPosition(
-                    gps.coords.latitude,
-                    gps.coords.longitude,
-                    gps.coords.heading
-                );
-            },
-            function () {
-                hasGps = false;
-                showHint(
-                    "Location is off. Tap the map to place your car."
-                );
-            },
-            { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 }
-        );
+        if (watchId === null) {
+            watchId = navigator.geolocation.watchPosition(
+                onGps,
+                onGpsError,
+                GPS_OPTIONS
+            );
+        }
     }
 
     function stopTracking() {
@@ -213,10 +362,45 @@ document.addEventListener("DOMContentLoaded", function () {
         hasGps = false;
     }
 
+    useGpsButton.addEventListener("click", function () {
+        manualLocation = false;
+        goodFix = null;
+        useGpsButton.hidden = true;
+
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                onGps,
+                onGpsError,
+                GPS_OPTIONS
+            );
+        }
+    });
+
+    // Show the car (and the bids around it) the first time we
+    // know where it is, unless a trip view framed the map.
+    function centerOnCarOnce() {
+        if (centered || !position) {
+            return;
+        }
+
+        centered = true;
+        map.setView([position.lat, position.lng], 15);
+        frameNearbyBids();
+    }
+
     map.on("click", function (event) {
-        if (online && !hasGps) {
+        if (choosingDestination) {
+            choosingDestination = false;
             showHint("");
-            setPosition(event.latlng.lat, event.latlng.lng, null);
+            saveDestination({
+                destination_lat: event.latlng.lat.toFixed(6),
+                destination_lng: event.latlng.lng.toFixed(6),
+            });
+            return;
+        }
+
+        if (online && (!hasGps || manualLocation)) {
+            setManualLocation(event.latlng.lat, event.latlng.lng);
         }
     });
 
@@ -232,25 +416,448 @@ document.addEventListener("DOMContentLoaded", function () {
                         : "Go online to share your position."
                 );
             }
+
+            if (online && !manualLocation && navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    onGps,
+                    onGpsError,
+                    GPS_OPTIONS
+                );
+            }
         }
     );
+
+    // Destination
+
+    function drawDestination() {
+        if (!destination) {
+            if (destinationMarker) {
+                map.removeLayer(destinationMarker);
+                destinationMarker = null;
+            }
+            destinationClear.hidden = true;
+            return;
+        }
+
+        const latLng = [destination.lat, destination.lng];
+
+        if (destinationMarker) {
+            destinationMarker.setLatLng(latLng);
+        } else {
+            destinationMarker = L.marker(latLng, {
+                icon: RideLive.pinIcon("dropoff"),
+                draggable: true,
+                keyboard: false,
+                zIndexOffset: 300,
+                title: "Your destination: drag to change",
+            }).addTo(map);
+
+            destinationMarker.on("dragend", function (event) {
+                const spot = event.target.getLatLng();
+                saveDestination({
+                    destination_lat: spot.lat.toFixed(6),
+                    destination_lng: spot.lng.toFixed(6),
+                });
+            });
+        }
+
+        destinationMarker.unbindTooltip();
+        destinationMarker.bindTooltip(RideLive.escapeHtml(destination.name));
+        destinationInput.value = destination.name;
+        destinationClear.hidden = false;
+    }
+
+    async function saveDestination(fields) {
+        destinationError.textContent = "";
+
+        const result = await RideLive.postForm(
+            config.urls.destination,
+            fields
+        );
+
+        if (!result.ok) {
+            destinationError.textContent = RideLive.firstError(result);
+            return;
+        }
+
+        destination = result.data.destination;
+
+        if (!destination) {
+            destinationInput.value = "";
+        }
+
+        drawDestination();
+        refreshRoute(Boolean(destination));
+    }
+
+    destinationForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const name = destinationInput.value.trim();
+
+        if (name) {
+            destinationInput.blur();
+            saveDestination({ destination_name: name });
+        }
+    });
+
+    destinationPin.addEventListener("click", function () {
+        choosingDestination = true;
+        sheet.classList.add("is-collapsed");
+        showHint("Tap the map where you are going");
+    });
+
+    destinationClear.addEventListener("click", function () {
+        saveDestination({ clear: "1" });
+    });
+
+    // Route: car -> trip stops -> destination
+
+    function orderStops() {
+        const passengers = trip ? trip.passengers : [];
+        const pickups = passengers.map(function (bid, index) {
+            return { bid, number: index + 1, point: bid.pickup };
+        });
+        const dropoffs = passengers.map(function (bid, index) {
+            return { bid, number: index + 1, point: bid.dropoff };
+        });
+        const stops = [];
+        let current = position;
+
+        // Nearest-neighbour: all pickups first, then drop-offs.
+        [pickups, dropoffs].forEach(function (group) {
+            const remaining = group.filter(function (stop) {
+                return stop.point.lat !== null;
+            });
+
+            while (remaining.length) {
+                let bestIndex = 0;
+
+                if (current) {
+                    remaining.forEach(function (stop, index) {
+                        if (
+                            RideLive.distanceKm(current, stop.point)
+                            < RideLive.distanceKm(
+                                current,
+                                remaining[bestIndex].point
+                            )
+                        ) {
+                            bestIndex = index;
+                        }
+                    });
+                }
+
+                const [next] = remaining.splice(bestIndex, 1);
+                stops.push(next.point);
+                current = next.point;
+            }
+        });
+
+        return { pickups, dropoffs, stops };
+    }
+
+    function maybeRefreshRoute() {
+        const wanted = destination || (trip && trip.passengers.length);
+
+        if (!wanted) {
+            return;
+        }
+
+        if (!route) {
+            refreshRoute(false);
+            return;
+        }
+
+        if (
+            routeFrom
+            && RideLive.distanceKm(routeFrom, position) * 1000
+                > ROUTE_REFRESH_MOVE_M
+            && Date.now() - routeAt > ROUTE_REFRESH_MIN_MS
+        ) {
+            refreshRoute(false);
+        }
+    }
+
+    function clearRoute() {
+        routeRequest += 1;
+        route = null;
+        routeLayer.clearLayers();
+        routeInfo.textContent = "";
+        routeActions.hidden = true;
+        updateOnRouteMarks();
+    }
+
+    async function refreshRoute(frame) {
+        const { stops } = orderStops();
+        const waypoints = [];
+
+        if (position) {
+            waypoints.push(position);
+        }
+
+        waypoints.push(...stops);
+
+        if (destination) {
+            waypoints.push(destination);
+        }
+
+        if (!online || !position || waypoints.length < 2) {
+            clearRoute();
+
+            if (online && destination && !position) {
+                routeInfo.textContent = (
+                    "Waiting for your location to plan the route…"
+                );
+            }
+            return;
+        }
+
+        routeFrom = position;
+        routeAt = Date.now();
+
+        const requestId = ++routeRequest;
+        const result = await window.TwoHobbyBasemap.roadRoute(
+            mapElement,
+            waypoints.slice(0, 12)
+        );
+
+        if (requestId !== routeRequest) {
+            return;
+        }
+
+        const coordinates = result
+            ? result.coordinates
+            : waypoints.map(function (point) {
+                return [point.lat, point.lng];
+            });
+
+        route = prepareRoute(coordinates);
+
+        routeLayer.clearLayers();
+        L.polyline(coordinates, {
+            color: "#ffffff",
+            weight: 9,
+            opacity: 0.9,
+            interactive: false,
+        }).addTo(routeLayer);
+        L.polyline(coordinates, {
+            color: "#A30088",
+            weight: 5,
+            opacity: 0.95,
+            interactive: false,
+        }).addTo(routeLayer);
+
+        if (result) {
+            const target = destination
+                ? `To ${destination.name}: `
+                : "Trip: ";
+            routeInfo.textContent = (
+                `${target}${(result.distance_m / 1000).toFixed(1)} km · `
+                + `${Math.max(1, Math.round(result.duration_s / 60))} min`
+            );
+        } else {
+            routeInfo.textContent = (
+                "Road route unavailable; showing a direct line."
+            );
+        }
+
+        routeActions.hidden = !destination;
+
+        if (frame) {
+            map.fitBounds(L.latLngBounds(coordinates), {
+                padding: [40, 40],
+                maxZoom: 15,
+            });
+        }
+
+        updateOnRouteMarks();
+    }
+
+    // Distances along the route, in a flat metre projection.
+    function prepareRoute(coordinates) {
+        const originLat = coordinates[0][0];
+        const kx = 111320 * Math.cos((originLat * Math.PI) / 180);
+        const ky = 110540;
+        const points = coordinates.map(function (pair) {
+            return { x: pair[1] * kx, y: pair[0] * ky };
+        });
+        const along = [0];
+
+        for (let i = 1; i < points.length; i += 1) {
+            along.push(
+                along[i - 1]
+                + Math.hypot(
+                    points[i].x - points[i - 1].x,
+                    points[i].y - points[i - 1].y
+                )
+            );
+        }
+
+        return { kx, ky, points, along };
+    }
+
+    // How far a point is from the route, and how far along it.
+    function locateOnRoute(point) {
+        const x = point.lng * route.kx;
+        const y = point.lat * route.ky;
+        let best = { distance: Infinity, along: 0 };
+
+        for (let i = 1; i < route.points.length; i += 1) {
+            const a = route.points[i - 1];
+            const b = route.points[i];
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const lengthSquared = dx * dx + dy * dy;
+            const t = lengthSquared
+                ? Math.max(0, Math.min(
+                    1,
+                    ((x - a.x) * dx + (y - a.y) * dy) / lengthSquared
+                ))
+                : 0;
+            const distance = Math.hypot(
+                x - (a.x + t * dx),
+                y - (a.y + t * dy)
+            );
+
+            if (distance < best.distance) {
+                best = {
+                    distance,
+                    along: route.along[i - 1] + t * Math.sqrt(lengthSquared),
+                };
+            }
+        }
+
+        return best;
+    }
+
+    // Pickup and drop-off both near the route, in driving order.
+    function routePosition(bid) {
+        if (!route || !destination || bid.dropoff.lat === null) {
+            return null;
+        }
+
+        const pickup = locateOnRoute(bid.pickup);
+        const dropoff = locateOnRoute(bid.dropoff);
+
+        if (
+            pickup.distance <= ROUTE_CORRIDOR_M
+            && dropoff.distance <= ROUTE_CORRIDOR_M
+            && pickup.along < dropoff.along
+        ) {
+            return pickup.along;
+        }
+
+        return null;
+    }
+
+    function updateOnRouteMarks() {
+        const candidates = [];
+
+        bids.forEach(function (item) {
+            const along = routePosition(item.data);
+            const onRoute = along !== null;
+
+            if (onRoute !== item.onRoute) {
+                item.onRoute = onRoute;
+                item.marker.setIcon(
+                    RideLive.priceIcon(item.data, item.selected, onRoute)
+                );
+            }
+
+            if (onRoute) {
+                candidates.push({ item, along });
+            }
+        });
+
+        candidates.sort(function (a, b) {
+            return a.along - b.along;
+        });
+
+        routeCandidates = candidates.map(function (entry) {
+            return entry.item;
+        });
+
+        renderBidList();
+        maybeAutoPick();
+    }
+
+    // Everyone on the route, in pickup order, while seats last.
+    function routePickPlan() {
+        let free = freeSeats();
+        const plan = [];
+
+        routeCandidates.forEach(function (item) {
+            const needed = Number(item.data.seats);
+
+            if (needed <= free) {
+                plan.push(item);
+                free -= needed;
+            }
+        });
+
+        return plan;
+    }
+
+    async function maybeAutoPick() {
+        if (!autoPickInput.checked || !online || picking || !destination) {
+            return;
+        }
+
+        const plan = routePickPlan().filter(function (item) {
+            return !autoTried.has(item.data.id);
+        });
+
+        if (!plan.length) {
+            return;
+        }
+
+        plan.forEach(function (item) {
+            autoTried.add(item.data.id);
+        });
+
+        const accepted = await acceptBids(
+            plan.map(function (item) {
+                return item.data.id;
+            })
+        );
+
+        if (accepted) {
+            showHint(
+                `Auto-picked ${plural(accepted, "client")} on your route`
+            );
+            window.setTimeout(function () {
+                showHint("");
+            }, 4000);
+        }
+    }
+
+    autoPickInput.addEventListener("change", function () {
+        localStorage.setItem(
+            AUTO_PICK_KEY,
+            autoPickInput.checked ? "1" : "0"
+        );
+        autoTried.clear();
+        maybeAutoPick();
+    });
 
     // Bids
 
     function sortedBids() {
         const list = Array.from(bids.values());
 
-        if (position) {
-            list.forEach(function (item) {
-                item.distance = RideLive.distanceKm(
-                    position,
-                    item.data.pickup
-                );
-            });
-            list.sort(function (a, b) {
-                return a.distance - b.distance;
-            });
-        }
+        list.forEach(function (item) {
+            item.distance = position
+                ? RideLive.distanceKm(position, item.data.pickup)
+                : undefined;
+        });
+
+        list.sort(function (a, b) {
+            if (a.onRoute !== b.onRoute) {
+                return a.onRoute ? -1 : 1;
+            }
+
+            return (a.distance ?? 0) - (b.distance ?? 0);
+        });
 
         return list;
     }
@@ -298,7 +905,9 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         item.selected = selected;
-        item.marker.setIcon(RideLive.priceIcon(item.data, selected));
+        item.marker.setIcon(
+            RideLive.priceIcon(item.data, selected, item.onRoute)
+        );
         item.marker.setZIndexOffset(selected ? 400 : 0);
         drawSelection(item);
     }
@@ -309,7 +918,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         const marker = L.marker([bid.pickup.lat, bid.pickup.lng], {
-            icon: RideLive.priceIcon(bid, false),
+            icon: RideLive.priceIcon(bid, false, false),
             keyboard: false,
             title: `${bid.pickup.name} → ${bid.dropoff.name}`,
         }).addTo(map);
@@ -324,6 +933,7 @@ document.addEventListener("DOMContentLoaded", function () {
             data: bid,
             marker,
             selected: false,
+            onRoute: false,
             extra: null,
         });
     }
@@ -346,8 +956,53 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function clearBids() {
         Array.from(bids.keys()).forEach(removeBid);
+        routeCandidates = [];
         renderBidList();
     }
+
+    // Zoom out to show the bids around the car (or all of them).
+    function frameBids(onlyNearby) {
+        const bounds = L.latLngBounds([]);
+
+        bids.forEach(function (item) {
+            if (
+                !onlyNearby
+                || !position
+                || RideLive.distanceKm(position, item.data.pickup)
+                    <= NEARBY_BIDS_KM
+            ) {
+                bounds.extend([item.data.pickup.lat, item.data.pickup.lng]);
+            }
+        });
+
+        if (!bounds.isValid()) {
+            return false;
+        }
+
+        if (position) {
+            bounds.extend([position.lat, position.lng]);
+        }
+
+        map.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
+        return true;
+    }
+
+    function frameNearbyBids() {
+        if (
+            framedBids
+            || !online
+            || !bids.size
+            || (trip && trip.passengers.length)
+        ) {
+            return;
+        }
+
+        framedBids = frameBids(true);
+    }
+
+    fitBidsButton.addEventListener("click", function () {
+        frameBids(false);
+    });
 
     function bidRow(item) {
         const bid = item.data;
@@ -356,6 +1011,9 @@ document.addEventListener("DOMContentLoaded", function () {
             : ` · ${item.distance.toFixed(1)} km away`;
         const note = bid.message
             ? ` · “${RideLive.escapeHtml(bid.message)}”`
+            : "";
+        const badge = item.onRoute
+            ? '<span class="live-on-route-badge">On your route</span>'
             : "";
 
         return `
@@ -371,6 +1029,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             ${RideLive.escapeHtml(bid.pickup.name)}
                             →
                             ${RideLive.escapeHtml(bid.dropoff.name)}
+                            ${badge}
                         </span>
                         <span class="live-bid-meta">
                             ${RideLive.escapeHtml(bid.passenger_name)}
@@ -389,6 +1048,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const list = sortedBids();
 
         bidCount.textContent = list.length ? `(${list.length})` : "";
+        fitBidsButton.hidden = !online || !list.length;
 
         bidList.innerHTML = list.length
             ? list.map(bidRow).join("")
@@ -406,34 +1066,52 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
         updatePickButton();
+        updateSummary();
     }
 
+    function sumPrices(items) {
+        return items.reduce(function (sum, item) {
+            return sum + Number(item.data.price);
+        }, 0);
+    }
+
+    // With nothing selected by hand, the footer button offers to
+    // pick everyone on the route, so it works with the panel folded.
     function updatePickButton() {
         const selected = selectedBids();
         const seatsNeeded = selected.reduce(function (sum, item) {
             return sum + Number(item.data.seats);
         }, 0);
-        const total = selected.reduce(function (sum, item) {
-            return sum + Number(item.data.price);
-        }, 0);
         const free = freeSeats();
 
-        pickError.textContent = "";
+        pickButton.dataset.mode = "selected";
 
         if (!selected.length) {
-            pickButton.disabled = true;
-            pickButton.textContent = "Select clients on the map";
+            const plan = routePickPlan();
+
+            if (plan.length) {
+                pickButton.disabled = picking;
+                pickButton.dataset.mode = "route";
+                pickButton.textContent = (
+                    `Pick all ${plan.length} on my route · `
+                    + RideLive.formatPrice(sumPrices(plan))
+                );
+            } else {
+                pickButton.disabled = true;
+                pickButton.textContent = destination
+                    ? "No bids on your route yet"
+                    : "Select clients on the map";
+            }
         } else if (seatsNeeded > free) {
             pickButton.disabled = true;
             pickButton.textContent = (
                 `Needs ${seatsNeeded} seats · you have ${free} free`
             );
         } else {
-            pickButton.disabled = false;
+            pickButton.disabled = picking;
             pickButton.textContent = (
-                `Pick ${selected.length} client${
-                    selected.length === 1 ? "" : "s"
-                } · ${RideLive.formatPrice(total)}`
+                `Pick ${plural(selected.length, "client")} · `
+                + RideLive.formatPrice(sumPrices(selected))
             );
         }
     }
@@ -462,27 +1140,26 @@ document.addEventListener("DOMContentLoaded", function () {
         renderBidList();
     });
 
-    pickButton.addEventListener("click", async function () {
-        const ids = selectedBids().map(function (item) {
-            return item.data.id;
-        });
-
-        if (!ids.length) {
-            return;
+    // Returns how many clients were accepted.
+    async function acceptBids(ids) {
+        if (!ids.length || picking) {
+            return 0;
         }
 
-        pickButton.disabled = true;
-        pickButton.textContent = "Picking…";
+        picking = true;
+        pickError.textContent = "";
+        updatePickButton();
 
         const result = await RideLive.postForm(config.urls.accept, {
             bid_ids: ids,
         });
 
+        picking = false;
+
         if (!result.ok) {
-            await resync();
-            renderBidList();
             pickError.textContent = RideLive.firstError(result);
-            return;
+            await resync();
+            return 0;
         }
 
         result.data.accepted.concat(result.data.unavailable).forEach(
@@ -493,6 +1170,7 @@ document.addEventListener("DOMContentLoaded", function () {
         renderTrip();
         renderBidList();
         updateChip();
+        refreshRoute(false);
 
         if (result.data.unavailable.length) {
             pickError.textContent = (
@@ -500,62 +1178,30 @@ document.addEventListener("DOMContentLoaded", function () {
                 + "clients were already taken by another driver."
             );
         }
+
+        return result.data.accepted.length;
+    }
+
+    pickButton.addEventListener("click", function () {
+        const items = pickButton.dataset.mode === "route"
+            ? routePickPlan()
+            : selectedBids();
+
+        acceptBids(items.map(function (item) {
+            return item.data.id;
+        }));
     });
 
     // Current trip
 
-    function orderStops() {
-        const passengers = trip ? trip.passengers : [];
-        const pickups = passengers.map(function (bid, index) {
-            return { bid, number: index + 1, point: bid.pickup };
-        });
-        const dropoffs = passengers.map(function (bid, index) {
-            return { bid, number: index + 1, point: bid.dropoff };
-        });
-        const route = [];
-        let current = position;
-
-        // Nearest-neighbour: all pickups first, then drop-offs.
-        [pickups, dropoffs].forEach(function (group) {
-            const remaining = group.filter(function (stop) {
-                return stop.point.lat !== null;
-            });
-
-            while (remaining.length) {
-                let bestIndex = 0;
-
-                if (current) {
-                    remaining.forEach(function (stop, index) {
-                        if (
-                            RideLive.distanceKm(current, stop.point)
-                            < RideLive.distanceKm(
-                                current,
-                                remaining[bestIndex].point
-                            )
-                        ) {
-                            bestIndex = index;
-                        }
-                    });
-                }
-
-                const [next] = remaining.splice(bestIndex, 1);
-                route.push(next.point);
-                current = next.point;
-            }
-        });
-
-        return { pickups, dropoffs, route };
-    }
-
-    async function drawTrip() {
+    function drawTripStops() {
         tripLayer.clearLayers();
 
         if (!trip || !trip.passengers.length) {
             return;
         }
 
-        const { pickups, dropoffs, route } = orderStops();
-        const bounds = L.latLngBounds([]);
+        const { pickups, dropoffs } = orderStops();
 
         pickups.concat(dropoffs).forEach(function (stop, index) {
             if (stop.point.lat === null) {
@@ -576,32 +1222,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     )
                 )
                 .addTo(tripLayer);
-
-            bounds.extend([stop.point.lat, stop.point.lng]);
         });
-
-        const waypoints = position ? [position].concat(route) : route;
-        const tripId = trip.id;
-        const line = await RideLive.roadRoute(waypoints);
-
-        if (!trip || trip.id !== tripId) {
-            return;
-        }
-
-        L.polyline(line, {
-            color: "#A30088",
-            weight: 5,
-            opacity: 0.85,
-            interactive: false,
-        }).addTo(tripLayer);
-
-        if (position) {
-            bounds.extend([position.lat, position.lng]);
-        }
-
-        if (bounds.isValid()) {
-            map.fitBounds(bounds, { padding: [60, 60], maxZoom: 15 });
-        }
     }
 
     function renderTrip() {
@@ -609,6 +1230,7 @@ document.addEventListener("DOMContentLoaded", function () {
             tripBox.hidden = true;
             tripBox.innerHTML = "";
             tripLayer.clearLayers();
+            updateSummary();
             return;
         }
 
@@ -645,12 +1267,9 @@ document.addEventListener("DOMContentLoaded", function () {
             <div class="live-trip-card">
                 <h2>Current trip</h2>
                 <p class="live-muted">
-                    ${trip.passengers.length} client${
-                        trip.passengers.length === 1 ? "" : "s"
-                    } · ${RideLive.escapeHtml(RideLive.formatPrice(total))}
-                    · ${trip.free_seats} free seat${
-                        trip.free_seats === 1 ? "" : "s"
-                    } left
+                    ${plural(trip.passengers.length, "client")}
+                    · ${RideLive.escapeHtml(RideLive.formatPrice(total))}
+                    · ${plural(trip.free_seats, "free seat")} left
                 </p>
                 <ul class="live-trip-passengers">${rows}</ul>
                 <div class="live-trip-actions">
@@ -673,14 +1292,16 @@ document.addEventListener("DOMContentLoaded", function () {
         `;
         tripBox.hidden = false;
 
-        drawTrip();
+        drawTripStops();
+        updateSummary();
     }
 
     tripBox.addEventListener("click", async function (event) {
         const action = event.target.dataset.tripAction;
 
         if (action === "route") {
-            drawTrip();
+            sheet.classList.add("is-collapsed");
+            refreshRoute(true);
         }
 
         if (action === "finish") {
@@ -696,9 +1317,11 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             trip = null;
+            autoTried.clear();
             renderTrip();
             renderBidList();
             updateChip();
+            refreshRoute(false);
         }
     });
 
@@ -709,8 +1332,10 @@ document.addEventListener("DOMContentLoaded", function () {
         onlineFooter.hidden = online;
         onlinePanel.hidden = !online;
         pickFooter.hidden = !online;
-        sheet.classList.remove("is-collapsed");
+        // Online: fold the panel so the map gets the screen.
+        sheet.classList.toggle("is-collapsed", online);
         updateChip();
+        updateSummary();
     }
 
     onlineForm.addEventListener("submit", async function (event) {
@@ -739,7 +1364,7 @@ document.addEventListener("DOMContentLoaded", function () {
         startTracking();
         renderTrip();
         await resync();
-        renderBidList();
+        refreshRoute(false);
     });
 
     document.getElementById("live-go-offline").addEventListener(
@@ -753,8 +1378,10 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             online = false;
+            framedBids = false;
             stopTracking();
             clearBids();
+            clearRoute();
             showHint("");
             showOnline();
         }
@@ -786,7 +1413,8 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
 
-        renderBidList();
+        updateOnRouteMarks();
+        frameNearbyBids();
     }
 
     function handleEvent(event) {
@@ -797,11 +1425,11 @@ document.addEventListener("DOMContentLoaded", function () {
         switch (event.type) {
         case "bid.new":
             upsertBid(event.bid);
-            renderBidList();
+            updateOnRouteMarks();
             break;
         case "bid.removed":
             removeBid(event.bid_id);
-            renderBidList();
+            updateOnRouteMarks();
             break;
         default:
             break;
@@ -819,6 +1447,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     showOnline();
     drawSelf();
+    drawDestination();
     centerOnCarOnce();
     renderTrip();
     renderBidList();
@@ -826,5 +1455,6 @@ document.addEventListener("DOMContentLoaded", function () {
     if (online) {
         startTracking();
         sendLocation();
+        refreshRoute(false);
     }
 });

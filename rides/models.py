@@ -349,6 +349,27 @@ class DriverPresence(models.Model):
         blank=True,
     )
 
+    # Where the driver is heading; used to draw their route
+    # and to find client bids along it.
+    destination_name = models.CharField(
+        max_length=255,
+        blank=True,
+    )
+
+    destination_latitude = models.DecimalField(
+        max_digits=9,
+        decimal_places=6,
+        null=True,
+        blank=True,
+    )
+
+    destination_longitude = models.DecimalField(
+        max_digits=9,
+        decimal_places=6,
+        null=True,
+        blank=True,
+    )
+
     def __str__(self):
         state = "online" if self.is_online else "offline"
         return f"{self.driver} ({state})"

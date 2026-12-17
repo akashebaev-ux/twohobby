@@ -16,7 +16,7 @@
     >
 {% endblock %}
 
-{% block filter_button %}{% endblock %}
+{% block topbar %}{% endblock %}
 
 {% block content %}
 <section class="live-map-page" aria-label="Live ride map">
@@ -47,6 +47,15 @@
             <span class="live-dot" aria-hidden="true"></span>
             <span data-chip-text>Connecting…</span>
         </span>
+
+        <button
+            id="theme-toggle"
+            class="live-chip live-theme-btn"
+            type="button"
+            aria-label="Switch light or dark mode"
+        >
+            🌙
+        </button>
     </div>
 
     <button

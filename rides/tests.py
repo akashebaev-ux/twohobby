@@ -345,6 +345,109 @@ class DriverPresenceTests(TestCase):
             DriverPresence.objects.get(driver=self.driver).is_online
         )
 
+    def test_driver_page_ignores_an_old_position(self):
+        self.go_online()
+        self.client.post(
+            reverse("rides:live_driver_location"),
+            {"latitude": MEGA[0], "longitude": MEGA[1]},
+        )
+
+        config = self.client.get(
+            reverse("rides:live_driver")
+        ).context["config"]
+        self.assertAlmostEqual(config["position"]["lat"], float(MEGA[0]))
+
+        DriverPresence.objects.filter(driver=self.driver).update(
+            location_updated_at=timezone.now() - timedelta(hours=3)
+        )
+
+        config = self.client.get(
+            reverse("rides:live_driver")
+        ).context["config"]
+        self.assertIsNone(config["position"])
+
+    @mock.patch(
+        "rides.forms.reverse_geocode",
+        return_value="Dostyk Ave 5",
+    )
+    def test_driver_sets_destination_with_a_pin(self, reverse_geocode):
+        response = self.client.post(
+            reverse("rides:live_driver_destination"),
+            {"destination_lat": DOSTYK[0], "destination_lng": DOSTYK[1]},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json()["destination"],
+            {
+                "name": "Dostyk Ave 5",
+                "lat": float(DOSTYK[0]),
+                "lng": float(DOSTYK[1]),
+            },
+        )
+
+        presence = DriverPresence.objects.get(driver=self.driver)
+        self.assertEqual(presence.destination_latitude, Decimal(DOSTYK[0]))
+
+        config = self.client.get(
+            reverse("rides:live_driver")
+        ).context["config"]
+        self.assertEqual(config["destination"]["name"], "Dostyk Ave 5")
+
+    @mock.patch(
+        "rides.forms.geocode_location",
+        return_value=(Decimal("43.352100"), Decimal("77.040500")),
+    )
+    def test_driver_sets_destination_by_address(self, geocode):
+        response = self.client.post(
+            reverse("rides:live_driver_destination"),
+            {"destination_name": "Almaty Airport"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        geocode.assert_called_once_with("Almaty Airport")
+        self.assertEqual(
+            response.json()["destination"]["name"],
+            "Almaty Airport",
+        )
+
+    def test_destination_outside_almaty_is_rejected(self):
+        response = self.client.post(
+            reverse("rides:live_driver_destination"),
+            {"destination_lat": "51.1694", "destination_lng": "71.4491"},
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertFalse(
+            DriverPresence.objects.filter(
+                driver=self.driver,
+                destination_latitude__isnull=False,
+            ).exists()
+        )
+
+    def test_driver_clears_destination(self):
+        self.client.post(
+            reverse("rides:live_driver_destination"),
+            {
+                "destination_name": "Home",
+                "destination_lat": DOSTYK[0],
+                "destination_lng": DOSTYK[1],
+            },
+        )
+
+        response = self.client.post(
+            reverse("rides:live_driver_destination"),
+            {"clear": "1"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIsNone(response.json()["destination"])
+        self.assertIsNone(
+            DriverPresence.objects.get(
+                driver=self.driver
+            ).destination_latitude
+        )
+
 
 class PickBidsTests(TestCase):
     def setUp(self):
