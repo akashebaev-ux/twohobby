@@ -255,45 +255,25 @@
     }
 
     /**
-     * Road route through the given points from the
-     * public OSRM demo server, falling back to
-     * straight lines when it is unavailable.
+     * Road route through the given points from our own
+     * Almaty router, falling back to straight lines when
+     * it is unavailable.
      */
     async function roadRoute(points) {
-        if (points.length < 2) {
-            return points.map(function (point) {
-                return [point.lat, point.lng];
-            });
-        }
-
-        const coordinates = points
-            .map(function (point) {
-                return `${point.lng},${point.lat}`;
-            })
-            .join(";");
-
-        try {
-            const response = await fetch(
-                "https://router.project-osrm.org/route/v1/driving/"
-                + coordinates
-                + "?overview=full&geometries=geojson&steps=false"
-            );
-            const data = await response.json();
-
-            if (data.code === "Ok" && data.routes && data.routes[0]) {
-                return data.routes[0].geometry.coordinates.map(
-                    function (pair) {
-                        return [pair[1], pair[0]];
-                    }
-                );
-            }
-        } catch (error) {
-            console.warn("Road route unavailable:", error);
-        }
-
-        return points.map(function (point) {
+        const straight = points.map(function (point) {
             return [point.lat, point.lng];
         });
+
+        if (points.length < 2) {
+            return straight;
+        }
+
+        const result = await window.TwoHobbyBasemap.roadRoute(
+            document.getElementById("live-map"),
+            points
+        );
+
+        return result ? result.coordinates : straight;
     }
 
     /**

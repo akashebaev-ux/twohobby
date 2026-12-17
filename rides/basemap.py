@@ -42,7 +42,10 @@ def pmtiles_url():
 def ride_map(request):
     """Template context processor."""
 
-    return {"ride_map_pmtiles_url": pmtiles_url()}
+    return {
+        "ride_map_pmtiles_url": pmtiles_url(),
+        "ride_route_url": reverse("rides:road_route"),
+    }
 
 
 def _with_headers(response, size, etag):

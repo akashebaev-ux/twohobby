@@ -269,63 +269,30 @@ document.addEventListener(
                 }
             ).addTo(map);
 
-            const routeUrl = (
-                "https://router.project-osrm.org/"
-                + "route/v1/driving/"
-                + ride.start_longitude
-                + ","
-                + ride.start_latitude
-                + ";"
-                + ride.destination_longitude
-                + ","
-                + ride.destination_latitude
-                + "?overview=full"
-                + "&geometries=geojson"
-                + "&steps=false"
-            );
-
             try {
-                const response = await fetch(
-                    routeUrl
+                // Our own Almaty router (rides/roads.py).
+                const route = await window.TwoHobbyBasemap.roadRoute(
+                    mapElement,
+                    [
+                        {
+                            lat: ride.start_latitude,
+                            lng: ride.start_longitude,
+                        },
+                        {
+                            lat: ride.destination_latitude,
+                            lng: ride.destination_longitude,
+                        },
+                    ]
                 );
 
-                if (!response.ok) {
-                    throw new Error(
-                        "Routing request failed: "
-                        + response.status
-                    );
-                }
-
-                const routeData = (
-                    await response.json()
-                );
-
-                if (
-                    routeData.code !== "Ok"
-                    || !Array.isArray(
-                        routeData.routes
-                    )
-                    || routeData.routes.length === 0
-                ) {
+                if (!route) {
                     throw new Error(
                         "No road route was found."
                     );
                 }
 
-                const route = (
-                    routeData.routes[0]
-                );
-
-                if (
-                    !route.geometry
-                    || !Array.isArray(
-                        route.geometry.coordinates
-                    )
-                ) {
-                    throw new Error(
-                        "Route geometry is missing."
-                    );
-                }
+                route.distance = route.distance_m;
+                route.duration = route.duration_s;
 
                 const distanceKilometres = (
                     route.distance / 1000
@@ -380,16 +347,7 @@ document.addEventListener(
                     fallbackLine
                 );
 
-                const routeCoordinates = (
-                    route.geometry.coordinates.map(
-                        function (coordinate) {
-                            return [
-                                coordinate[1],
-                                coordinate[0],
-                            ];
-                        }
-                    )
-                );
+                const routeCoordinates = route.coordinates;
 
                 const routeShadow = L.polyline(
                     routeCoordinates,
@@ -421,8 +379,6 @@ document.addEventListener(
                 routeShadow.bringToBack();
                 routeLine.bringToFront();
 
-                startMarker.bringToFront();
-                destinationMarker.bringToFront();
 
                 allRouteBounds.push(
                     routeLine.getBounds()
@@ -455,8 +411,6 @@ document.addEventListener(
 
                 fallbackLine.bringToFront();
 
-                startMarker.bringToFront();
-                destinationMarker.bringToFront();
 
                 allRouteBounds.push(
                     fallbackLine.getBounds()

@@ -16,6 +16,33 @@ map**. No third-party tile server or CDN is needed at runtime:
   instead of unpkg.
 - `static/js/basemap.js`: the one place every map page adds the base map.
 
+## Driving routes
+
+Routes on the maps (the driver's trip, driver plans and passenger
+tracking) come from our own router, not a public routing server:
+
+- `maps/almaty-roads.json.gz`: Almaty's drivable roads from
+  OpenStreetMap as a compact graph (junctions, one-way streets,
+  typical city speeds). About 3 MB.
+- `rides/roads.py`: loads the graph once per server process (about
+  50 MB of memory) and finds the fastest route with A*, usually in
+  under 0.1 s.
+- `GET /rides/live/route/?points=lat,lng;lat,lng`: the endpoint the
+  maps call; up to 12 points, all inside Almaty.
+
+If the graph file is missing, routes are drawn as straight lines.
+
+### Rebuilding the road graph
+
+```
+python manage.py build_road_graph
+```
+
+This downloads the roads from the public Overpass API (retrying when
+it is busy) and writes `maps/almaty-roads.json.gz`. Commit the file
+and deploy. Use `--save roads.json` to keep the download and
+`--input roads.json` to rebuild from it without downloading again.
+
 ## Rebuilding the map
 
 Rebuild every few months so new streets and buildings appear.

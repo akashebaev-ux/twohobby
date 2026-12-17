@@ -26,10 +26,15 @@ from .live import (
     serialize_public_driver,
     serialize_trip,
 )
+from . import roads
 from .models import DriverPresence, Ride, RideRequest
 
 
 MAX_BIDS_PER_PICK = 20
+
+# Slightly wider than the map bounds so pins at the edge still route.
+ALMATY_LAT = (43.0, 43.45)
+ALMATY_LNG = (76.6, 77.25)
 
 
 def form_errors(form):
@@ -673,6 +678,51 @@ def finish_live_trip(request):
         transaction.on_commit(lambda: broadcast_driver(presence))
 
     return JsonResponse({"ok": True, "trip": None})
+
+
+# Driving routes
+
+
+MAX_ROUTE_POINTS = 12
+
+
+@login_required
+@require_GET
+def road_route(request):
+    """
+    Fastest driving route through points given as
+    ?points=lat,lng;lat,lng;... using our own Almaty router.
+    """
+
+    points = []
+
+    for pair in request.GET.get("points", "").split(";"):
+        try:
+            lat, lng = (float(value) for value in pair.split(","))
+        except ValueError:
+            return error_response("Invalid route points.")
+
+        if not (
+            ALMATY_LAT[0] <= lat <= ALMATY_LAT[1]
+            and ALMATY_LNG[0] <= lng <= ALMATY_LNG[1]
+        ):
+            return error_response("Route points must be in Almaty.")
+
+        points.append((lat, lng))
+
+    if not 2 <= len(points) <= MAX_ROUTE_POINTS:
+        return error_response(
+            f"Give between 2 and {MAX_ROUTE_POINTS} points."
+        )
+
+    result = roads.route(points)
+
+    if result is None:
+        return error_response("Routing is not available.", status=503)
+
+    response = JsonResponse({"ok": True, **result})
+    response["Cache-Control"] = "private, max-age=300"
+    return response
 
 
 # Passenger tracking

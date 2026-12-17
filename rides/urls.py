@@ -70,6 +70,11 @@ urlpatterns = [
         name="live_driver_location",
     ),
     path(
+        "live/route/",
+        live_views.road_route,
+        name="road_route",
+    ),
+    path(
         "live/trip/finish/",
         live_views.finish_live_trip,
         name="live_finish_trip",

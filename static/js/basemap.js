@@ -75,5 +75,41 @@
         }).addTo(map);
     }
 
-    window.TwoHobbyBasemap = { addTo };
+    /**
+     * Fastest driving route through [{lat, lng}, ...] from our own
+     * Almaty router. Resolves to {coordinates: [[lat, lng], ...],
+     * distance_m, duration_s}, or null if it is unavailable.
+     */
+    async function roadRoute(element, points) {
+        const url = element && element.dataset.routeUrl;
+
+        if (!url || points.length < 2) {
+            return null;
+        }
+
+        const query = points
+            .map(function (point) {
+                return `${Number(point.lat).toFixed(6)},`
+                    + `${Number(point.lng).toFixed(6)}`;
+            })
+            .join(";");
+
+        try {
+            const response = await fetch(
+                `${url}?points=${encodeURIComponent(query)}`,
+                { credentials: "same-origin" }
+            );
+            const data = await response.json();
+
+            if (response.ok && data.ok) {
+                return data;
+            }
+        } catch (error) {
+            console.warn("Road route unavailable:", error);
+        }
+
+        return null;
+    }
+
+    window.TwoHobbyBasemap = { addTo, roadRoute };
 }());

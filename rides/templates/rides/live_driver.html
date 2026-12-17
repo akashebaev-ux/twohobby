@@ -25,6 +25,7 @@
     <div
         id="live-map"
         data-pmtiles-url="{{ ride_map_pmtiles_url }}"
+        data-route-url="{{ ride_route_url }}"
         data-tile-url="{{ ride_map_tile_url|default:'' }}"
         data-tile-attribution="{{ ride_map_tile_attribution|default:'' }}"
     ></div>
@@ -195,10 +196,10 @@
 {% block extra_js %}
     <script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
     <script src="{% static 'vendor/protomaps-leaflet/protomaps-leaflet.js' %}"></script>
-    <script src="{% static 'js/basemap.js' %}"></script>
+    <script src="{% static 'js/basemap.js' %}?v=4"></script>
 
     <script
-        src="{% static 'js/live-map-core.js' %}?v=3"
+        src="{% static 'js/live-map-core.js' %}?v=4"
     ></script>
 
     <script

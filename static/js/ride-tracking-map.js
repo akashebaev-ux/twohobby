@@ -131,6 +131,20 @@ document.addEventListener("DOMContentLoaded", () => {
         padding: [50, 50],
     });
 
+    // Replace the straight line with the road route
+    // from our own Almaty router when it is available.
+    window.TwoHobbyBasemap.roadRoute(mapElement, [
+        { lat: startCoordinates[0], lng: startCoordinates[1] },
+        {
+            lat: destinationCoordinates[0],
+            lng: destinationCoordinates[1],
+        },
+    ]).then((route) => {
+        if (route) {
+            routeLine.setLatLngs(route.coordinates);
+        }
+    });
+
     const etaBox = document.getElementById("tracking-eta");
     const etaValue = document.getElementById("tracking-eta-minutes");
 

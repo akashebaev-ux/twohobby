@@ -764,6 +764,139 @@ class BasemapTests(TestCase):
         self.assertNotContains(response, "unpkg.com")
 
 
+def road_elements():
+    """
+    A tiny street grid near Abay Avenue:
+
+        1 --- 2 --> 3
+        |     :     |
+        |     7     |
+        |     :     |
+        4 --------- 5 --> 6 (dead end, one way in)
+
+    2-3 is one-way eastbound, 2-7-5 is a private shortcut
+    and 5->6 is a one-way street with no way back out.
+    """
+
+    nodes = {
+        1: (43.2400, 76.9400),
+        2: (43.2400, 76.9450),
+        3: (43.2400, 76.9500),
+        4: (43.2350, 76.9400),
+        5: (43.2350, 76.9500),
+        6: (43.2350, 76.9550),
+        7: (43.2375, 76.9450),
+    }
+    elements = [
+        {"type": "node", "id": node_id, "lat": lat, "lon": lng}
+        for node_id, (lat, lng) in nodes.items()
+    ]
+    ways = [
+        (10, [1, 2], {"highway": "residential"}),
+        (11, [2, 3], {"highway": "primary", "oneway": "yes"}),
+        (12, [3, 5], {"highway": "residential"}),
+        (13, [1, 4], {"highway": "residential"}),
+        (14, [4, 5], {"highway": "residential"}),
+        (17, [2, 7, 5], {"highway": "service", "access": "private"}),
+        (15, [5, 6], {"highway": "residential", "oneway": "yes"}),
+        (16, [3, 5], {"highway": "footway"}),
+    ]
+    elements += [
+        {"type": "way", "id": way_id, "nodes": node_ids, "tags": tags}
+        for way_id, node_ids, tags in ways
+    ]
+    return elements
+
+
+class RoadRouterTests(TestCase):
+    def setUp(self):
+        import gzip
+        import json
+        import tempfile
+
+        from .management.commands.build_road_graph import build_graph
+        from . import roads
+
+        self.graph_data = build_graph(road_elements())
+
+        handle = tempfile.NamedTemporaryFile(suffix=".json.gz", delete=False)
+        handle.close()
+        self.path = handle.name
+        self.addCleanup(lambda: __import__("os").remove(self.path))
+
+        with gzip.open(self.path, "wt", encoding="utf-8") as out:
+            json.dump(self.graph_data, out)
+
+        self.roads = roads
+        self.override = self.settings(RIDE_ROAD_GRAPH_FILE=self.path)
+        self.override.enable()
+        self.addCleanup(self.override.disable)
+        self.reset()
+        self.addCleanup(self.reset)
+
+    def reset(self):
+        self.roads._graph = None
+        self.roads._cached_route.cache_clear()
+
+    def test_builder_skips_private_roads_footways_and_dead_ends(self):
+        # The private shortcut, the footway and the one-way trap
+        # 5->6 are left out; 1, 2, 3, 4, 5 and five streets remain.
+        self.assertEqual(len(self.graph_data["nodes"]) // 2, 5)
+        self.assertEqual(len(self.graph_data["edges"]), 5)
+
+    def test_route_follows_the_roads(self):
+        result = self.roads.route([(43.2400, 76.9400), (43.2400, 76.9500)])
+
+        self.assertGreater(result["distance_m"], 0)
+        self.assertGreater(result["duration_s"], 0)
+        self.assertEqual(result["coordinates"][0], [43.24, 76.94])
+        self.assertEqual(result["coordinates"][-1], [43.24, 76.95])
+
+    def test_one_way_street_forces_a_detour(self):
+        east = self.roads.route([(43.2400, 76.9450), (43.2400, 76.9500)])
+        west = self.roads.route([(43.2400, 76.9500), (43.2400, 76.9450)])
+
+        # Eastbound uses the one-way street directly; westbound has
+        # to go round 3 -> 5 -> 4 -> 1 -> 2, not the private road.
+        self.assertLess(east["distance_m"], 500)
+        self.assertGreater(west["distance_m"], 2000)
+        self.assertNotIn([43.2375, 76.945], west["coordinates"])
+        self.assertIn([43.235, 76.94], west["coordinates"])
+
+    def test_route_endpoint(self):
+        self.client.force_login(make_user("driver"))
+
+        response = self.client.get(
+            reverse("rides:road_route"),
+            {"points": "43.2400,76.9400;43.2400,76.9500"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.json()["coordinates"])
+
+    def test_route_endpoint_validates_points(self):
+        self.client.force_login(make_user("driver"))
+        url = reverse("rides:road_route")
+
+        for points in ("", "43.24,76.94", "nonsense", "51.1,71.4;43.24,76.94"):
+            response = self.client.get(url, {"points": points})
+            self.assertEqual(response.status_code, 400, points)
+
+    def test_route_endpoint_without_a_graph(self):
+        self.override.disable()
+
+        with self.settings(RIDE_ROAD_GRAPH_FILE="/nonexistent.json.gz"):
+            self.reset()
+            self.client.force_login(make_user("driver"))
+            response = self.client.get(
+                reverse("rides:road_route"),
+                {"points": "43.2400,76.9400;43.2400,76.9500"},
+            )
+
+        self.override.enable()
+        self.assertEqual(response.status_code, 503)
+
+
 class LiveMapConsumerTests(TransactionTestCase):
     def setUp(self):
         self.viewer = make_user("viewer")

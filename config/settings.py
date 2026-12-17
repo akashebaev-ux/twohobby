@@ -190,6 +190,12 @@ RIDE_MAP_PMTILES_FILE = os.path.join(BASE_DIR, "maps", "almaty.pmtiles")
 
 RIDE_MAP_PMTILES_URL = os.getenv("RIDE_MAP_PMTILES_URL", "")
 
+# Road network for our own driving router, built with
+# `python manage.py build_road_graph`.
+RIDE_ROAD_GRAPH_FILE = os.path.join(
+    BASE_DIR, "maps", "almaty-roads.json.gz"
+)
+
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
