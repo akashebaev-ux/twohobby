@@ -65,21 +65,9 @@ document.addEventListener(
             || "&copy; OpenStreetMap contributors"
         );
 
-        if (!tileUrl) {
-            console.error(
-                "The map tile URL is missing."
-            );
-            return;
-        }
-
-        L.tileLayer(
-            tileUrl,
-            {
-                minZoom: 10,
-                maxZoom: 18,
-                attribution: tileAttribution,
-            }
-        ).addTo(map);
+        mapElement.dataset.tileUrl = tileUrl || "";
+        mapElement.dataset.tileAttribution = tileAttribution;
+        window.TwoHobbyBasemap.addTo(map, mapElement);
 
         const pickupIcon = L.divIcon({
             className: "ride-map-marker-wrapper",

@@ -8,7 +8,7 @@
 {% block extra_css %}
     <link
         rel="stylesheet"
-        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        href="{% static 'vendor/leaflet/leaflet.css' %}"
     >
 {% endblock %}
 
@@ -132,6 +132,7 @@
     <div class="ride-map-shell">
         <div
             id="client-ride-map"
+            data-pmtiles-url="{{ ride_map_pmtiles_url }}"
             data-tile-url="{{ ride_map_tile_url }}"
             data-tile-attribution="{{ ride_map_tile_attribution }}"
         ></div>
@@ -310,11 +311,11 @@
 {% endblock %}
 
 {% block extra_js %}
-    <script
-        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-    ></script>
+    <script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
+    <script src="{% static 'vendor/protomaps-leaflet/protomaps-leaflet.js' %}"></script>
+    <script src="{% static 'js/basemap.js' %}"></script>
 
     <script
-        src="{% static 'js/client-ride-map.js' %}?v=2"
+        src="{% static 'js/client-ride-map.js' %}?v=3"
     ></script>
 {% endblock %}

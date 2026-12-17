@@ -20,7 +20,10 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path, include
 
+from rides.basemap import basemap
+
 urlpatterns = [
+    path("maps/almaty.pmtiles", basemap, name="basemap"),
     path("", include('profiles.urls'), name='profile-urls'),
     path('accounts/', include('allauth.urls')),
     path('admin/', admin.site.urls),

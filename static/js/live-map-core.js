@@ -139,16 +139,12 @@
 
         L.control.zoom({ position: "topright" }).addTo(map);
 
-        const tileUrl = element.dataset.tileUrl || DEFAULT_TILE_URL;
-        const attribution = (
-            element.dataset.tileAttribution || DEFAULT_ATTRIBUTION
-        );
+        if (!element.dataset.tileUrl) {
+            element.dataset.tileUrl = DEFAULT_TILE_URL;
+            element.dataset.tileAttribution = DEFAULT_ATTRIBUTION;
+        }
 
-        L.tileLayer(tileUrl, {
-            minZoom: 10,
-            maxZoom: 18,
-            attribution,
-        }).addTo(map);
+        window.TwoHobbyBasemap.addTo(map, element);
 
         window.setTimeout(function () {
             map.invalidateSize();

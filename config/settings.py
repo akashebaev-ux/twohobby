@@ -94,6 +94,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'rides.basemap.ride_map',
             ],
         },
     },
@@ -181,6 +182,13 @@ RIDE_MAP_TILE_URL = os.getenv(
 RIDE_MAP_TILE_ATTRIBUTION = os.getenv(
     "RIDE_MAP_TILE_ATTRIBUTION"
 )
+
+# Our own Almaty base map (see docs/map-tiles.md). By default the
+# app serves maps/almaty.pmtiles itself; set RIDE_MAP_PMTILES_URL to
+# serve the file from elsewhere (for example S3 or a CDN).
+RIDE_MAP_PMTILES_FILE = os.path.join(BASE_DIR, "maps", "almaty.pmtiles")
+
+RIDE_MAP_PMTILES_URL = os.getenv("RIDE_MAP_PMTILES_URL", "")
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/

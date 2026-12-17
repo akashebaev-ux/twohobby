@@ -25,10 +25,9 @@ document.addEventListener("DOMContentLoaded", () => {
         zoomControl: true,
     });
 
-    L.tileLayer(tileUrl, {
-        attribution: tileAttribution,
-        maxZoom: 19,
-    }).addTo(map);
+    mapElement.dataset.tileUrl = tileUrl;
+    mapElement.dataset.tileAttribution = tileAttribution;
+    window.TwoHobbyBasemap.addTo(map, mapElement);
 
     L.control.scale({
         imperial: false,

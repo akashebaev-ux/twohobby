@@ -688,6 +688,82 @@ class GeocodeRidesCommandTests(TestCase):
         self.assertEqual(ride.destination_longitude, Decimal(ABAY[1]))
 
 
+class BasemapTests(TestCase):
+    def setUp(self):
+        import tempfile
+
+        handle = tempfile.NamedTemporaryFile(delete=False)
+        handle.write(bytes(range(256)) * 4)
+        handle.close()
+        self.path = handle.name
+        self.addCleanup(lambda: __import__("os").remove(self.path))
+
+    def get(self, **headers):
+        with self.settings(
+            RIDE_MAP_PMTILES_FILE=self.path,
+            RIDE_MAP_PMTILES_URL="",
+        ):
+            return self.client.get(reverse("basemap"), headers=headers)
+
+    def body(self, response):
+        if response.streaming:
+            return b"".join(response.streaming_content)
+        return response.content
+
+    def test_range_request_returns_partial_content(self):
+        response = self.get(Range="bytes=10-19")
+
+        self.assertEqual(response.status_code, 206)
+        self.assertEqual(response["Content-Range"], "bytes 10-19/1024")
+        self.assertEqual(self.body(response), bytes(range(10, 20)))
+        self.assertEqual(response["Accept-Ranges"], "bytes")
+
+    def test_open_ended_and_suffix_ranges(self):
+        self.assertEqual(len(self.body(self.get(Range="bytes=1000-"))), 24)
+        self.assertEqual(
+            self.body(self.get(Range="bytes=-4")),
+            bytes([252, 253, 254, 255]),
+        )
+
+    def test_range_past_the_end_is_rejected(self):
+        self.assertEqual(self.get(Range="bytes=5000-").status_code, 416)
+
+    def test_whole_file_without_range(self):
+        response = self.get()
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(self.body(response)), 1024)
+
+    def test_missing_map_is_404_and_pages_fall_back(self):
+        with self.settings(
+            RIDE_MAP_PMTILES_FILE="/nonexistent.pmtiles",
+            RIDE_MAP_PMTILES_URL="",
+        ):
+            self.assertEqual(
+                self.client.get(reverse("basemap")).status_code,
+                404,
+            )
+            self.client.force_login(make_user("viewer"))
+            response = self.client.get(reverse("rides:live_client"))
+
+        self.assertContains(response, 'data-pmtiles-url=""')
+
+    def test_pages_point_at_the_map(self):
+        self.client.force_login(make_user("viewer"))
+
+        with self.settings(
+            RIDE_MAP_PMTILES_FILE=self.path,
+            RIDE_MAP_PMTILES_URL="",
+        ):
+            response = self.client.get(reverse("rides:live_client"))
+
+        self.assertContains(
+            response,
+            'data-pmtiles-url="/maps/almaty.pmtiles"',
+        )
+        self.assertNotContains(response, "unpkg.com")
+
+
 class LiveMapConsumerTests(TransactionTestCase):
     def setUp(self):
         self.viewer = make_user("viewer")

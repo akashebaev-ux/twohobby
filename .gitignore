@@ -28,3 +28,4 @@ map-tiles/
 *.osm.pbf
 *.mbtiles
 *.pmtiles
+!maps/almaty.pmtiles

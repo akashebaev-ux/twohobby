@@ -41,15 +41,13 @@ document.addEventListener("DOMContentLoaded", () => {
         zoomControl: false,
     });
 
-    L.tileLayer(
-        mapElement.dataset.tileUrl
-            || "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-        {
-            attribution: mapElement.dataset.tileAttribution
-                || "&copy; OpenStreetMap contributors",
-            maxZoom: 19,
-        }
-    ).addTo(map);
+    if (!mapElement.dataset.tileUrl) {
+        mapElement.dataset.tileUrl = (
+            "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        );
+    }
+
+    window.TwoHobbyBasemap.addTo(map, mapElement);
 
     L.control.zoom({
         position: "topright",
