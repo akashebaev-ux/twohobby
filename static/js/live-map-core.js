@@ -94,7 +94,11 @@
     }
 
     function postForm(url, fields) {
-        const body = new FormData();
+        // URL-encoded rather than multipart: an empty multipart
+        // body (cancel, go offline, finish trip) is rejected by
+        // the server as malformed, while an empty URL-encoded
+        // body is valid.
+        const body = new URLSearchParams();
 
         Object.entries(fields || {}).forEach(function ([key, value]) {
             if (Array.isArray(value)) {
