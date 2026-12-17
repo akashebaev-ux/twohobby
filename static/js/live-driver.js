@@ -51,6 +51,7 @@ document.addEventListener("DOMContentLoaded", function () {
     let sendTimer = null;
     let heartbeatTimer = null;
     let connectionStatus = "connecting";
+    let centered = false;
 
     RideLive.setupSheetHandle(sheet);
 
@@ -147,14 +148,25 @@ document.addEventListener("DOMContentLoaded", function () {
             heading = RideLive.bearing(position, next);
         }
 
-        const first = !position;
         position = next;
         drawSelf();
         renderBidList();
         queueSend();
+        centerOnCarOnce();
+    }
 
-        if (first) {
-            map.setView([lat, lng], 15);
+    // Show the car (and the bids around it) the first
+    // time we know where it is, unless a trip view
+    // has already framed the map.
+    function centerOnCarOnce() {
+        if (centered || !position) {
+            return;
+        }
+
+        centered = true;
+
+        if (!trip || !trip.passengers.length) {
+            map.setView([position.lat, position.lng], 15);
         }
     }
 
@@ -807,6 +819,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     showOnline();
     drawSelf();
+    centerOnCarOnce();
     renderTrip();
     renderBidList();
 

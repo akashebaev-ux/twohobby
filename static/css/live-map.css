@@ -8,17 +8,22 @@ body:has(.live-map-page) .content {
     position: relative;
 }
 
+/* The map fills the space above the bottom sheet,
+   so pins and the map centre are never hidden. */
 .live-map-page {
     position: relative;
     height: 100%;
     min-height: 420px;
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
     background: #e8e8e8;
 }
 
 #live-map {
-    position: absolute;
-    inset: 0;
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 160px;
     z-index: 1;
 }
 
@@ -88,6 +93,7 @@ body:has(.live-map-page) .content {
 }
 
 .live-map-hint {
+    pointer-events: none;
     position: absolute;
     left: 50%;
     top: 62px;
@@ -110,12 +116,11 @@ body:has(.live-map-page) .content {
 /* Bottom sheet */
 
 .live-sheet {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    position: relative;
+    flex: 0 1 auto;
+    margin-top: -22px;
     z-index: 700;
-    max-height: 60%;
+    max-height: 62%;
     display: flex;
     flex-direction: column;
     background: #fff;

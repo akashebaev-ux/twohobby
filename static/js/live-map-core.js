@@ -154,6 +154,14 @@
             map.invalidateSize();
         }, 200);
 
+        // Keep tiles and pins right when the bottom
+        // sheet grows, shrinks or collapses.
+        if (window.ResizeObserver) {
+            new ResizeObserver(function () {
+                map.invalidateSize({ pan: false });
+            }).observe(element);
+        }
+
         return map;
     }
 

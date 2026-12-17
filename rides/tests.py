@@ -664,6 +664,30 @@ class ClientSearchRequestTests(TestCase):
         self.assertEqual(response.status_code, 302)
 
 
+class GeocodeRidesCommandTests(TestCase):
+    @mock.patch("rides.management.commands.geocode_rides.time.sleep")
+    @mock.patch(
+        "rides.management.commands.geocode_rides.geocode_location",
+        return_value=(Decimal(ABAY[0]), Decimal(ABAY[1])),
+    )
+    def test_fills_missing_coordinates(self, geocode, sleep):
+        from django.core.management import call_command
+
+        ride = Ride.objects.create(
+            driver=make_user("driver"),
+            start_name="Abay",
+            destination_name="Dostyk",
+            departure_time=timezone.now(),
+            available_seats=3,
+        )
+
+        call_command("geocode_rides", stdout=mock.MagicMock())
+
+        ride.refresh_from_db()
+        self.assertEqual(ride.start_latitude, Decimal(ABAY[0]))
+        self.assertEqual(ride.destination_longitude, Decimal(ABAY[1]))
+
+
 class LiveMapConsumerTests(TransactionTestCase):
     def setUp(self):
         self.viewer = make_user("viewer")
