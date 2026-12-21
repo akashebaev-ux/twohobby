@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 
 {% block topbar %}{% endblock %}
 {% block bottom_nav %}{% endblock %}
@@ -11,12 +11,12 @@
         <h1 class="landing-title">TwoHobby</h1>
 
         <p class="landing-subtitle">
-            Meet people nearby who share your interests
+            {% translate "Meet people nearby who share your interests" %}
         </p>
 
         <img
             src="{% static 'images/heart-logo.webp' %}"
-            alt="TwoHobby heart logo"
+            alt="{% translate 'TwoHobby heart logo' %}"
             class="landing-heart"
             width="330"
             height="330"
@@ -24,12 +24,16 @@
 
         <div class="landing-actions">
             <a href="{% url 'account_login' %}" class="landing-btn">
-                LOGIN
+                {% translate "LOGIN" %}
             </a>
 
             <a href="{% url 'account_signup' %}" class="landing-btn">
-                REGISTER
+                {% translate "REGISTER" %}
             </a>
+        </div>
+
+        <div class="landing-language">
+            {% include "includes/language_switcher.html" with switcher_id="landing" %}
         </div>
 
     </div>

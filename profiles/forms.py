@@ -2,6 +2,7 @@
 
 
 from django import forms
+from django.utils.translation import gettext_lazy as _
 from .models import Profile
 
 
@@ -19,3 +20,12 @@ class ProfileForm(forms.ModelForm):
             "looking_for",
             "profile_image",
         ]
+        labels = {
+            "display_name": _("Display name"),
+            "age": _("Age"),
+            "bio": _("Bio"),
+            "location": _("Location"),
+            "gender": _("Gender"),
+            "looking_for": _("Looking for"),
+            "profile_image": _("Profile image"),
+        }

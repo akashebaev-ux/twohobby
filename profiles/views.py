@@ -11,6 +11,7 @@ from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views import generic
 from django.views.decorators.http import require_POST
+from django.utils.translation import gettext as _
 
 from matches.models import BlockedUser, Swipe
 
@@ -316,7 +317,7 @@ def delete_profile(request):
 
     messages.success(
         request,
-        "Your account has been permanently deleted.",
+        _("Your account has been permanently deleted."),
     )
 
     return redirect("landing")

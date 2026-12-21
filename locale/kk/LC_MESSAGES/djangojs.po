@@ -1,0 +1,315 @@
+# TwoHobby interface translations.
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: TwoHobby\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 05:43+0000\n"
+"PO-Revision-Date: 2026-12-21 12:00+0500\n"
+"Last-Translator: TwoHobby\n"
+"Language-Team: kk\n"
+"Language: kk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+
+msgid "Call ended"
+msgstr "Қоңырау аяқталды"
+
+msgid "Call declined"
+msgstr "Қоңыраудан бас тартылды"
+
+msgid "No answer"
+msgstr "Жауап жоқ"
+
+msgid "This call is no longer available"
+msgstr "Бұл қоңырау енді қолжетімсіз"
+
+msgid "Today's call time is used up"
+msgstr "Бүгінгі қоңырау уақыты таусылды"
+
+msgid "Couldn't connect the call. Please try again."
+msgstr "Қоңырауды қосу мүмкін болмады. Қайталап көріңіз."
+
+msgid "The other person's microphone is off"
+msgstr "Әңгімелесушінің микрофоны өшірулі"
+
+msgid "Decline"
+msgstr "Бас тарту"
+
+msgid "Hang up"
+msgstr "Тұтқаны қою"
+
+msgid "%(time)s left today"
+msgstr "Бүгін қалды: %(time)s"
+
+msgid "Tap anywhere to hear the call"
+msgstr "Әңгімелесушіні есту үшін кез келген жерді басыңыз"
+
+msgid "Connected"
+msgstr "Қосылды"
+
+msgid "Reconnecting…"
+msgstr "Қайта қосылуда…"
+
+msgid "Calling…"
+msgstr "Қоңырау шалынуда…"
+
+msgid "Allow microphone access to make calls."
+msgstr "Қоңырау шалу үшін микрофонға рұқсат беріңіз."
+
+msgid "No connection. Please reload the page."
+msgstr "Байланыс жоқ. Бетті жаңартыңыз."
+
+msgid "Connecting…"
+msgstr "Қосылуда…"
+
+msgid "Allow microphone access to answer calls."
+msgstr "Қоңырауға жауап беру үшін микрофонға рұқсат беріңіз."
+
+msgid "Chat image"
+msgstr "Чаттағы сурет"
+
+msgid "Image must be smaller than 2MB."
+msgstr "Сурет 2 МБ-тан кіші болуы керек."
+
+msgid "Departure:"
+msgstr "Жолға шығу:"
+
+msgid "Remaining seats:"
+msgstr "Қалған орындар:"
+
+msgid "View ride"
+msgstr "Сапарды көру"
+
+msgid "Age must be between 18 and 100."
+msgstr "Жас 18 бен 100 аралығында болуы керек."
+
+msgid "%(name)s is calling you…"
+msgstr "%(name)s сізге қоңырау шалып жатыр…"
+
+msgid "Tap the map to set your pickup point"
+msgstr "Отырғызу орнын белгілеу үшін картаны басыңыз"
+
+msgid "Tap the map to set your destination"
+msgstr "Баратын жерді белгілеу үшін картаны басыңыз"
+
+msgid "Pickup pinned on the map"
+msgstr "Отырғызу орны картада белгіленді"
+
+msgid "Destination pinned on the map"
+msgstr "Баратын жер картада белгіленді"
+
+msgid "Location is not available on this device."
+msgstr "Бұл құрылғыда орналасуды анықтау қолжетімсіз."
+
+msgid "Could not get your location. Tap the map to set your pickup point."
+msgstr ""
+"Орналасқан жеріңізді анықтау мүмкін болмады. Отырғызу орнын белгілеу үшін "
+"картаны басыңыз."
+
+msgid "Car"
+msgstr "Көлік"
+
+msgid "%(count)s free seat"
+msgid_plural "%(count)s free seats"
+msgstr[0] "%(count)s бос орын"
+msgstr[1] "%(count)s бос орын"
+
+msgid "%(driver)s accepted your offer."
+msgstr "%(driver)s ұсынысыңызды қабылдады."
+
+msgid "Set your pickup point first."
+msgstr "Алдымен отырғызу орнын белгілеңіз."
+
+msgid "Set your destination."
+msgstr "Баратын жерді белгілеңіз."
+
+msgid "Enter the price you offer."
+msgstr "Ұсынатын бағаңызды енгізіңіз."
+
+msgid "Sending…"
+msgstr "Жіберілуде…"
+
+msgid "Offer your price"
+msgstr "Бағаңызды ұсыныңыз"
+
+msgid "Live"
+msgstr "Желіде"
+
+msgid "Offline"
+msgstr "Желіде емес"
+
+msgid "Online"
+msgstr "Желіде"
+
+msgid "%(count)s bid"
+msgid_plural "%(count)s bids"
+msgstr[0] "%(count)s өтінім"
+msgstr[1] "%(count)s өтінім"
+
+msgid "%(count)s on your route"
+msgstr "Жолыңызда: %(count)s"
+
+msgid "%(count)s client in car"
+msgid_plural "%(count)s clients in car"
+msgstr[0] "Көлікте %(count)s клиент"
+msgstr[1] "Көлікте %(count)s клиент"
+
+msgid "Your car: drag to correct your location"
+msgstr "Көлігіңіз: орныңызды түзету үшін сүйреңіз"
+
+msgid "%(km)s km"
+msgstr "%(km)s км"
+
+msgid "%(m)s m"
+msgstr "%(m)s м"
+
+msgid ""
+"Your location is approximate (±%(size)s). Drag your car to where you are."
+msgstr ""
+"Орналасқан жеріңіз шамамен анықталды (±%(size)s). Көлігіңізді тұрған "
+"жеріңізге сүйреңіз."
+
+msgid "Location is off. Tap the map to place your car."
+msgstr "Орналасуды анықтау өшірулі. Көлікті қою үшін картаны басыңыз."
+
+msgid "Tap the map to place your car."
+msgstr "Көлікті қою үшін картаны басыңыз."
+
+msgid "Waiting for your location…"
+msgstr "Орналасқан жеріңіз күтілуде…"
+
+msgid "Go online to share your position."
+msgstr "Орныңызды көрсету үшін желіге шығыңыз."
+
+msgid "Your destination: drag to change"
+msgstr "Баратын жеріңіз: өзгерту үшін сүйреңіз"
+
+msgid "Tap the map where you are going"
+msgstr "Баратын жеріңізді картадан басыңыз"
+
+msgid "Waiting for your location to plan the route…"
+msgstr "Маршрут құру үшін орналасқан жеріңіз күтілуде…"
+
+msgid "To %(place)s:"
+msgstr "%(place)s дейін:"
+
+msgid "Trip:"
+msgstr "Сапар:"
+
+msgid "%(km)s km · %(minutes)s min"
+msgstr "%(km)s км · %(minutes)s мин"
+
+msgid "Road route unavailable; showing a direct line."
+msgstr "Жол маршруты қолжетімсіз; тура сызық көрсетілді."
+
+msgid "Auto-picked %(count)s client on your route"
+msgid_plural "Auto-picked %(count)s clients on your route"
+msgstr[0] "Жолыңыздағы %(count)s клиент автоматты түрде алынды"
+msgstr[1] "Жолыңыздағы %(count)s клиент автоматты түрде алынды"
+
+msgid "%(km)s km away"
+msgstr "%(km)s км қашықтықта"
+
+msgid "On your route"
+msgstr "Жолыңызда"
+
+msgid ""
+"No client bids right now. New bids appear here and on the map as soon as "
+"they are posted."
+msgstr ""
+"Қазір клиент өтінімдері жоқ. Жаңа өтінімдер жарияланған бойда осы жерде және"
+" картада пайда болады."
+
+msgid "Pick %(count)s on my route"
+msgid_plural "Pick all %(count)s on my route"
+msgstr[0] "Жолымдағы %(count)s клиентті алу"
+msgstr[1] "Жолымдағы барлық %(count)s клиентті алу"
+
+msgid "No bids on your route yet"
+msgstr "Жолыңызда әзірге өтінім жоқ"
+
+msgid "Select clients on the map"
+msgstr "Картадан клиенттерді таңдаңыз"
+
+msgid "Needs %(needed)s seats · you have %(free)s free"
+msgstr "%(needed)s орын керек · сізде %(free)s бос"
+
+msgid "Pick %(count)s client"
+msgid_plural "Pick %(count)s clients"
+msgstr[0] "%(count)s клиентті алу"
+msgstr[1] "%(count)s клиентті алу"
+
+msgid "%(count)s of the selected clients was already taken by another driver."
+msgid_plural ""
+"%(count)s of the selected clients were already taken by another driver."
+msgstr[0] ""
+"Таңдалған клиенттердің ішінен %(count)s клиентті басқа жүргізуші алып қойды."
+msgstr[1] ""
+"Таңдалған клиенттердің ішінен %(count)s клиентті басқа жүргізуші алып қойды."
+
+msgid "pickup"
+msgstr "отырғызу"
+
+msgid "drop-off"
+msgstr "түсіру"
+
+msgid "Chat"
+msgstr "Чат"
+
+msgid "Current trip"
+msgstr "Ағымдағы сапар"
+
+msgid "%(count)s client"
+msgid_plural "%(count)s clients"
+msgstr[0] "%(count)s клиент"
+msgstr[1] "%(count)s клиент"
+
+msgid "%(count)s free seat left"
+msgid_plural "%(count)s free seats left"
+msgstr[0] "%(count)s бос орын қалды"
+msgstr[1] "%(count)s бос орын қалды"
+
+msgid "Show route"
+msgstr "Маршрутты көрсету"
+
+msgid "Finish trip"
+msgstr "Сапарды аяқтау"
+
+msgid "Finish this trip for all clients?"
+msgstr "Барлық клиенттер үшін сапарды аяқтау керек пе?"
+
+msgid "No connection. Please try again."
+msgstr "Байланыс жоқ. Қайталап көріңіз."
+
+msgid "Something went wrong."
+msgstr "Бірдеңе дұрыс болмады."
+
+msgid "Start:"
+msgstr "Басталуы:"
+
+msgid "Destination:"
+msgstr "Баратын жер:"
+
+msgid "Starting point"
+msgstr "Шығатын жер"
+
+msgid "Destination"
+msgstr "Баратын жер"
+
+msgid "Distance: %(km)s km"
+msgstr "Қашықтық: %(km)s км"
+
+msgid "Estimated time: %(minutes)s minutes"
+msgstr "Шамамен уақыт: %(minutes)s мин"
+
+msgid "Route unavailable"
+msgstr "Маршрут қолжетімсіз"
+
+msgid ""
+"A direct line is shown because the road routing service could not return a "
+"route."
+msgstr ""
+"Жол маршруты қызметі маршрут құра алмағандықтан, тура сызық көрсетілді."

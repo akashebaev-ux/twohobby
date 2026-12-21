@@ -1,7 +1,8 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block title %}
-    Ride details
+    {% translate "Ride details" %}
 {% endblock %}
 
 {% block filter_button %}
@@ -9,7 +10,7 @@
         href="javascript:history.back()"
         class="filter-btn"
     >
-        ← Back
+        {% translate "← Back" %}
     </a>
 {% endblock %}
 
@@ -22,47 +23,38 @@
     </h1>
 
     <p>
-        Driver:
-        {{ ride.driver.profile.display_name|default:ride.driver.username }}
+        {% blocktranslate trimmed with display_name=ride.driver.profile.display_name|default:ride.driver.username %}Driver: {{ display_name }}{% endblocktranslate %}
     </p>
 
     <p>
-        Departure:
-        {{ ride.departure_time|date:"M j, Y H:i" }}
+        {% blocktranslate trimmed with departure_time=ride.departure_time|date:"M j, Y H:i" %}Departure: {{ departure_time }}{% endblocktranslate %}
     </p>
 
     <p>
-        Available seats:
-        {{ ride.available_seats }}
+        {% blocktranslate trimmed with available_seats=ride.available_seats %}Available seats: {{ available_seats }}{% endblocktranslate %}
     </p>
 
     <p>
-        Remaining seats:
-        {{ ride.remaining_seats }}
+        {% blocktranslate trimmed with remaining_seats=ride.remaining_seats %}Remaining seats: {{ remaining_seats }}{% endblocktranslate %}
     </p>
 
     <p>
-        Status:
-        {{ ride.get_status_display }}
+        {% blocktranslate trimmed with get_status_display=ride.get_status_display %}Status: {{ get_status_display }}{% endblocktranslate %}
     </p>
 
     <p>
-        Schedule:
-        {{ ride.get_trip_type_display }}
+        {% blocktranslate trimmed with get_trip_type_display=ride.get_trip_type_display %}Schedule: {{ get_trip_type_display }}{% endblocktranslate %}
     </p>
 
     {% if ride.trip_type == "recurring" %}
         <p>
-            Days:
-            {{ ride.recurring_days }}
+            {% blocktranslate trimmed with recurring_days=ride.recurring_days %}Days: {{ recurring_days }}{% endblocktranslate %}
         </p>
     {% endif %}
 
     {% if ride.car_brand or ride.car_model %}
         <p>
-            Car:
-            {{ ride.car_brand }}
-            {{ ride.car_model }}
+            {% blocktranslate trimmed with car_brand=ride.car_brand car_model=ride.car_model %}Car: {{ car_brand }} {{ car_model }}{% endblocktranslate %}
 
             {% if ride.car_year %}
                 ({{ ride.car_year }})
@@ -90,7 +82,7 @@
                 href="{% url 'rides:edit_ride' ride.pk %}"
                 class="filter-btn"
             >
-                Edit ride
+                {% translate "Edit ride" %}
             </a>
 
             {% if ride.status == "planned" %}
@@ -104,7 +96,7 @@
                         type="submit"
                         class="filter-btn"
                     >
-                        Cancel ride
+                        {% translate "Cancel ride" %}
                     </button>
                 </form>
             {% endif %}
@@ -113,18 +105,18 @@
 
     {% if request.user == ride.driver %}
         <section>
-            <h2>Client bids</h2>
+            <h2>{% translate "Client bids" %}</h2>
 
             {% for bid in passenger_requests %}
                 <article class="client-bid-card">
 
                     {% if bid.matches %}
                         <p class="bid-match">
-                            ✓ Matches your driving plan
+                            {% translate "✓ Matches your driving plan" %}
                         </p>
                     {% else %}
                         <p class="bid-no-match">
-                            ✗ Does not fully match your driving plan
+                            {% translate "✗ Does not fully match your driving plan" %}
                         </p>
                     {% endif %}
 
@@ -141,48 +133,40 @@
                     </h3>
 
                     <p>
-                        Pickup:
-                        {{ bid.pickup_point }}
+                        {% blocktranslate trimmed with pickup_point=bid.pickup_point %}Pickup: {{ pickup_point }}{% endblocktranslate %}
                     </p>
 
                     <p>
-                        Drop-off:
-                        {{ bid.dropoff_point }}
+                        {% blocktranslate trimmed with dropoff_point=bid.dropoff_point %}Drop-off: {{ dropoff_point }}{% endblocktranslate %}
                     </p>
 
                     {% if bid.preferred_time %}
                         <p>
-                            Preferred time:
-                            {{ bid.preferred_time|time:"H:i" }}
+                            {% blocktranslate trimmed with preferred_time=bid.preferred_time|time:"H:i" %}Preferred time: {{ preferred_time }}{% endblocktranslate %}
                         </p>
                     {% endif %}
 
                     <p>
-                        Seats:
-                        {{ bid.seats_requested }}
+                        {% blocktranslate trimmed with seats_requested=bid.seats_requested %}Seats: {{ seats_requested }}{% endblocktranslate %}
                     </p>
 
                     <p>
-                        Offered price:
-                        {{ bid.offered_price }} ₸
+                        {% blocktranslate trimmed with offered_price=bid.offered_price %}Offered price: {{ offered_price }} ₸{% endblocktranslate %}
                     </p>
 
                     <p>
-                        Schedule:
-                        {{ bid.get_trip_type_display }}
+                        {% blocktranslate trimmed with get_trip_type_display=bid.get_trip_type_display %}Schedule: {{ get_trip_type_display }}{% endblocktranslate %}
                     </p>
 
                     {% if bid.trip_type == "recurring" %}
                         <p>
-                            Days:
-                            {{ bid.recurring_days }}
+                            {% blocktranslate trimmed with recurring_days=bid.recurring_days %}Days: {{ recurring_days }}{% endblocktranslate %}
                         </p>
                     {% endif %}
 
                     {% if bid.message %}
                         <p>
-                            Message:
-                            {{ bid.message }}
+                            {% blocktranslate trimmed with message=bid.message %}Message: {{ message }}{% endblocktranslate %}
                         </p>
                     {% endif %}
 
@@ -198,7 +182,7 @@
                                     type="submit"
                                     class="filter-btn"
                                 >
-                                    Accept bid
+                                    {% translate "Accept bid" %}
                                 </button>
                             </form>
 
@@ -212,7 +196,7 @@
                                     type="submit"
                                     class="filter-btn"
                                 >
-                                    Reject bid
+                                    {% translate "Reject bid" %}
                                 </button>
                             </form>
                         </div>
@@ -220,8 +204,7 @@
                     {% elif bid.status == "pending" %}
 
                         <p>
-                            This bid cannot be accepted because it does not
-                            fully match the driving plan.
+                            {% blocktranslate trimmed %}This bid cannot be accepted because it does not fully match the driving plan.{% endblocktranslate %}
                         </p>
 
                         <form
@@ -234,15 +217,14 @@
                                 type="submit"
                                 class="filter-btn"
                             >
-                                Reject bid
+                                {% translate "Reject bid" %}
                             </button>
                         </form>
 
                     {% else %}
 
                         <p>
-                            Status:
-                            {{ bid.get_status_display }}
+                            {% blocktranslate trimmed with get_status_display=bid.get_status_display %}Status: {{ get_status_display }}{% endblocktranslate %}
                         </p>
 
                     {% endif %}
@@ -251,7 +233,7 @@
             {% empty %}
 
                 <p>
-                    No client bids yet.
+                    {% translate "No client bids yet." %}
                 </p>
 
             {% endfor %}

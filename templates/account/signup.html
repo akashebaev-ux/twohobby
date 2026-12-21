@@ -13,8 +13,8 @@
         <h1>{% trans "Sign Up" %}</h1>
 
         <p class="auth-link">
-            Already have an account?
-            <a href="{{ login_url }}">Sign in</a>
+            {% translate "Already have an account?" %}
+            <a href="{{ login_url }}">{% translate "Sign in" %}</a>
         </p>
 
         {% if not SOCIALACCOUNT_ONLY %}

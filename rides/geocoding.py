@@ -2,6 +2,7 @@ from decimal import Decimal, InvalidOperation
 
 import requests
 from django.conf import settings
+from django.utils.translation import gettext as _
 
 
 NOMINATIM_URL = (
@@ -54,7 +55,7 @@ def geocode_location(location_name):
 
     if not location_name.strip():
         raise GeocodingError(
-            "Location cannot be empty."
+            _("Location cannot be empty.")
         )
 
     params = {
@@ -84,12 +85,12 @@ def geocode_location(location_name):
 
     except (requests.RequestException, ValueError) as exc:
         raise GeocodingUnavailable(
-            "Geocoding service unavailable."
+            _("Geocoding service unavailable.")
         ) from exc
 
     if not results:
         raise GeocodingError(
-            f'"{location_name}" not found.'
+            _("“%(place)s” was not found.") % {"place": location_name}
         )
 
     try:
@@ -101,7 +102,7 @@ def geocode_location(location_name):
         InvalidOperation,
     ) as exc:
         raise GeocodingError(
-            "Invalid location data."
+            _("Invalid location data.")
         ) from exc
 
     if not is_inside_almaty(
@@ -109,7 +110,7 @@ def geocode_location(location_name):
         longitude,
     ):
         raise GeocodingError(
-            "Location must be inside Almaty."
+            _("Location must be inside Almaty.")
         )
 
     return (

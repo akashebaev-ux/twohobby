@@ -2,6 +2,7 @@
 
 
 from django import forms
+from django.utils.translation import gettext_lazy as _
 from .models import LikePost, LikeComment
 
 
@@ -13,7 +14,7 @@ class LikePostForm(forms.ModelForm):
         fields = ["body"]
         widgets = {
             "body": forms.Textarea(attrs={
-                "placeholder": "Share something with liked people...",
+                "placeholder": _("Share something with liked people..."),
                 "rows": 3,
             })
         }
@@ -28,6 +29,6 @@ class LikeCommentForm(forms.ModelForm):
 
         widgets = {
             "body": forms.TextInput(attrs={
-                "placeholder": "Reply...",
+                "placeholder": _("Reply..."),
             })
         }

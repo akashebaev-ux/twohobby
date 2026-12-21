@@ -1,7 +1,8 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block title %}
-    Ride Activity
+    {% translate "Ride Activity" %}
 {% endblock %}
 
 {% block filter_button %}
@@ -9,7 +10,7 @@
         href="{% url 'rides:driver_ride_list' %}"
         class="filter-btn"
     >
-        Back to Driver Plans
+        {% translate "Back to Driver Plans" %}
     </a>
 {% endblock %}
 
@@ -17,14 +18,14 @@
 <div class="container ride-activity-page">
 
     <section class="driver-orders-section">
-        <h2>My routes</h2>
+        <h2>{% translate "My routes" %}</h2>
 
         {% for ride in created_rides %}
             <article class="driver-route-order-card">
                 <header class="driver-route-header">
                     <div>
                         <span class="driver-route-label">
-                            My route
+                            {% translate "My route" %}
                         </span>
 
                         <h3>
@@ -44,9 +45,7 @@
                         </span>
 
                         <span>
-                            {{ ride.remaining_seats }}
-                            seat{{ ride.remaining_seats|pluralize }}
-                            left
+                            {% blocktranslate trimmed count seats=ride.remaining_seats %}{{ seats }} seat left{% plural %}{{ seats }} seats left{% endblocktranslate %}
                         </span>
                     </div>
                 </header>
@@ -63,11 +62,11 @@
 
                                         {% if item.matches_schedule %}
                                             <span class="order-match-badge">
-                                                Matches your schedule
+                                                {% translate "Matches your schedule" %}
                                             </span>
                                         {% else %}
                                             <span class="order-warning-badge">
-                                                Different schedule
+                                                {% translate "Different schedule" %}
                                             </span>
                                         {% endif %}
                                     </div>
@@ -80,24 +79,20 @@
 
                                     <div class="passenger-order-details">
                                         <span>
-                                            Date:
-                                            {{ order.preferred_date|date:"M j, Y" }}
+                                            {% blocktranslate trimmed with preferred_date=order.preferred_date|date:"M j, Y" %}Date: {{ preferred_date }}{% endblocktranslate %}
                                         </span>
 
                                         <span>
-                                            Time:
-                                            {{ order.preferred_time|time:"H:i" }}
+                                            {% blocktranslate trimmed with preferred_time=order.preferred_time|time:"H:i" %}Time: {{ preferred_time }}{% endblocktranslate %}
                                         </span>
 
                                         <span>
-                                            Passengers:
-                                            {{ order.seats_requested }}
+                                            {% blocktranslate trimmed with seats_requested=order.seats_requested %}Passengers: {{ seats_requested }}{% endblocktranslate %}
                                         </span>
 
                                         {% if order.message %}
                                             <span>
-                                                Message:
-                                                {{ order.message }}
+                                                {% blocktranslate trimmed with message=order.message %}Message: {{ message }}{% endblocktranslate %}
                                             </span>
                                         {% endif %}
                                     </div>
@@ -106,7 +101,7 @@
                                 <aside class="passenger-order-actions">
                                     <div class="passenger-order-price">
                                         <span>
-                                            Offer
+                                            {% translate "Offer" %}
                                         </span>
 
                                         <strong>
@@ -126,7 +121,7 @@
                                                     type="submit"
                                                     class="order-accept-btn"
                                                 >
-                                                    Accept
+                                                    {% translate "Accept" %}
                                                 </button>
                                             </form>
 
@@ -140,7 +135,7 @@
                                                     type="submit"
                                                     class="order-decline-btn"
                                                 >
-                                                    Decline
+                                                    {% translate "Decline" %}
                                                 </button>
                                             </form>
                                         </div>
@@ -154,7 +149,7 @@
                         {% endwith %}
                     {% empty %}
                         <p class="empty-driver-orders">
-                            No open passenger requests yet.
+                            {% translate "No open passenger requests yet." %}
                         </p>
                     {% endfor %}
                 </div>
@@ -162,21 +157,21 @@
         {% empty %}
             <div class="empty-activity-card">
                 <p>
-                    You have not created any driving plans yet.
+                    {% translate "You have not created any driving plans yet." %}
                 </p>
 
                 <a
                     href="{% url 'rides:create_ride' %}"
                     class="filter-btn"
                 >
-                    Create driving plan
+                    {% translate "Create driving plan" %}
                 </a>
             </div>
         {% endfor %}
     </section>
 
     <section class="my-passenger-requests-section">
-        <h2>My passenger requests</h2>
+        <h2>{% translate "My passenger requests" %}</h2>
 
         {% for request_item in passenger_requests %}
             <article class="passenger-request-summary">
@@ -188,40 +183,32 @@
                     </h3>
 
                     <p>
-                        Date:
-                        {{ request_item.preferred_date|date:"M j, Y" }}
+                        {% blocktranslate trimmed with preferred_date=request_item.preferred_date|date:"M j, Y" %}Date: {{ preferred_date }}{% endblocktranslate %}
                     </p>
 
                     <p>
-                        Time:
-                        {{ request_item.preferred_time|time:"H:i" }}
+                        {% blocktranslate trimmed with preferred_time=request_item.preferred_time|time:"H:i" %}Time: {{ preferred_time }}{% endblocktranslate %}
                     </p>
 
                     <p>
-                        Passengers:
-                        {{ request_item.seats_requested }}
+                        {% blocktranslate trimmed with seats_requested=request_item.seats_requested %}Passengers: {{ seats_requested }}{% endblocktranslate %}
                     </p>
 
                     {% if request_item.ride %}
                         <p>
-                            Driver:
-                            {{ request_item.ride.driver.profile.display_name|default:request_item.ride.driver.username }}
+                            {% blocktranslate trimmed with display_name=request_item.ride.driver.profile.display_name|default:request_item.ride.driver.username %}Driver: {{ display_name }}{% endblocktranslate %}
                         </p>
 
                         <p>
-                            Driver route:
-                            {{ request_item.ride.start_name }}
-                            →
-                            {{ request_item.ride.destination_name }}
+                            {% blocktranslate trimmed with start_name=request_item.ride.start_name destination_name=request_item.ride.destination_name %}Driver route: {{ start_name }} → {{ destination_name }}{% endblocktranslate %}
                         </p>
 
                         <p>
-                            Departure:
-                            {{ request_item.ride.departure_time|date:"M j, Y, H:i" }}
+                            {% blocktranslate trimmed with departure_time=request_item.ride.departure_time|date:"M j, Y, H:i" %}Departure: {{ departure_time }}{% endblocktranslate %}
                         </p>
                     {% else %}
                         <p>
-                            Waiting for a driver
+                            {% translate "Waiting for a driver" %}
                         </p>
                     {% endif %}
                 </div>
@@ -240,7 +227,7 @@
                             href="{% url 'rides:ride_detail' request_item.ride.pk %}"
                             class="choose-driver-btn"
                         >
-                            View accepted ride
+                            {% translate "View accepted ride" %}
                         </a>
                     {% endif %}
 
@@ -249,14 +236,14 @@
                             href="{% url 'rides:ride_tracking' request_item.pk %}"
                             class="tracking-open-btn"
                         >
-                            Track ride
+                            {% translate "Track ride" %}
                         </a>
                     {% endif %}
                 </div>
             </article>
         {% empty %}
             <p>
-                You have not published any passenger requests yet.
+                {% translate "You have not published any passenger requests yet." %}
             </p>
         {% endfor %}
     </section>

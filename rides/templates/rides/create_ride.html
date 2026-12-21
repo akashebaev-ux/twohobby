@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 
 {% block title %}
-    Create Driving Plan
+    {% translate "Create Driving Plan" %}
 {% endblock %}
 
 {% block filter_button %}
@@ -11,11 +11,11 @@
         class="filter-btn"
     >
         <span class="back-text-full">
-            Back to Driver Plans
+            {% translate "Back to Driver Plans" %}
         </span>
 
         <span class="back-text-short">
-            ← Back
+            {% translate "← Back" %}
         </span>
     </a>
 {% endblock %}
@@ -27,10 +27,10 @@
             <span class="driver-plan-icon">🚘</span>
 
             <div>
-                <h1>My driving plan</h1>
+                <h1>{% translate "My driving plan" %}</h1>
 
                 <p>
-                    Add your route, schedule and car details.
+                    {% translate "Add your route, schedule and car details." %}
                 </p>
             </div>
         </div>
@@ -54,7 +54,7 @@
 
                     <div class="driver-input-content">
                         <label for="{{ form.start_name.id_for_label }}">
-                            Starting point
+                            {% translate "Starting point" %}
                         </label>
 
                         {{ form.start_name }}
@@ -72,7 +72,7 @@
 
                     <div class="driver-input-content">
                         <label for="{{ form.destination_name.id_for_label }}">
-                            Destination
+                            {% translate "Destination" %}
                         </label>
 
                         {{ form.destination_name }}
@@ -89,7 +89,7 @@
             <div class="driver-form-grid">
                 <div class="driver-form-control">
                     <label for="{{ form.departure_time.id_for_label }}">
-                        Departure time
+                        {% translate "Departure time" %}
                     </label>
 
                     {{ form.departure_time }}
@@ -103,7 +103,7 @@
 
                 <div class="driver-form-control">
                     <label for="{{ form.available_seats.id_for_label }}">
-                        Available seats
+                        {% translate "Available seats" %}
                     </label>
 
                     {{ form.available_seats }}
@@ -117,12 +117,12 @@
             </div>
 
             <section class="driver-form-section">
-                <h2>Car details</h2>
+                <h2>{% translate "Car details" %}</h2>
 
                 <div class="driver-form-grid">
                     <div class="driver-form-control">
                         <label for="{{ form.car_brand.id_for_label }}">
-                            Car brand
+                            {% translate "Car brand" %}
                         </label>
 
                         {{ form.car_brand }}
@@ -136,7 +136,7 @@
 
                     <div class="driver-form-control">
                         <label for="{{ form.car_model.id_for_label }}">
-                            Car model
+                            {% translate "Car model" %}
                         </label>
 
                         {{ form.car_model }}
@@ -150,7 +150,7 @@
 
                     <div class="driver-form-control">
                         <label for="{{ form.car_year.id_for_label }}">
-                            Car year
+                            {% translate "Car year" %}
                         </label>
 
                         {{ form.car_year }}
@@ -164,7 +164,7 @@
 
                     <div class="driver-form-control">
                         <label for="{{ form.car_image.id_for_label }}">
-                            Car image
+                            {% translate "Car image" %}
                         </label>
 
                         {{ form.car_image }}
@@ -179,11 +179,11 @@
             </section>
 
             <section class="driver-form-section">
-                <h2>Trip schedule</h2>
+                <h2>{% translate "Trip schedule" %}</h2>
 
                 <div class="driver-form-control">
                     <label for="{{ form.trip_type.id_for_label }}">
-                        Trip type
+                        {% translate "Trip type" %}
                     </label>
 
                     {{ form.trip_type }}
@@ -200,7 +200,7 @@
                     class="recurring-days-section"
                 >
                     <p class="driver-form-label">
-                        Recurring days
+                        {% translate "Recurring days" %}
                     </p>
 
                     <div class="recurring-day-grid">
@@ -225,7 +225,7 @@
 
             <div class="driver-form-control">
                 <label for="{{ form.description.id_for_label }}">
-                    Description
+                    {% translate "Description" %}
                 </label>
 
                 {{ form.description }}
@@ -241,7 +241,7 @@
                 type="submit"
                 class="publish-driver-plan-btn"
             >
-                Publish driving plan
+                {% translate "Publish driving plan" %}
             </button>
         </form>
     </section>
@@ -286,7 +286,7 @@
             );
 
             defaultOption.value = "";
-            defaultOption.textContent = "Choose car model";
+            defaultOption.textContent = gettext("Choose car model");
 
             modelSelect.appendChild(defaultOption);
 

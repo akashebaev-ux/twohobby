@@ -1,5 +1,5 @@
 /* jshint esversion: 11 */
-/* global currentUser */
+/* global currentUser, gettext, interpolate */
 
 /**
  * Incoming call popup, shown on every page.
@@ -79,7 +79,11 @@
             ringingCallId = data.call_id;
             globalCallPanel.dataset.roomId = data.room_id;
             document.getElementById("global-call-status").textContent =
-                `${data.username} is calling you...`;
+                interpolate(
+                    gettext("%(name)s is calling you…"),
+                    { name: data.username },
+                    true
+                );
             globalCallPanel.classList.remove("hidden");
             return;
         }

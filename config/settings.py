@@ -75,6 +75,8 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    # Picks the language: chosen one (cookie), else the browser's.
+    'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -170,6 +172,18 @@ LANGUAGE_CODE = 'en-us'
 TIME_ZONE = 'UTC'
 
 USE_I18N = True
+
+LANGUAGES = [
+    ("en", "English"),
+    ("ru", "Русский"),
+    ("kk", "Қазақша"),
+    ("sv", "Svenska"),
+]
+
+LOCALE_PATHS = [BASE_DIR / "locale"]
+
+# Remember the chosen language for a year.
+LANGUAGE_COOKIE_AGE = 365 * 24 * 60 * 60
 
 USE_TZ = True
 

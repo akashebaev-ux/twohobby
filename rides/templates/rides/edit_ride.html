@@ -1,8 +1,9 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block content %}
 <div class="container">
-    <h1>Edit Ride</h1>
+    <h1>{% translate "Edit Ride" %}</h1>
 
     <form
         method="POST"
@@ -13,12 +14,12 @@
         {{ form.as_p }}
 
         <button type="submit">
-            Save Changes
+            {% translate "Save Changes" %}
         </button>
     </form>
 
     <a href="{% url 'rides:ride_detail' ride.pk %}">
-        Cancel
+        {% translate "Cancel" %}
     </a>
 </div>
 {% endblock %}

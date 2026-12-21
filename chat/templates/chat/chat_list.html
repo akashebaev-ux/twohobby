@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 {% load custom_filters %}
 {% block topbar %}{% endblock %}
 {% block bottom_nav %}{% endblock %}
@@ -15,7 +15,7 @@
 
 
             <a href="{% url 'profile_list' %}" class="back-nearby-btn">
-                ← Back to Nearby
+                {% translate "← Back to Nearby" %}
             </a>            
             <button id="theme-toggle" class="theme-toggle-btn" type="button">
                 🌙
@@ -52,7 +52,7 @@
         </div>
 
         <div class="connection-filter">
-            <span>All connections</span>
+            <span>{% translate "All connections" %}</span>
             <span>⌄</span>
         </div>
 
@@ -90,7 +90,7 @@
                                     {% if room.messages.last %}
                                         {{ room.messages.last.message|truncatechars:45 }}
                                     {% else %}
-                                        No messages yet
+                                        {% translate "No messages yet" %}
                                     {% endif %}
                                 </p>
 
@@ -122,23 +122,22 @@
                         <div class="delete-modal-content">
                             <div class="delete-icon">🗑</div>
 
-                            <h2>Delete this chat?</h2>
+                            <h2>{% translate "Delete this chat?" %}</h2>
 
                             <p>
-                                This action cannot be undone.
-                                The chat will be permanently removed.
+                                {% blocktranslate trimmed %}This action cannot be undone. The chat will be permanently removed.{% endblocktranslate %}
                             </p>
 
                             <div class="delete-actions">
                                 <button type="button"
                                         class="cancel-btn"
                                         onclick="closeDeleteModal(this)">
-                                    Cancel
+                                    {% translate "Cancel" %}
                                 </button>
 
                                 <button type="submit"
                                         class="confirm-btn">
-                                    Delete
+                                    {% translate "Delete" %}
                                 </button>
                             </div>
                         </div>
@@ -150,7 +149,7 @@
 
         {% empty %}
             <div class="no-chats">
-                <p>No chats yet.</p>
+                <p>{% translate "No chats yet." %}</p>
             </div>
         {% endfor %}
 

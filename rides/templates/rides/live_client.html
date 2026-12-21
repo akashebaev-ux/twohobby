@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 
 {% block title %}
-    Order a ride
+    {% translate "Order a ride" %}
 {% endblock %}
 
 {% block extra_css %}
@@ -19,7 +19,7 @@
 {% block topbar %}{% endblock %}
 
 {% block content %}
-<section class="live-map-page" aria-label="Live ride map">
+<section class="live-map-page" aria-label="{% translate 'Live ride map' %}">
     {% csrf_token %}
 
     <div
@@ -34,7 +34,7 @@
         <a
             href="{% url 'rides:ride_home' %}"
             class="live-back-btn"
-            aria-label="Back to RideBody"
+            aria-label="{% translate 'Back to RideBody' %}"
         >
             ←
         </a>
@@ -45,14 +45,14 @@
             role="status"
         >
             <span class="live-dot" aria-hidden="true"></span>
-            <span data-chip-text>Connecting…</span>
+            <span data-chip-text>{% translate "Connecting…" %}</span>
         </span>
 
         <button
             id="theme-toggle"
             class="live-chip live-theme-btn"
             type="button"
-            aria-label="Switch light or dark mode"
+            aria-label="{% translate 'Switch light or dark mode' %}"
         >
             🌙
         </button>
@@ -63,8 +63,8 @@
         type="button"
         class="live-locate-btn"
         style="top: 120px;"
-        aria-label="Use my location as pickup"
-        title="Use my location as pickup"
+        aria-label="{% translate 'Use my location as pickup' %}"
+        title="{% translate 'Use my location as pickup' %}"
     >
         ◎
     </button>
@@ -74,12 +74,12 @@
     <section
         id="live-sheet"
         class="live-sheet"
-        aria-label="Ride order"
+        aria-label="{% translate 'Ride order' %}"
     >
         <button
             type="button"
             class="live-sheet-handle"
-            aria-label="Show or hide the order panel"
+            aria-label="{% translate 'Show or hide the order panel' %}"
             aria-expanded="true"
         >
             <span></span>
@@ -92,15 +92,14 @@
                         <strong>
                             {{ trip.ride.driver.profile.display_name|default:trip.ride.driver.username }}
                         </strong>
-                        is picking you up at
-                        {{ trip.pickup_point }}
+                        {% blocktranslate trimmed with pickup_point=trip.pickup_point %}is picking you up at {{ pickup_point }}{% endblocktranslate %}
                     </p>
 
                     <a
                         href="{% url 'rides:ride_tracking' trip.pk %}"
                         class="live-inline-btn"
                     >
-                        Track
+                        {% translate "Track" %}
                     </a>
                 </div>
             {% endfor %}
@@ -111,7 +110,7 @@
                 class="live-panel"
                 novalidate
             >
-                <h2>Where to?</h2>
+                <h2>{% translate "Where to?" %}</h2>
 
                 <div class="live-route-box">
                     <div
@@ -125,9 +124,9 @@
                             name="pickup_name"
                             type="text"
                             maxlength="255"
-                            placeholder="Pickup: tap the map or type"
+                            placeholder="{% translate 'Pickup: tap the map or type' %}"
                             autocomplete="off"
-                            aria-label="Pickup point"
+                            aria-label="{% translate 'Pickup point' %}"
                         >
 
                         <button
@@ -135,7 +134,7 @@
                             class="live-pin-btn"
                             data-pin="pickup"
                         >
-                            On map
+                            {% translate "On map" %}
                         </button>
                     </div>
 
@@ -153,9 +152,9 @@
                             name="dropoff_name"
                             type="text"
                             maxlength="255"
-                            placeholder="Destination: tap the map or type"
+                            placeholder="{% translate 'Destination: tap the map or type' %}"
                             autocomplete="off"
-                            aria-label="Destination"
+                            aria-label="{% translate 'Destination' %}"
                         >
 
                         <button
@@ -163,14 +162,14 @@
                             class="live-pin-btn"
                             data-pin="dropoff"
                         >
-                            On map
+                            {% translate "On map" %}
                         </button>
                     </div>
                 </div>
 
                 <div class="live-fields">
                     <div class="live-field">
-                        <label for="live-seats">Passengers</label>
+                        <label for="live-seats">{% translate "Passengers" %}</label>
                         <input
                             id="live-seats"
                             name="seats_requested"
@@ -183,7 +182,7 @@
                     </div>
 
                     <div class="live-field">
-                        <label for="live-price">Your offer</label>
+                        <label for="live-price">{% translate "Your offer" %}</label>
                         <div class="live-price-input">
                             <input
                                 id="live-price"
@@ -199,13 +198,13 @@
                     </div>
 
                     <div class="live-field live-field--wide">
-                        <label for="live-message">Note for the driver</label>
+                        <label for="live-message">{% translate "Note for the driver" %}</label>
                         <input
                             id="live-message"
                             name="message"
                             type="text"
                             maxlength="500"
-                            placeholder="Optional, e.g. entrance 2"
+                            placeholder="{% translate 'Optional, e.g. entrance 2' %}"
                         >
                     </div>
                 </div>
@@ -219,10 +218,9 @@
                     <span class="live-pulse" aria-hidden="true"></span>
 
                     <div>
-                        <h2>Looking for a driver</h2>
+                        <h2>{% translate "Looking for a driver" %}</h2>
                         <p class="live-muted">
-                            Drivers nearby can see your offer
-                            and pick you up.
+                            {% blocktranslate trimmed %}Drivers nearby can see your offer and pick you up.{% endblocktranslate %}
                         </p>
                     </div>
                 </div>
@@ -232,15 +230,15 @@
                 <div class="live-summary-grid">
                     <div>
                         <strong id="live-waiting-price">–</strong>
-                        <span>Your offer</span>
+                        <span>{% translate "Your offer" %}</span>
                     </div>
                     <div>
                         <strong id="live-waiting-seats">–</strong>
-                        <span>Passengers</span>
+                        <span>{% translate "Passengers" %}</span>
                     </div>
                     <div>
                         <strong id="live-waiting-cars">0</strong>
-                        <span>Cars nearby</span>
+                        <span>{% translate "Cars nearby" %}</span>
                     </div>
                 </div>
 
@@ -249,7 +247,7 @@
                     type="button"
                     class="live-secondary-btn"
                 >
-                    Cancel my bid
+                    {% translate "Cancel my bid" %}
                 </button>
 
                 <p id="live-cancel-error" class="live-error" role="alert"></p>
@@ -257,7 +255,7 @@
 
             <!-- A driver picked the bid -->
             <div id="live-accepted" class="live-panel" hidden>
-                <h2>Your driver is on the way</h2>
+                <h2>{% translate "Your driver is on the way" %}</h2>
                 <p class="live-muted" id="live-accepted-text"></p>
             </div>
         </div>
@@ -269,7 +267,7 @@
                 form="live-bid-form"
                 class="live-primary-btn"
             >
-                Offer your price
+                {% translate "Offer your price" %}
             </button>
         </div>
 
@@ -279,7 +277,7 @@
                 href="#"
                 class="live-primary-btn live-link-btn"
             >
-                Track my driver
+                {% translate "Track my driver" %}
             </a>
         </div>
     </section>

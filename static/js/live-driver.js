@@ -1,5 +1,5 @@
 /* jshint esversion: 11 */
-/* global L, RideLive */
+/* global L, RideLive, gettext, ngettext, interpolate */
 
 /**
  * Driver side of the live map: go online, share the car
@@ -107,22 +107,27 @@ document.addEventListener("DOMContentLoaded", function () {
         return trip ? trip.free_seats : seats;
     }
 
-    function plural(count, word) {
-        return `${count} ${word}${count === 1 ? "" : "s"}`;
+    // Fill a translated text with values: fill("To %(place)s", {place}).
+    function fill(text, values) {
+        return interpolate(text, values, true);
+    }
+
+    function countText(text, count) {
+        return fill(text, { count });
     }
 
     function updateChip() {
         if (!online) {
             chip.classList.remove("is-live");
             chip.classList.add("is-offline");
-            chip.querySelector("[data-chip-text]").textContent = "Offline";
+            chip.querySelector("[data-chip-text]").textContent = gettext("Offline");
             return;
         }
 
         RideLive.setConnectionChip(chip, connectionStatus, {
-            live: `Online · ${plural(freeSeats(), "free seat")}`,
-            offline: "Reconnecting…",
-            connecting: "Connecting…",
+            live: `${gettext("Online")} · ${countText(ngettext("%(count)s free seat", "%(count)s free seats", freeSeats()), freeSeats())}`,
+            offline: gettext("Reconnecting…"),
+            connecting: gettext("Connecting…"),
         });
     }
 
@@ -132,14 +137,22 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        const parts = [plural(bids.size, "bid")];
+        const parts = [
+            countText(ngettext("%(count)s bid", "%(count)s bids", bids.size), bids.size),
+        ];
 
         if (route && destination) {
-            parts.push(`${routeCandidates.length} on your route`);
+            parts.push(countText(
+                gettext("%(count)s on your route"),
+                routeCandidates.length
+            ));
         }
 
         if (trip && trip.passengers.length) {
-            parts.push(`${plural(trip.passengers.length, "client")} in car`);
+            parts.push(countText(
+                ngettext("%(count)s client in car", "%(count)s clients in car", trip.passengers.length),
+                trip.passengers.length
+            ));
         }
 
         summary.textContent = parts.join(" · ");
@@ -175,7 +188,7 @@ document.addEventListener("DOMContentLoaded", function () {
             keyboard: false,
             draggable: true,
             zIndexOffset: 500,
-            title: "Your car: drag to correct your location",
+            title: gettext("Your car: drag to correct your location"),
         }).addTo(map);
 
         selfMarker.on("dragend", function (event) {
@@ -307,11 +320,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (accuracy > APPROXIMATE_ACCURACY_M) {
             const size = accuracy >= 1000
-                ? `${(accuracy / 1000).toFixed(1)} km`
-                : `${Math.round(accuracy)} m`;
+                ? fill(gettext("%(km)s km"), { km: (accuracy / 1000).toFixed(1) })
+                : fill(gettext("%(m)s m"), { m: Math.round(accuracy) });
             showHint(
-                `Your location is approximate (±${size}). `
-                + "Drag your car to where you are."
+                fill(
+                    gettext(
+                        "Your location is approximate (±%(size)s). "
+                        + "Drag your car to where you are."
+                    ),
+                    { size }
+                )
             );
         } else if (!choosingDestination) {
             showHint("");
@@ -322,7 +340,7 @@ document.addEventListener("DOMContentLoaded", function () {
         hasGps = false;
 
         if (!manualLocation) {
-            showHint("Location is off. Tap the map to place your car.");
+            showHint(gettext("Location is off. Tap the map to place your car."));
         }
     }
 
@@ -338,7 +356,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         if (!navigator.geolocation) {
-            showHint("Tap the map to place your car.");
+            showHint(gettext("Tap the map to place your car."));
             return;
         }
 
@@ -412,8 +430,8 @@ document.addEventListener("DOMContentLoaded", function () {
             } else {
                 showHint(
                     online
-                        ? "Waiting for your location…"
-                        : "Go online to share your position."
+                        ? gettext("Waiting for your location…")
+                        : gettext("Go online to share your position.")
                 );
             }
 
@@ -449,7 +467,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 draggable: true,
                 keyboard: false,
                 zIndexOffset: 300,
-                title: "Your destination: drag to change",
+                title: gettext("Your destination: drag to change"),
             }).addTo(map);
 
             destinationMarker.on("dragend", function (event) {
@@ -504,7 +522,7 @@ document.addEventListener("DOMContentLoaded", function () {
     destinationPin.addEventListener("click", function () {
         choosingDestination = true;
         sheet.classList.add("is-collapsed");
-        showHint("Tap the map where you are going");
+        showHint(gettext("Tap the map where you are going"));
     });
 
     destinationClear.addEventListener("click", function () {
@@ -606,7 +624,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (online && destination && !position) {
                 routeInfo.textContent = (
-                    "Waiting for your location to plan the route…"
+                    gettext("Waiting for your location to plan the route…")
                 );
             }
             return;
@@ -649,15 +667,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (result) {
             const target = destination
-                ? `To ${destination.name}: `
-                : "Trip: ";
+                ? fill(gettext("To %(place)s:"), { place: destination.name })
+                : gettext("Trip:");
             routeInfo.textContent = (
-                `${target}${(result.distance_m / 1000).toFixed(1)} km · `
-                + `${Math.max(1, Math.round(result.duration_s / 60))} min`
+                `${target} ` + fill(gettext("%(km)s km · %(minutes)s min"), {
+                    km: (result.distance_m / 1000).toFixed(1),
+                    minutes: Math.max(1, Math.round(result.duration_s / 60)),
+                })
             );
         } else {
             routeInfo.textContent = (
-                "Road route unavailable; showing a direct line."
+                gettext("Road route unavailable; showing a direct line.")
             );
         }
 
@@ -823,7 +843,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (accepted) {
             showHint(
-                `Auto-picked ${plural(accepted, "client")} on your route`
+                countText(
+                    ngettext(
+                        "Auto-picked %(count)s client on your route",
+                        "Auto-picked %(count)s clients on your route",
+                        accepted
+                    ),
+                    accepted
+                )
             );
             window.setTimeout(function () {
                 showHint("");
@@ -1008,12 +1035,12 @@ document.addEventListener("DOMContentLoaded", function () {
         const bid = item.data;
         const distance = item.distance === undefined
             ? ""
-            : ` · ${item.distance.toFixed(1)} km away`;
+            : ` · ${fill(gettext("%(km)s km away"), { km: item.distance.toFixed(1) })}`;
         const note = bid.message
             ? ` · “${RideLive.escapeHtml(bid.message)}”`
             : "";
         const badge = item.onRoute
-            ? '<span class="live-on-route-badge">On your route</span>'
+            ? `<span class="live-on-route-badge">${gettext("On your route")}</span>`
             : "";
 
         return `
@@ -1054,8 +1081,10 @@ document.addEventListener("DOMContentLoaded", function () {
             ? list.map(bidRow).join("")
             : `
                 <li class="live-empty">
-                    No client bids right now. New bids appear
-                    here and on the map as soon as they are posted.
+                    ${gettext(
+                        "No client bids right now. New bids appear "
+                        + "here and on the map as soon as they are posted."
+                    )}
                 </li>
             `;
 
@@ -1093,24 +1122,41 @@ document.addEventListener("DOMContentLoaded", function () {
                 pickButton.disabled = picking;
                 pickButton.dataset.mode = "route";
                 pickButton.textContent = (
-                    `Pick all ${plan.length} on my route · `
+                    countText(
+                        ngettext(
+                            "Pick %(count)s on my route",
+                            "Pick all %(count)s on my route",
+                            plan.length
+                        ),
+                        plan.length
+                    ) + " · "
                     + RideLive.formatPrice(sumPrices(plan))
                 );
             } else {
                 pickButton.disabled = true;
                 pickButton.textContent = destination
-                    ? "No bids on your route yet"
-                    : "Select clients on the map";
+                    ? gettext("No bids on your route yet")
+                    : gettext("Select clients on the map");
             }
         } else if (seatsNeeded > free) {
             pickButton.disabled = true;
             pickButton.textContent = (
-                `Needs ${seatsNeeded} seats · you have ${free} free`
+                fill(
+                    gettext("Needs %(needed)s seats · you have %(free)s free"),
+                    { needed: seatsNeeded, free }
+                )
             );
         } else {
             pickButton.disabled = picking;
             pickButton.textContent = (
-                `Pick ${plural(selected.length, "client")} · `
+                countText(
+                    ngettext(
+                        "Pick %(count)s client",
+                        "Pick %(count)s clients",
+                        selected.length
+                    ),
+                    selected.length
+                ) + " · "
                 + RideLive.formatPrice(sumPrices(selected))
             );
         }
@@ -1174,8 +1220,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (result.data.unavailable.length) {
             pickError.textContent = (
-                `${result.data.unavailable.length} of the selected `
-                + "clients were already taken by another driver."
+                countText(
+                    ngettext(
+                        "%(count)s of the selected clients was already taken by another driver.",
+                        "%(count)s of the selected clients were already taken by another driver.",
+                        result.data.unavailable.length
+                    ),
+                    result.data.unavailable.length
+                )
             );
         }
 
@@ -1217,7 +1269,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 .bindTooltip(
                     RideLive.escapeHtml(
                         `${stop.number}. ${stop.bid.passenger_name}: `
-                        + `${kind === "pickup" ? "pickup" : "drop-off"} `
+                        + `${kind === "pickup" ? gettext("pickup") : gettext("drop-off")} `
                         + stop.point.name
                     )
                 )
@@ -1253,7 +1305,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         class="live-inline-btn"
                         href="${RideLive.escapeHtml(bid.chat_url)}"
                     >
-                        Chat
+                        ${gettext("Chat")}
                     </a>
                 </li>
             `;
@@ -1265,11 +1317,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         tripBox.innerHTML = `
             <div class="live-trip-card">
-                <h2>Current trip</h2>
+                <h2>${gettext("Current trip")}</h2>
                 <p class="live-muted">
-                    ${plural(trip.passengers.length, "client")}
+                    ${countText(ngettext("%(count)s client", "%(count)s clients", trip.passengers.length), trip.passengers.length)}
                     · ${RideLive.escapeHtml(RideLive.formatPrice(total))}
-                    · ${plural(trip.free_seats, "free seat")} left
+                    · ${countText(ngettext("%(count)s free seat left", "%(count)s free seats left", trip.free_seats), trip.free_seats)}
                 </p>
                 <ul class="live-trip-passengers">${rows}</ul>
                 <div class="live-trip-actions">
@@ -1278,14 +1330,14 @@ document.addEventListener("DOMContentLoaded", function () {
                         class="live-secondary-btn"
                         data-trip-action="route"
                     >
-                        Show route
+                        ${gettext("Show route")}
                     </button>
                     <button
                         type="button"
                         class="live-secondary-btn"
                         data-trip-action="finish"
                     >
-                        Finish trip
+                        ${gettext("Finish trip")}
                     </button>
                 </div>
             </div>
@@ -1305,7 +1357,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         if (action === "finish") {
-            if (!window.confirm("Finish this trip for all clients?")) {
+            if (!window.confirm(gettext("Finish this trip for all clients?"))) {
                 return;
             }
 

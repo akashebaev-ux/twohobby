@@ -1,5 +1,5 @@
 /* jshint esversion: 11 */
-/* global L, RideLive */
+/* global L, RideLive, gettext, ngettext, interpolate */
 
 /**
  * Client side of the live map: see cars nearby,
@@ -69,8 +69,8 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!activeBid) {
             showHint(
                 kind === "pickup"
-                    ? "Tap the map to set your pickup point"
-                    : "Tap the map to set your destination"
+                    ? gettext("Tap the map to set your pickup point")
+                    : gettext("Tap the map to set your destination")
             );
         }
     }
@@ -123,8 +123,8 @@ document.addEventListener("DOMContentLoaded", function () {
             nameInputs[kind].value = "";
             nameInputs[kind].placeholder = (
                 kind === "pickup"
-                    ? "Pickup pinned on the map"
-                    : "Destination pinned on the map"
+                    ? gettext("Pickup pinned on the map")
+                    : gettext("Destination pinned on the map")
             );
         }
 
@@ -192,7 +192,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function locatePickup(silent) {
         if (!navigator.geolocation) {
             if (!silent) {
-                showHint("Location is not available on this device.");
+                showHint(gettext("Location is not available on this device."));
             }
             return;
         }
@@ -214,8 +214,10 @@ document.addEventListener("DOMContentLoaded", function () {
             function () {
                 if (!silent) {
                     showHint(
-                        "Could not get your location. "
-                        + "Tap the map to set your pickup point."
+                        gettext(
+                            "Could not get your location. "
+                            + "Tap the map to set your pickup point."
+                        )
                     );
                 }
             },
@@ -241,9 +243,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function carLabel(driver) {
         return RideLive.escapeHtml(
-            `${driver.car || "Car"} · ${driver.free_seats} free seat${
-                driver.free_seats === 1 ? "" : "s"
-            }`
+            `${driver.car || gettext("Car")} · ${interpolate(
+                ngettext(
+                    "%(count)s free seat",
+                    "%(count)s free seats",
+                    driver.free_seats
+                ),
+                { count: driver.free_seats },
+                true
+            )}`
         );
     }
 
@@ -356,8 +364,15 @@ document.addEventListener("DOMContentLoaded", function () {
         activeBid = null;
 
         document.getElementById("live-accepted-text").textContent = (
-            `${event.driver_name}${event.car ? ` · ${event.car}` : ""} `
-            + "accepted your offer."
+            interpolate(
+                gettext("%(driver)s accepted your offer."),
+                {
+                    driver: `${event.driver_name}${
+                        event.car ? ` · ${event.car}` : ""
+                    }`,
+                },
+                true
+            )
         );
         document.getElementById("live-track-link").href = event.tracking_url;
 
@@ -387,25 +402,25 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
         if (!points.pickup && !fields.pickup_name) {
-            bidError.textContent = "Set your pickup point first.";
+            bidError.textContent = gettext("Set your pickup point first.");
             setActivePoint("pickup");
             return;
         }
 
         if (!points.dropoff && !fields.dropoff_name) {
-            bidError.textContent = "Set your destination.";
+            bidError.textContent = gettext("Set your destination.");
             setActivePoint("dropoff");
             return;
         }
 
         if (!fields.offered_price) {
-            bidError.textContent = "Enter the price you offer.";
+            bidError.textContent = gettext("Enter the price you offer.");
             form.elements.offered_price.focus();
             return;
         }
 
         submitButton.disabled = true;
-        submitButton.textContent = "Sending…";
+        submitButton.textContent = gettext("Sending…");
 
         const result = await RideLive.postForm(
             config.urls.create_bid,
@@ -413,7 +428,7 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
         submitButton.disabled = false;
-        submitButton.textContent = "Offer your price";
+        submitButton.textContent = gettext("Offer your price");
 
         if (!result.ok) {
             bidError.textContent = RideLive.firstError(result);
@@ -511,9 +526,9 @@ document.addEventListener("DOMContentLoaded", function () {
         onResync: resync,
         onStatus: function (status) {
             RideLive.setConnectionChip(chip, status, {
-                live: "Live",
-                offline: "Reconnecting…",
-                connecting: "Connecting…",
+                live: gettext("Live"),
+                offline: gettext("Reconnecting…"),
+                connecting: gettext("Connecting…"),
             });
         },
     });

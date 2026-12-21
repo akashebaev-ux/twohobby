@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 
 {% block title %}
-    Drive now
+    {% translate "Drive now" %}
 {% endblock %}
 
 {% block extra_css %}
@@ -19,7 +19,7 @@
 {% block topbar %}{% endblock %}
 
 {% block content %}
-<section class="live-map-page" aria-label="Live driver map">
+<section class="live-map-page" aria-label="{% translate 'Live driver map' %}">
     {% csrf_token %}
 
     <div
@@ -34,7 +34,7 @@
         <a
             href="{% url 'rides:ride_home' %}"
             class="live-back-btn"
-            aria-label="Back to RideBody"
+            aria-label="{% translate 'Back to RideBody' %}"
         >
             ←
         </a>
@@ -45,14 +45,14 @@
             role="status"
         >
             <span class="live-dot" aria-hidden="true"></span>
-            <span data-chip-text>Offline</span>
+            <span data-chip-text>{% translate "Offline" %}</span>
         </span>
 
         <button
             id="theme-toggle"
             class="live-chip live-theme-btn"
             type="button"
-            aria-label="Switch light or dark mode"
+            aria-label="{% translate 'Switch light or dark mode' %}"
         >
             🌙
         </button>
@@ -63,8 +63,8 @@
         type="button"
         class="live-locate-btn"
         style="top: 120px;"
-        aria-label="Center on my car"
-        title="Center on my car"
+        aria-label="{% translate 'Center on my car' %}"
+        title="{% translate 'Center on my car' %}"
     >
         ◎
     </button>
@@ -74,8 +74,8 @@
         type="button"
         class="live-locate-btn"
         style="top: 172px;"
-        aria-label="Show all client bids"
-        title="Show all client bids"
+        aria-label="{% translate 'Show all client bids' %}"
+        title="{% translate 'Show all client bids' %}"
         hidden
     >
         ⤢
@@ -87,7 +87,7 @@
         class="live-chip live-gps-chip"
         hidden
     >
-        📍 Manual location · Use GPS
+        {% translate "📍 Manual location · Use GPS" %}
     </button>
 
     <p id="live-map-hint" class="live-map-hint" hidden></p>
@@ -95,12 +95,12 @@
     <section
         id="live-sheet"
         class="live-sheet"
-        aria-label="Driver panel"
+        aria-label="{% translate 'Driver panel' %}"
     >
         <button
             type="button"
             class="live-sheet-handle"
-            aria-label="Show or hide the driver panel"
+            aria-label="{% translate 'Show or hide the driver panel' %}"
             aria-expanded="true"
         >
             <span></span>
@@ -120,40 +120,39 @@
                 class="live-panel"
                 novalidate
             >
-                <h2>Ready to drive?</h2>
+                <h2>{% translate "Ready to drive?" %}</h2>
 
                 <p class="live-muted">
-                    Go online to share your car on the map
-                    and see client bids around you.
+                    {% blocktranslate trimmed %}Go online to share your car on the map and see client bids around you.{% endblocktranslate %}
                 </p>
 
                 <div class="live-fields">
                     <div class="live-field">
-                        <label for="live-car-brand">Car brand</label>
+                        <label for="live-car-brand">{% translate "Car brand" %}</label>
                         <input
                             id="live-car-brand"
                             name="car_brand"
                             type="text"
                             maxlength="100"
                             value="{{ presence.car_brand }}"
-                            placeholder="Toyota"
+                            placeholder="{% translate 'Toyota' %}"
                         >
                     </div>
 
                     <div class="live-field">
-                        <label for="live-car-model">Model</label>
+                        <label for="live-car-model">{% translate "Model" %}</label>
                         <input
                             id="live-car-model"
                             name="car_model"
                             type="text"
                             maxlength="100"
                             value="{{ presence.car_model }}"
-                            placeholder="Camry"
+                            placeholder="{% translate 'Camry' %}"
                         >
                     </div>
 
                     <div class="live-field">
-                        <label for="live-car-seats">Seats for clients</label>
+                        <label for="live-car-seats">{% translate "Seats for clients" %}</label>
                         <input
                             id="live-car-seats"
                             name="seats"
@@ -183,9 +182,9 @@
                             name="destination_name"
                             type="text"
                             maxlength="255"
-                            placeholder="Where are you going?"
+                            placeholder="{% translate 'Where are you going?' %}"
                             autocomplete="off"
-                            aria-label="Your destination"
+                            aria-label="{% translate 'Your destination' %}"
                             value="{{ presence.destination_name }}"
                         >
 
@@ -194,14 +193,14 @@
                             type="button"
                             class="live-pin-btn"
                         >
-                            On map
+                            {% translate "On map" %}
                         </button>
 
                         <button
                             id="live-destination-clear"
                             type="button"
                             class="live-pin-btn"
-                            aria-label="Clear destination"
+                            aria-label="{% translate 'Clear destination' %}"
                             hidden
                         >
                             ✕
@@ -216,7 +215,7 @@
                     <label class="live-switch">
                         <input id="live-auto-pick" type="checkbox">
                         <span>
-                            Auto-pick new bids on my route
+                            {% translate "Auto-pick new bids on my route" %}
                         </span>
                     </label>
                 </div>
@@ -225,13 +224,13 @@
 
                 <div class="live-list-header">
                     <h2>
-                        Client bids
+                        {% translate "Client bids" %}
                         <span class="live-muted" id="live-bid-count"></span>
                     </h2>
 
                     <label class="live-select-all">
                         <input id="live-select-all" type="checkbox">
-                        Select all
+                        {% translate "Select all" %}
                     </label>
                 </div>
 
@@ -246,7 +245,7 @@
                     type="button"
                     class="live-secondary-btn"
                 >
-                    Go offline
+                    {% translate "Go offline" %}
                 </button>
             </div>
         </div>
@@ -258,7 +257,7 @@
                 form="live-online-form"
                 class="live-primary-btn"
             >
-                Go online
+                {% translate "Go online" %}
             </button>
         </div>
 
@@ -269,7 +268,7 @@
                 class="live-primary-btn"
                 disabled
             >
-                Select clients on the map
+                {% translate "Select clients on the map" %}
             </button>
 
             <p id="live-pick-error" class="live-error" role="alert"></p>

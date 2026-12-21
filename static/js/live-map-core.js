@@ -1,5 +1,5 @@
 /* jshint esversion: 11 */
-/* global L */
+/* global L, gettext, interpolate */
 
 /**
  * Shared helpers for the RideBody live map pages.
@@ -87,7 +87,7 @@
                 ok: false,
                 status: 0,
                 data: {
-                    message: "No connection. Please try again.",
+                    message: gettext("No connection. Please try again."),
                 },
             };
         }
@@ -127,7 +127,7 @@
             }
         }
 
-        return data.message || "Something went wrong.";
+        return data.message || gettext("Something went wrong.");
     }
 
     function createMap(elementId) {

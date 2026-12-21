@@ -5,13 +5,36 @@ import json
 
 from asgiref.sync import sync_to_async
 from channels.generic.websocket import AsyncWebsocketConsumer
+from django.conf import settings
 from django.db import transaction
-from django.utils import timezone
+from django.utils import timezone, translation
+from django.utils.translation import gettext as _
 
 from . import calls
 from .models import CallLog, ChatMessage, ChatRoom
 
 SIGNAL_TYPES = ("webrtc_offer", "webrtc_answer", "ice_candidate")
+
+
+def scope_language(scope):
+    """The visitor's chosen language (cookie) or their browser's."""
+
+    cookies = scope.get("cookies") or {}
+    chosen = cookies.get(settings.LANGUAGE_COOKIE_NAME)
+    supported = dict(settings.LANGUAGES)
+
+    if chosen in supported:
+        return chosen
+
+    headers = dict(scope.get("headers") or [])
+    accept = headers.get(b"accept-language", b"").decode("latin-1")
+
+    for part in accept.split(","):
+        code = part.split(";")[0].strip().lower()[:2]
+        if code in supported:
+            return code
+
+    return settings.LANGUAGE_CODE[:2]
 
 
 class ChatConsumer(AsyncWebsocketConsumer):
@@ -194,12 +217,16 @@ class ChatConsumer(AsyncWebsocketConsumer):
 
     @sync_to_async
     def create_call(self):
+        with translation.override(scope_language(self.scope)):
+            return self._create_call()
+
+    def _create_call(self):
         user = self.scope["user"]
         room = ChatRoom.objects.get(id=self.room_id)
         receiver = room.users.exclude(id=user.id).first()
 
         if receiver is None:
-            return {"error": "There is nobody to call in this chat."}
+            return {"error": _("There is nobody to call in this chat.")}
 
         now = timezone.now()
         calls.end_stale_calls(user, now)
@@ -207,7 +234,7 @@ class ChatConsumer(AsyncWebsocketConsumer):
 
         if calls.remaining_seconds(user, now) <= 0:
             return {
-                "error": (
+                "error": _(
                     "You have used your 5 minutes of calls for today. "
                     "Calls are available again after midnight."
                 )
@@ -215,9 +242,9 @@ class ChatConsumer(AsyncWebsocketConsumer):
 
         if calls.remaining_seconds(receiver, now) <= 0:
             return {
-                "error": (
-                    f"{receiver.username} has no call time left today."
-                )
+                "error": _(
+                    "%(name)s has no call time left today."
+                ) % {"name": receiver.username}
             }
 
         busy = CallLog.objects.filter(
@@ -227,7 +254,10 @@ class ChatConsumer(AsyncWebsocketConsumer):
         ).exists()
 
         if busy:
-            return {"error": f"{receiver.username} is on another call."}
+            return {
+                "error": _("%(name)s is on another call.")
+                % {"name": receiver.username}
+            }
 
         call = CallLog.objects.create(
             room=room,

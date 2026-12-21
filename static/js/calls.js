@@ -1,6 +1,6 @@
 /* jshint esversion: 11 */
 /* global RTCPeerConnection, RTCSessionDescription, RTCIceCandidate,
-roomId, currentUser */
+roomId, currentUser, gettext, interpolate */
 
 /**
  * Voice calls in a chat room (WebRTC, audio only).
@@ -44,13 +44,13 @@ roomId, currentUser */
     let hideTimer = null;
 
     const END_MESSAGES = {
-        hangup: "Call ended",
-        declined: "Call declined",
-        no_answer: "No answer",
-        missed: "This call is no longer available",
-        time_limit: "Today's call time is used up",
-        failed: "Couldn't connect the call. Please try again.",
-        no_microphone: "The other person's microphone is off",
+        hangup: gettext("Call ended"),
+        declined: gettext("Call declined"),
+        no_answer: gettext("No answer"),
+        missed: gettext("This call is no longer available"),
+        time_limit: gettext("Today's call time is used up"),
+        failed: gettext("Couldn't connect the call. Please try again."),
+        no_microphone: gettext("The other person's microphone is off"),
     };
 
     function send(payload) {
@@ -86,7 +86,9 @@ roomId, currentUser */
         acceptBtn.hidden = !(call && call.state === "incoming");
         hangUpBtn.setAttribute(
             "aria-label",
-            call && call.state === "incoming" ? "Decline" : "Hang up"
+            call && call.state === "incoming"
+                ? gettext("Decline")
+                : gettext("Hang up")
         );
     }
 
@@ -102,7 +104,11 @@ roomId, currentUser */
 
         function tick() {
             const left = Math.max(0, Math.round((endsAt - Date.now()) / 1000));
-            timerText.textContent = `${formatTime(left)} left today`;
+            timerText.textContent = interpolate(
+                gettext("%(time)s left today"),
+                { time: formatTime(left) },
+                true
+            );
         }
 
         stopLimit();
@@ -148,10 +154,10 @@ roomId, currentUser */
         if (playing && playing.catch) {
             // Some phones block sound until the page is tapped.
             playing.catch(function () {
-                setStatus("Tap anywhere to hear the call");
+                setStatus(gettext("Tap anywhere to hear the call"));
                 document.addEventListener("click", function () {
                     remoteAudio.play();
-                    setStatus("Connected");
+                    setStatus(gettext("Connected"));
                 }, { once: true });
             });
         }
@@ -191,10 +197,10 @@ roomId, currentUser */
             switch (peer.connectionState) {
             case "connected":
                 call.state = "connected";
-                setStatus("Connected");
+                setStatus(gettext("Connected"));
                 break;
             case "disconnected":
-                setStatus("Reconnecting…");
+                setStatus(gettext("Reconnecting…"));
                 break;
             case "failed":
                 hangUp("failed");
@@ -285,14 +291,14 @@ roomId, currentUser */
         call = { id: null, role: "caller", state: "placing" };
         showPanel();
         updateButtons();
-        setStatus("Calling…");
+        setStatus(gettext("Calling…"));
 
         try {
             // Ask for the microphone first, while the tap counts as
             // the user's permission on phones.
             await getMicrophone();
         } catch (error) {
-            cleanup("Allow microphone access to make calls.");
+            cleanup(gettext("Allow microphone access to make calls."));
             return;
         }
 
@@ -301,7 +307,7 @@ roomId, currentUser */
         }
 
         if (!send({ type: "call_invite" })) {
-            cleanup("No connection. Please reload the page.");
+            cleanup(gettext("No connection. Please reload the page."));
         }
     });
 
@@ -315,7 +321,7 @@ roomId, currentUser */
         call = { id: Number(callId), role: "callee", state: "answering" };
         showPanel();
         updateButtons();
-        setStatus("Connecting…");
+        setStatus(gettext("Connecting…"));
 
         try {
             await getMicrophone();
@@ -325,12 +331,12 @@ roomId, currentUser */
                 call_id: call.id,
                 reason: "no_microphone",
             });
-            cleanup("Allow microphone access to answer calls.");
+            cleanup(gettext("Allow microphone access to answer calls."));
             return;
         }
 
         if (call && !send({ type: "call_accept", call_id: call.id })) {
-            cleanup("No connection. Please reload the page.");
+            cleanup(gettext("No connection. Please reload the page."));
         }
     }
 
@@ -363,7 +369,7 @@ roomId, currentUser */
         }
 
         call.state = "connecting";
-        setStatus("Connecting…");
+        setStatus(gettext("Connecting…"));
 
         createPeer();
         const offer = await peer.createOffer();

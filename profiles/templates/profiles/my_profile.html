@@ -1,15 +1,15 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 {% load custom_filters %}
 {% block filter_button %}{% endblock %}
-{% block title %}My Profile{% endblock %}
+{% block title %}{% translate "My Profile" %}{% endblock %}
 
 {% block content %}
 <div class="top-profile-actions">
     {% if user.is_authenticated %}
         <form method="post" action="{% url 'account_logout' %}">
             {% csrf_token %}
-            <button type="submit" class="filter-btn">Logout</button>
+            <button type="submit" class="filter-btn">{% translate "Logout" %}</button>
         </form>
     {% endif %}
 </div>
@@ -34,7 +34,7 @@
         <h2>{{ profile.display_name|default:profile.user.username }}</h2>
 
         {% if profile.age %}
-            <p>Age: {{ profile.age }}</p>
+            <p>{% blocktranslate trimmed with age=profile.age %}Age: {{ age }}{% endblocktranslate %}</p>
         {% endif %}
 
         <p>{{ profile.bio }}</p>
@@ -45,14 +45,14 @@
         <a href="{% url 'edit_profile' %}"
            class="filter-btn">
 
-            Edit Profile
+            {% translate "Edit Profile" %}
 
         </a>
 
         <a href="{% url 'profile_list' %}"
            class="filter-btn">
 
-            Browse Profiles
+            {% translate "Browse Profiles" %}
 
         </a>
 
@@ -60,7 +60,7 @@
             href="{% url 'delete_profile_confirm' %}"
             class="filter-btn delete-profile-btn"
         >
-            Delete account
+            {% translate "Delete account" %}
         </a>
 
     </div>

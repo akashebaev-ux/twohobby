@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 {% load custom_filters %}
 
 {% block topbar %}{% endblock %}
@@ -16,7 +16,7 @@
                 <h1>
                     {{ other_user.profile.display_name|default:other_user.username }}
                 </h1>
-                <p>Private conversation</p>
+                <p>{% translate "Private conversation" %}</p>
 
             </div>
 
@@ -31,12 +31,12 @@
                 {% if is_blocked %}
                     <a href="{% url 'unblock_user' other_user.id %}?room={{ room.id }}"
                     class="chat-block-btn">
-                        ✅ Unblock
+                        {% translate "✅ Unblock" %}
                     </a>
                 {% else %}
                     <a href="{% url 'block_user' other_user.id %}"
                     class="chat-block-btn">
-                        🚫 Block
+                        {% translate "🚫 Block" %}
                     </a>
                 {% endif %}
 
@@ -53,7 +53,7 @@
             </h2>
 
             <p id="call-status" aria-live="polite">
-                Ready to call
+                {% translate "Ready to call" %}
             </p>
 
             <p id="call-timer" class="call-timer" hidden></p>
@@ -65,7 +65,7 @@
                     id="decline-call"
                     class="decline-btn"
                     type="button"
-                    aria-label="Hang up"
+                    aria-label="{% translate 'Hang up' %}"
                 >
                     ☎
                 </button>
@@ -74,7 +74,7 @@
                     id="accept-call"
                     class="accept-btn"
                     type="button"
-                    aria-label="Answer"
+                    aria-label="{% translate 'Answer' %}"
                     hidden
                 >
                     📞
@@ -96,14 +96,14 @@
                             src="{{ message.image.url|cut:'http:'|replace:'/upload/|/upload/f_auto,q_auto,w_300,h_300,c_fill,g_face/' }}"
                             loading="lazy"
                             class="chat-image"
-                            alt="Chat image"
+                            alt="{% translate 'Chat image' %}"
                         >
                     {% endif %}
 
                     <span>{{ message.created_on|date:"H:i" }}</span>
                 </div>
             {% empty %}
-                <p class="empty-chat">No messages yet. Start the conversation!</p>
+                <p class="empty-chat">{% translate "No messages yet. Start the conversation!" %}</p>
             {% endfor %}
         </div>
 
@@ -117,7 +117,7 @@
             >
                 {% csrf_token %}
                 <label for="chat-image-input" class="visually-hidden">
-                    Upload chat image
+                    {% translate "Upload chat image" %}
                 </label>
 
                 <input
@@ -132,12 +132,12 @@
             <input
                 id="chat-message-input"
                 type="text"
-                placeholder="Type a message..."
+                placeholder="{% translate 'Type a message...' %}"
                 autocomplete="off"
             >
 
             <button id="chat-message-submit">
-                Send
+                {% translate "Send" %}
             </button>
 
         </div>

@@ -1,0 +1,2035 @@
+# TwoHobby interface translations.
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: TwoHobby\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 05:48+0000\n"
+"PO-Revision-Date: 2026-12-21 12:00+0500\n"
+"Last-Translator: TwoHobby\n"
+"Language-Team: kk\n"
+"Language: kk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+
+msgid "There is nobody to call in this chat."
+msgstr "Бұл чатта қоңырау шалатын адам жоқ."
+
+msgid ""
+"You have used your 5 minutes of calls for today. Calls are available again "
+"after midnight."
+msgstr ""
+"Бүгінгі 5 минуттық қоңырау уақытыңыз таусылды. Қоңыраулар түн ортасынан "
+"кейін қайта қолжетімді болады."
+
+#, python-format
+msgid "%(name)s has no call time left today."
+msgstr "%(name)s бүгін қоңырау уақыты қалмады."
+
+#, python-format
+msgid "%(name)s is on another call."
+msgstr "%(name)s қазір басқа қоңыраумен сөйлесіп жатыр."
+
+msgid "← Back to Nearby"
+msgstr "← Жақын маңдағыларға оралу"
+
+msgid "All connections"
+msgstr "Барлық байланыстар"
+
+msgid "No messages yet"
+msgstr "Әзірге хабарлама жоқ"
+
+msgid "Delete this chat?"
+msgstr "Бұл чатты жою керек пе?"
+
+msgid "This action cannot be undone. The chat will be permanently removed."
+msgstr "Бұл әрекетті болдырмау мүмкін емес. Чат біржола жойылады."
+
+msgid "Cancel"
+msgstr "Болдырмау"
+
+msgid "Delete"
+msgstr "Жою"
+
+msgid "No chats yet."
+msgstr "Әзірге чат жоқ."
+
+msgid "Private conversation"
+msgstr "Жеке әңгіме"
+
+msgid "✅ Unblock"
+msgstr "✅ Бұғаттан шығару"
+
+msgid "🚫 Block"
+msgstr "🚫 Бұғаттау"
+
+msgid "Ready to call"
+msgstr "Қоңырауға дайын"
+
+msgid "Hang up"
+msgstr "Тұтқаны қою"
+
+msgid "Answer"
+msgstr "Жауап беру"
+
+msgid "Chat image"
+msgstr "Чаттағы сурет"
+
+msgid "No messages yet. Start the conversation!"
+msgstr "Әзірге хабарлама жоқ. Әңгімені бастаңыз!"
+
+msgid "Upload chat image"
+msgstr "Чатқа сурет жүктеу"
+
+msgid "Type a message..."
+msgstr "Хабарлама жазыңыз..."
+
+msgid "Send"
+msgstr "Жіберу"
+
+msgid "Share something with liked people..."
+msgstr "Ұнаған адамдармен бір нәрсемен бөлісіңіз..."
+
+msgid "Reply..."
+msgstr "Жауап жазу..."
+
+msgid "Like"
+msgstr "Ұнайды"
+
+msgid "Pass"
+msgstr "Өткізу"
+
+msgid "Likes"
+msgstr "Ұнатулар"
+
+msgid "Default profile picture"
+msgstr "Әдепкі профиль суреті"
+
+msgid "Post"
+msgstr "Жариялау"
+
+#, python-format
+msgid "%(created_on)s ago"
+msgstr "%(created_on)s бұрын"
+
+msgid "Delete this post?"
+msgstr "Бұл жазбаны жою керек пе?"
+
+msgid "This action cannot be undone. The post will be permanently removed."
+msgstr "Бұл әрекетті болдырмау мүмкін емес. Жазба біржола жойылады."
+
+#, python-format
+msgid "%(count)s replies · %(count2)s likes"
+msgstr "Жауаптар: %(count)s · Ұнатулар: %(count2)s"
+
+msgid "Reply"
+msgstr "Жауап беру"
+
+msgid "No posts yet."
+msgstr "Әзірге жазба жоқ."
+
+msgid "Display name"
+msgstr "Көрсетілетін аты"
+
+msgid "Age"
+msgstr "Жасы"
+
+msgid "Bio"
+msgstr "Өзі туралы"
+
+msgid "Location"
+msgstr "Орналасқан жері"
+
+msgid "Gender"
+msgstr "Жынысы"
+
+msgid "Looking for"
+msgstr "Іздейтінім"
+
+msgid "Profile image"
+msgstr "Профиль суреті"
+
+msgid "Male"
+msgstr "Ер"
+
+msgid "Female"
+msgstr "Әйел"
+
+msgid "Other"
+msgstr "Басқа"
+
+msgid "Everyone"
+msgstr "Барлығы"
+
+msgid "Delete Account"
+msgstr "Аккаунтты жою"
+
+msgid "Are you sure you want to permanently delete your TwoHobby account?"
+msgstr "TwoHobby аккаунтыңызды біржола жойғыңыз келетініне сенімдісіз бе?"
+
+msgid ""
+"This action cannot be undone. Your profile, likes, messages, ride "
+"information, and other associated account data may be permanently deleted."
+msgstr ""
+"Бұл әрекетті болдырмау мүмкін емес. Профиліңіз, ұнатуларыңыз, "
+"хабарламаларыңыз, сапарлар туралы ақпарат және аккаунтқа қатысты басқа "
+"деректер біржола жойылуы мүмкін."
+
+msgid "Permanently Delete Account"
+msgstr "Аккаунтты біржола жою"
+
+msgid "Edit Profile"
+msgstr "Профильді өңдеу"
+
+msgid "Save Profile"
+msgstr "Профильді сақтау"
+
+msgid "Encounters"
+msgstr "Танысулар"
+
+msgid "Men"
+msgstr "Ерлер"
+
+msgid "Women"
+msgstr "Әйелдер"
+
+msgid "Min age (18)"
+msgstr "Ең аз жас (18)"
+
+msgid "Max age (100)"
+msgstr "Ең көп жас (100)"
+
+msgid "Apply"
+msgstr "Қолдану"
+
+#, python-format
+msgid "Age: %(age)s"
+msgstr "Жасы: %(age)s"
+
+msgid "Pass ❌"
+msgstr "Өткізу ❌"
+
+msgid "Like ❤️"
+msgstr "Ұнайды ❤️"
+
+msgid "No more profiles"
+msgstr "Басқа профиль жоқ"
+
+msgid "You have viewed everyone for now."
+msgstr "Әзірге барлығын қарап шықтыңыз."
+
+msgid "My Profile"
+msgstr "Менің профилім"
+
+msgid "Logout"
+msgstr "Шығу"
+
+msgid "Browse Profiles"
+msgstr "Профильдерді қарау"
+
+msgid "Delete account"
+msgstr "Аккаунтты жою"
+
+msgid "Profile Detail"
+msgstr "Профиль"
+
+msgid "Message"
+msgstr "Хабарлама жазу"
+
+msgid "Back to Nearby"
+msgstr "Жақын маңдағыларға оралу"
+
+msgid "Nearby"
+msgstr "Жақын маңда"
+
+#, python-format
+msgid "%(distance)s km away"
+msgstr "%(distance)s км қашықтықта"
+
+msgid "Your account has been permanently deleted."
+msgstr "Аккаунтыңыз біржола жойылды."
+
+msgid "Choose car brand"
+msgstr "Көлік маркасын таңдаңыз"
+
+msgid "Monday"
+msgstr "Дүйсенбі"
+
+msgid "Tuesday"
+msgstr "Сейсенбі"
+
+msgid "Wednesday"
+msgstr "Сәрсенбі"
+
+msgid "Thursday"
+msgstr "Бейсенбі"
+
+msgid "Friday"
+msgstr "Жұма"
+
+msgid "Saturday"
+msgstr "Сенбі"
+
+msgid "Sunday"
+msgstr "Жексенбі"
+
+msgid "From"
+msgstr "Қайдан"
+
+msgid "Pickup location"
+msgstr "Отырғызу орны"
+
+msgid "To"
+msgstr "Қайда"
+
+msgid "Destination"
+msgstr "Баратын жер"
+
+msgid "Date"
+msgstr "Күні"
+
+msgid "Time"
+msgstr "Уақыты"
+
+msgid "Passengers"
+msgstr "Жолаушылар"
+
+msgid "Your offer"
+msgstr "Сіздің ұсынысыңыз"
+
+msgid "Price in ₸"
+msgstr "Бағасы, ₸"
+
+msgid "Choose car model"
+msgstr "Көлік үлгісін таңдаңыз"
+
+msgid "Starting point"
+msgstr "Шығатын жер"
+
+msgid "Car year"
+msgstr "Шыққан жылы"
+
+msgid "Additional information about your trip"
+msgstr "Сапарыңыз туралы қосымша ақпарат"
+
+msgid "Choose at least one day for a recurring trip."
+msgstr "Тұрақты сапар үшін кемінде бір күнді таңдаңыз."
+
+msgid "Add a message for the driver"
+msgstr "Жүргізушіге хабарлама қосыңыз"
+
+msgid "Pickup and drop-off must be different."
+msgstr "Отырғызу мен түсіру орындары әртүрлі болуы керек."
+
+msgid "Select at least one recurring day."
+msgstr "Кемінде бір күнді таңдаңыз."
+
+msgid "You must request at least one seat."
+msgstr "Кемінде бір орын сұрау керек."
+
+msgid "The offered price must be greater than zero."
+msgstr "Ұсынылған баға нөлден жоғары болуы керек."
+
+msgid "The pickup point must be inside Almaty."
+msgstr "Отырғызу орны Алматы ішінде болуы керек."
+
+msgid "Choose a pickup point on the map or type an address."
+msgstr "Отырғызу орнын картадан таңдаңыз немесе мекенжайды жазыңыз."
+
+msgid "The destination must be inside Almaty."
+msgstr "Баратын жер Алматы ішінде болуы керек."
+
+msgid "Choose a destination on the map or type an address."
+msgstr "Баратын жерді картадан таңдаңыз немесе мекенжайды жазыңыз."
+
+msgid "Pin on the map"
+msgstr "Картадағы белгі"
+
+msgid "Pickup and destination must be different."
+msgstr "Отырғызу орны мен баратын жер әртүрлі болуы керек."
+
+msgid "Your position is outside the Almaty service area."
+msgstr "Орналасқан жеріңіз Алматы қызмет көрсету аймағынан тыс."
+
+msgid "Location cannot be empty."
+msgstr "Мекенжай бос болмауы керек."
+
+msgid "Geocoding service unavailable."
+msgstr "Мекенжай іздеу қызметі қолжетімсіз."
+
+#, python-format
+msgid "“%(place)s” was not found."
+msgstr "«%(place)s» табылмады."
+
+msgid "Invalid location data."
+msgstr "Орналасу деректері қате."
+
+msgid "Location must be inside Almaty."
+msgstr "Орын Алматы ішінде болуы керек."
+
+msgid "Please check your ride details."
+msgstr "Сапар деректерін тексеріңіз."
+
+msgid "You already have an open bid. Cancel it to post a new one."
+msgstr "Сізде ашық өтінім бар. Жаңасын жариялау үшін оны болдырмаңыз."
+
+msgid "A driver has already picked this bid."
+msgstr "Бұл өтінімді жүргізуші қабылдап қойды."
+
+msgid "Please check your car details."
+msgstr "Көлік деректерін тексеріңіз."
+
+msgid "Could not update your position."
+msgstr "Орналасқан жеріңізді жаңарту мүмкін болмады."
+
+msgid "Go online to share your position."
+msgstr "Орныңызды көрсету үшін желіге шығыңыз."
+
+msgid "Could not set your destination."
+msgstr "Баратын жерді орнату мүмкін болмады."
+
+msgid "Select at least one client."
+msgstr "Кемінде бір клиентті таңдаңыз."
+
+#, python-format
+msgid "You can pick up to %(count)s clients at once."
+msgstr "Бір рет %(count)s клиентке дейін таңдауға болады."
+
+msgid "Go online before picking clients."
+msgstr "Клиенттерді таңдау алдында желіге шығыңыз."
+
+msgid "These clients were already picked by other drivers."
+msgstr "Бұл клиенттерді басқа жүргізушілер алып қойды."
+
+#, python-format
+msgid "These clients need %(needed)s seats but you have %(free)s free."
+msgstr ""
+"Бұл клиенттерге %(needed)s орын керек, ал сізде %(free)s бос орын бар."
+
+msgid "You have no live trip in progress."
+msgstr "Сізде жүріп жатқан сапар жоқ."
+
+msgid "Invalid route points."
+msgstr "Маршрут нүктелері қате."
+
+msgid "Route points must be in Almaty."
+msgstr "Маршрут нүктелері Алматыда болуы керек."
+
+msgid "Routing is not available."
+msgstr "Маршрут құру қолжетімсіз."
+
+msgid "Single trip"
+msgstr "Бір реттік сапар"
+
+msgid "Recurring trip"
+msgstr "Тұрақты сапар"
+
+msgid "Planned"
+msgstr "Жоспарланған"
+
+msgid "Full"
+msgstr "Орын жоқ"
+
+msgid "Cancelled"
+msgstr "Бас тартылды"
+
+msgid "Completed"
+msgstr "Аяқталған"
+
+msgid "Pending"
+msgstr "Күтуде"
+
+msgid "Accepted"
+msgstr "Қабылданды"
+
+msgid "Rejected"
+msgstr "Қабылданбады"
+
+msgid "Find a Ride"
+msgstr "Сапар табу"
+
+msgid "Back"
+msgstr "Артқа"
+
+msgid "Where are you going?"
+msgstr "Қайда барасыз?"
+
+msgid "Find drivers"
+msgstr "Жүргізушілерді табу"
+
+msgid "Available drivers"
+msgstr "Қолжетімді жүргізушілер"
+
+#, python-format
+msgid "%(drivers)s driver"
+msgid_plural "%(drivers)s drivers"
+msgstr[0] "%(drivers)s жүргізуші"
+msgstr[1] "%(drivers)s жүргізуші"
+
+msgid "Find your route"
+msgstr "Маршрутыңызды табыңыз"
+
+msgid "Enter your journey details above"
+msgstr "Сапар деректерін жоғарыда енгізіңіз"
+
+msgid "From:"
+msgstr "Қайдан:"
+
+msgid "To:"
+msgstr "Қайда:"
+
+msgid "Departure:"
+msgstr "Жолға шығу:"
+
+msgid "Available seats:"
+msgstr "Бос орындар:"
+
+msgid "Schedule:"
+msgstr "Кесте:"
+
+msgid "Days:"
+msgstr "Күндер:"
+
+msgid "Choose driver"
+msgstr "Жүргізушіні таңдау"
+
+msgid "No matching drivers were found."
+msgstr "Сәйкес жүргізушілер табылмады."
+
+msgid "Try a different time or route."
+msgstr "Басқа уақытты немесе маршрутты байқап көріңіз."
+
+msgid "My ride requests"
+msgstr "Менің сапар сұрауларым"
+
+msgid "Date:"
+msgstr "Күні:"
+
+msgid "Preferred time:"
+msgstr "Қалаған уақыт:"
+
+msgid "Passengers:"
+msgstr "Жолаушылар:"
+
+msgid "Offer:"
+msgstr "Ұсыныс:"
+
+msgid "Driver:"
+msgstr "Жүргізуші:"
+
+msgid "Waiting for a driver"
+msgstr "Жүргізушіні күтуде"
+
+msgid "Status:"
+msgstr "Күйі:"
+
+msgid "You have not published any requests yet."
+msgstr "Сіз әлі бірде-бір сұрау жарияламадыңыз."
+
+msgid "Create Driving Plan"
+msgstr "Жүргізу жоспарын құру"
+
+msgid "Back to Driver Plans"
+msgstr "Жүргізуші жоспарларына оралу"
+
+msgid "← Back"
+msgstr "← Артқа"
+
+msgid "My driving plan"
+msgstr "Менің жүргізу жоспарым"
+
+msgid "Add your route, schedule and car details."
+msgstr "Маршрутты, кестені және көлік деректерін қосыңыз."
+
+msgid "Departure time"
+msgstr "Жолға шығу уақыты"
+
+msgid "Available seats"
+msgstr "Бос орындар"
+
+msgid "Car details"
+msgstr "Көлік деректері"
+
+msgid "Car brand"
+msgstr "Көлік маркасы"
+
+msgid "Car model"
+msgstr "Көлік үлгісі"
+
+msgid "Car image"
+msgstr "Көлік суреті"
+
+msgid "Trip schedule"
+msgstr "Сапар кестесі"
+
+msgid "Trip type"
+msgstr "Сапар түрі"
+
+msgid "Recurring days"
+msgstr "Қайталанатын күндер"
+
+msgid "Description"
+msgstr "Сипаттама"
+
+msgid "Publish driving plan"
+msgstr "Жүргізу жоспарын жариялау"
+
+msgid "Edit Ride"
+msgstr "Сапарды өңдеу"
+
+msgid "Save Changes"
+msgstr "Өзгерістерді сақтау"
+
+msgid "Order a ride"
+msgstr "Сапарға тапсырыс беру"
+
+msgid "Live ride map"
+msgstr "Сапарлардың тікелей картасы"
+
+msgid "Back to RideBody"
+msgstr "RideBody-ге оралу"
+
+msgid "Connecting…"
+msgstr "Қосылуда…"
+
+msgid "Switch light or dark mode"
+msgstr "Жарық немесе қараңғы режим"
+
+msgid "Use my location as pickup"
+msgstr "Орналасқан жерімді отырғызу орны ету"
+
+msgid "Ride order"
+msgstr "Сапар тапсырысы"
+
+msgid "Show or hide the order panel"
+msgstr "Тапсырыс панелін көрсету не жасыру"
+
+#, python-format
+msgid "is picking you up at %(pickup_point)s"
+msgstr "сізді мына жерден алады: %(pickup_point)s"
+
+msgid "Track"
+msgstr "Бақылау"
+
+msgid "Where to?"
+msgstr "Қайда?"
+
+msgid "Pickup: tap the map or type"
+msgstr "Отырғызу: картаны басыңыз немесе жазыңыз"
+
+msgid "Pickup point"
+msgstr "Отырғызу орны"
+
+msgid "On map"
+msgstr "Картадан"
+
+msgid "Destination: tap the map or type"
+msgstr "Баратын жер: картаны басыңыз немесе жазыңыз"
+
+msgid "Note for the driver"
+msgstr "Жүргізушіге ескертпе"
+
+msgid "Optional, e.g. entrance 2"
+msgstr "Міндетті емес, мысалы: 2-кіреберіс"
+
+msgid "Looking for a driver"
+msgstr "Жүргізуші ізделуде"
+
+msgid "Drivers nearby can see your offer and pick you up."
+msgstr "Жақын маңдағы жүргізушілер ұсынысыңызды көріп, сізді ала алады."
+
+msgid "Cars nearby"
+msgstr "Жақын маңдағы көліктер"
+
+msgid "Cancel my bid"
+msgstr "Өтінімімді болдырмау"
+
+msgid "Your driver is on the way"
+msgstr "Жүргізушіңіз жолда"
+
+msgid "Offer your price"
+msgstr "Бағаңызды ұсыныңыз"
+
+msgid "Track my driver"
+msgstr "Жүргізушімді бақылау"
+
+msgid "Drive now"
+msgstr "Қазір жүргізу"
+
+msgid "Live driver map"
+msgstr "Жүргізушінің тікелей картасы"
+
+msgid "Offline"
+msgstr "Желіде емес"
+
+msgid "Center on my car"
+msgstr "Көлігімді ортаға қою"
+
+msgid "Show all client bids"
+msgstr "Барлық клиент өтінімдерін көрсету"
+
+msgid "📍 Manual location · Use GPS"
+msgstr "📍 Қолмен белгіленген · GPS қолдану"
+
+msgid "Driver panel"
+msgstr "Жүргізуші панелі"
+
+msgid "Show or hide the driver panel"
+msgstr "Жүргізуші панелін көрсету не жасыру"
+
+msgid "Ready to drive?"
+msgstr "Жүргізуге дайынсыз ба?"
+
+msgid "Go online to share your car on the map and see client bids around you."
+msgstr ""
+"Көлігіңізді картада көрсету және айналадағы клиент өтінімдерін көру үшін "
+"желіге шығыңыз."
+
+msgid "Toyota"
+msgstr "Toyota"
+
+msgid "Model"
+msgstr "Үлгі"
+
+msgid "Camry"
+msgstr "Camry"
+
+msgid "Seats for clients"
+msgstr "Клиенттерге арналған орын"
+
+msgid "Your destination"
+msgstr "Баратын жеріңіз"
+
+msgid "Clear destination"
+msgstr "Баратын жерді тазарту"
+
+msgid "Auto-pick new bids on my route"
+msgstr "Жолымдағы жаңа өтінімдерді автоматты түрде алу"
+
+msgid "Client bids"
+msgstr "Клиент өтінімдері"
+
+msgid "Select all"
+msgstr "Барлығын таңдау"
+
+msgid "Go offline"
+msgstr "Желіден шығу"
+
+msgid "Go online"
+msgstr "Желіге шығу"
+
+msgid "Select clients on the map"
+msgstr "Картадан клиенттерді таңдаңыз"
+
+msgid "Request This Ride"
+msgstr "Осы сапарды сұрау"
+
+#, python-format
+msgid "Driver: %(driver)s"
+msgstr "Жүргізуші: %(driver)s"
+
+#, python-format
+msgid "Departure: %(departure_time)s"
+msgstr "Жолға шығу: %(departure_time)s"
+
+#, python-format
+msgid "Remaining Seats: %(remaining_seats)s"
+msgstr "Қалған орындар: %(remaining_seats)s"
+
+msgid "Send Request"
+msgstr "Сұрау жіберу"
+
+msgid "Back to Ride"
+msgstr "Сапарға оралу"
+
+msgid "Ride Activity"
+msgstr "Сапар белсенділігі"
+
+msgid "My routes"
+msgstr "Менің маршруттарым"
+
+msgid "My route"
+msgstr "Менің маршрутым"
+
+#, python-format
+msgid "%(seats)s seat left"
+msgid_plural "%(seats)s seats left"
+msgstr[0] "%(seats)s орын қалды"
+msgstr[1] "%(seats)s орын қалды"
+
+msgid "Matches your schedule"
+msgstr "Кестеңізге сәйкес"
+
+msgid "Different schedule"
+msgstr "Басқа кесте"
+
+#, python-format
+msgid "Date: %(preferred_date)s"
+msgstr "Күні: %(preferred_date)s"
+
+#, python-format
+msgid "Time: %(preferred_time)s"
+msgstr "Уақыты: %(preferred_time)s"
+
+#, python-format
+msgid "Passengers: %(seats_requested)s"
+msgstr "Жолаушылар: %(seats_requested)s"
+
+#, python-format
+msgid "Message: %(message)s"
+msgstr "Хабарлама: %(message)s"
+
+msgid "Offer"
+msgstr "Ұсыныс"
+
+msgid "Accept"
+msgstr "Қабылдау"
+
+msgid "Decline"
+msgstr "Бас тарту"
+
+msgid "No open passenger requests yet."
+msgstr "Әзірге жолаушылардың ашық сұраулары жоқ."
+
+msgid "You have not created any driving plans yet."
+msgstr "Сіз әлі бірде-бір жүргізу жоспарын құрмадыңыз."
+
+msgid "Create driving plan"
+msgstr "Жүргізу жоспарын құру"
+
+msgid "My passenger requests"
+msgstr "Менің жолаушы сұрауларым"
+
+#, python-format
+msgid "Driver: %(display_name)s"
+msgstr "Жүргізуші: %(display_name)s"
+
+#, python-format
+msgid "Driver route: %(start_name)s → %(destination_name)s"
+msgstr "Жүргізуші маршруты: %(start_name)s → %(destination_name)s"
+
+msgid "View accepted ride"
+msgstr "Қабылданған сапарды көру"
+
+msgid "Track ride"
+msgstr "Сапарды бақылау"
+
+msgid "You have not published any passenger requests yet."
+msgstr "Сіз әлі бірде-бір жолаушы сұрауын жарияламадыңыз."
+
+msgid "Ride details"
+msgstr "Сапар туралы мәлімет"
+
+#, python-format
+msgid "Available seats: %(available_seats)s"
+msgstr "Бос орындар: %(available_seats)s"
+
+#, python-format
+msgid "Remaining seats: %(remaining_seats)s"
+msgstr "Қалған орындар: %(remaining_seats)s"
+
+#, python-format
+msgid "Status: %(get_status_display)s"
+msgstr "Күйі: %(get_status_display)s"
+
+#, python-format
+msgid "Schedule: %(get_trip_type_display)s"
+msgstr "Кесте: %(get_trip_type_display)s"
+
+#, python-format
+msgid "Days: %(recurring_days)s"
+msgstr "Күндер: %(recurring_days)s"
+
+#, python-format
+msgid "Car: %(car_brand)s %(car_model)s"
+msgstr "Көлік: %(car_brand)s %(car_model)s"
+
+msgid "Edit ride"
+msgstr "Сапарды өңдеу"
+
+msgid "Cancel ride"
+msgstr "Сапарды болдырмау"
+
+msgid "✓ Matches your driving plan"
+msgstr "✓ Жүргізу жоспарыңызға сәйкес"
+
+msgid "✗ Does not fully match your driving plan"
+msgstr "✗ Жүргізу жоспарыңызға толық сәйкес емес"
+
+#, python-format
+msgid "Pickup: %(pickup_point)s"
+msgstr "Отырғызу: %(pickup_point)s"
+
+#, python-format
+msgid "Drop-off: %(dropoff_point)s"
+msgstr "Түсіру: %(dropoff_point)s"
+
+#, python-format
+msgid "Preferred time: %(preferred_time)s"
+msgstr "Қалаған уақыт: %(preferred_time)s"
+
+#, python-format
+msgid "Seats: %(seats_requested)s"
+msgstr "Орын: %(seats_requested)s"
+
+#, python-format
+msgid "Offered price: %(offered_price)s ₸"
+msgstr "Ұсынылған баға: %(offered_price)s ₸"
+
+msgid "Accept bid"
+msgstr "Өтінімді қабылдау"
+
+msgid "Reject bid"
+msgstr "Өтінімді қабылдамау"
+
+msgid ""
+"This bid cannot be accepted because it does not fully match the driving "
+"plan."
+msgstr ""
+"Бұл өтінімді қабылдау мүмкін емес, себебі ол жүргізу жоспарына толық сәйкес "
+"емес."
+
+msgid "No client bids yet."
+msgstr "Әзірге клиент өтінімдері жоқ."
+
+msgid "Choose how you want to use RideBody."
+msgstr "RideBody-ді қалай пайдаланғыңыз келетінін таңдаңыз."
+
+msgid "Order a ride now"
+msgstr "Қазір сапарға тапсырыс беру"
+
+msgid ""
+"Pin your pickup on the live map, offer your price and see cars around you."
+msgstr ""
+"Отырғызу орнын тікелей картада белгілеп, бағаңызды ұсынып, айналадағы "
+"көліктерді көріңіз."
+
+msgid "Go online, see client bids on the map and pick one or several of them."
+msgstr ""
+"Желіге шығып, картадағы клиент өтінімдерін көріп, біреуін немесе бірнешеуін "
+"таңдаңыз."
+
+msgid "Plan a drive"
+msgstr "Сапарды жоспарлау"
+
+msgid "Publish your driving plan and choose client bids."
+msgstr "Жүргізу жоспарыңызды жариялап, клиент өтінімдерін таңдаңыз."
+
+msgid "Find a planned ride"
+msgstr "Жоспарланған сапарды табу"
+
+msgid "Find a suitable route and offer your price."
+msgstr "Қолайлы маршрутты тауып, бағаңызды ұсыныңыз."
+
+msgid "Driver plans"
+msgstr "Жүргізуші жоспарлары"
+
+msgid "My orders"
+msgstr "Менің тапсырыстарым"
+
+msgid "Available routes"
+msgstr "Қолжетімді маршруттар"
+
+#, python-format
+msgid "%(plans)s driving plan"
+msgid_plural "%(plans)s driving plans"
+msgstr[0] "%(plans)s жүргізу жоспары"
+msgstr[1] "%(plans)s жүргізу жоспары"
+
+msgid "Available driving plans"
+msgstr "Қолжетімді жүргізу жоспарлары"
+
+msgid "Car:"
+msgstr "Көлік:"
+
+msgid "Not provided"
+msgstr "Көрсетілмеген"
+
+msgid "No driving plans available yet."
+msgstr "Әзірге жүргізу жоспарлары жоқ."
+
+msgid "Ride Tracking"
+msgstr "Сапарды бақылау"
+
+msgid "Meet at the pick-up point"
+msgstr "Отырғызу орнында кездесу"
+
+msgid "min"
+msgstr "мин"
+
+#, python-format
+msgid "Seats requested: %(seats_requested)s"
+msgstr "Сұралған орын: %(seats_requested)s"
+
+#, python-format
+msgid "Agreed price: %(offered_price)s ₸"
+msgstr "Келісілген баға: %(offered_price)s ₸"
+
+msgid "Message driver"
+msgstr "Жүргізушіге жазу"
+
+msgid "Call driver"
+msgstr "Жүргізушіге қоңырау шалу"
+
+msgid "Ride safety"
+msgstr "Сапар қауіпсіздігі"
+
+msgid ""
+"The map service is unavailable, so this route will not appear on the map "
+"yet. Edit the ride later to try again."
+msgstr ""
+"Карта қызметі қолжетімсіз, сондықтан бұл маршрут әзірге картада көрінбейді. "
+"Қайталап көру үшін сапарды кейінірек өңдеңіз."
+
+msgid "Your driving plan has been created."
+msgstr "Жүргізу жоспарыңыз құрылды."
+
+msgid "Your driving plan has been updated."
+msgstr "Жүргізу жоспарыңыз жаңартылды."
+
+msgid "Your driving plan has been cancelled."
+msgstr "Жүргізу жоспарыңыздан бас тартылды."
+
+msgid "You cannot request to join your own ride."
+msgstr "Өз сапарыңызға қосылуды сұрай алмайсыз."
+
+msgid "This ride is not accepting requests."
+msgstr "Бұл сапар сұрауларды қабылдамайды."
+
+msgid "You cannot request this ride."
+msgstr "Бұл сапарды сұрай алмайсыз."
+
+msgid "You cannot request more seats than are currently available."
+msgstr "Қазір бос орындардан көп орын сұрай алмайсыз."
+
+msgid "Your ride request has been sent."
+msgstr "Сапар сұрауыңыз жіберілді."
+
+msgid "This bid does not match your driving plan."
+msgstr "Бұл өтінім жүргізу жоспарыңызға сәйкес емес."
+
+msgid "Not enough remaining seats."
+msgstr "Бос орын жеткіліксіз."
+
+msgid "The client bid has been accepted."
+msgstr "Клиент өтінімі қабылданды."
+
+msgid "The client bid has been rejected."
+msgstr "Клиент өтінімі қабылданбады."
+
+msgid "Your ride request has been saved and published to compatible drivers."
+msgstr "Сапар сұрауыңыз сақталып, сәйкес жүргізушілерге жарияланды."
+
+msgid "This passenger request is no longer available."
+msgstr "Бұл жолаушы сұрауы енді қолжетімсіз."
+
+msgid "You cannot accept this request."
+msgstr "Бұл сұрауды қабылдай алмайсыз."
+
+msgid "This request does not match your driving plan."
+msgstr "Бұл сұрау жүргізу жоспарыңызға сәйкес емес."
+
+msgid "The passenger request was accepted."
+msgstr "Жолаушы сұрауы қабылданды."
+
+msgid "The request was removed from your driver dashboard."
+msgstr "Сұрау жүргізуші панеліңізден алынып тасталды."
+
+msgid "Broken heart"
+msgstr "Жаралы жүрек"
+
+msgid "Page Not Found"
+msgstr "Бет табылмады"
+
+msgid "Oops! This page seems to be broken or no longer exists."
+msgstr "Ой! Бұл бет бұзылған немесе енді жоқ сияқты."
+
+msgid "Go Home"
+msgstr "Басты бетке"
+
+msgid "Account Inactive"
+msgstr "Аккаунт белсенді емес"
+
+msgid "This account is inactive."
+msgstr "Бұл аккаунт белсенді емес."
+
+#, python-format
+msgid ""
+"We've sent a code to %(recipient)s. The code expires shortly, so please "
+"enter it soon."
+msgstr ""
+"Біз %(recipient)s мекенжайына код жібердік. Кодтың мерзімі тез өтеді, "
+"сондықтан оны жақын арада енгізіңіз."
+
+msgid "Confirm"
+msgstr "Растау"
+
+msgid "Request new code"
+msgstr "Жаңа код сұрау"
+
+msgid "Confirm Access"
+msgstr "Қолжетімділікті растау"
+
+msgid "Please reauthenticate to safeguard your account."
+msgstr "Аккаунтыңызды қорғау үшін қайта кіріңіз."
+
+msgid "Alternative options"
+msgstr "Басқа нұсқалар"
+
+msgid "Email Verification"
+msgstr "Электрондық поштаны растау"
+
+msgid "Enter Email Verification Code"
+msgstr "Электрондық поштаны растау кодын енгізіңіз"
+
+msgid "Use a different email address"
+msgstr "Басқа электрондық пошта мекенжайын пайдалану"
+
+msgid "Sign In"
+msgstr "Кіру"
+
+msgid "Enter Sign-In Code"
+msgstr "Кіру кодын енгізіңіз"
+
+msgid "Password Reset"
+msgstr "Құпиясөзді қалпына келтіру"
+
+msgid "Enter Password Reset Code"
+msgstr "Құпиясөзді қалпына келтіру кодын енгізіңіз"
+
+msgid "Phone Verification"
+msgstr "Телефонды растау"
+
+msgid "Enter Phone Verification Code"
+msgstr "Телефонды растау кодын енгізіңіз"
+
+msgid "Use a different phone number"
+msgstr "Басқа телефон нөмірін пайдалану"
+
+msgid "Email Addresses"
+msgstr "Электрондық пошта мекенжайлары"
+
+msgid "The following email addresses are associated with your account:"
+msgstr "Аккаунтыңызбен байланысты электрондық пошта мекенжайлары:"
+
+msgid "Verified"
+msgstr "Расталған"
+
+msgid "Unverified"
+msgstr "Расталмаған"
+
+msgid "Primary"
+msgstr "Негізгі"
+
+msgid "Make Primary"
+msgstr "Негізгі ету"
+
+msgid "Re-send Verification"
+msgstr "Растауды қайта жіберу"
+
+msgid "Remove"
+msgstr "Жою"
+
+msgid "Add Email Address"
+msgstr "Электрондық пошта мекенжайын қосу"
+
+msgid "Add Email"
+msgstr "Поштаны қосу"
+
+msgid "Do you really want to remove the selected email address?"
+msgstr "Таңдалған электрондық пошта мекенжайын шынымен жойғыңыз келе ме?"
+
+#, python-format
+msgid ""
+"You are receiving this email because you or someone else tried to signup for an\n"
+"account using email address:\n"
+"\n"
+"%(email)s\n"
+"\n"
+"However, an account using that email address already exists.  In case you have\n"
+"forgotten about this, please use the password forgotten procedure to recover\n"
+"your account:\n"
+"\n"
+"%(password_reset_url)s"
+msgstr ""
+"Сіз бұл хатты сіз немесе басқа біреу мына электрондық пошта мекенжайымен\n"
+"аккаунт тіркеуге тырысқандықтан алып отырсыз:\n"
+"\n"
+"%(email)s\n"
+"\n"
+"Алайда бұл мекенжаймен аккаунт бұрыннан бар. Егер ол туралы ұмытып қалсаңыз,\n"
+"аккаунтыңызды қалпына келтіру үшін құпиясөзді қалпына келтіру бетін пайдаланыңыз:\n"
+"\n"
+"%(password_reset_url)s"
+
+msgid "Account Already Exists"
+msgstr "Аккаунт бұрыннан бар"
+
+#, python-format
+msgid "Hello from %(site_name)s!"
+msgstr "%(site_name)s сайтынан сәлем!"
+
+#, python-format
+msgid ""
+"Thank you for using %(site_name)s!\n"
+"%(site_domain)s"
+msgstr ""
+"%(site_name)s пайдаланғаныңызға рақмет!\n"
+"%(site_domain)s"
+
+msgid ""
+"You are receiving this mail because the following change was made to your "
+"account:"
+msgstr ""
+"Сіз бұл хатты аккаунтыңызға келесі өзгеріс енгізілгендіктен алып отырсыз:"
+
+#, python-format
+msgid ""
+"If you do not recognize this change then please take proper security precautions immediately. The change to your account originates from:\n"
+"\n"
+"- IP address: %(ip)s\n"
+"- Browser: %(user_agent)s\n"
+"- Date: %(timestamp)s"
+msgstr ""
+"Егер бұл өзгерісті танымасаңыз, дереу қажетті қауіпсіздік шараларын қабылдаңыз. Өзгеріс мына жерден жасалды:\n"
+"\n"
+"- IP мекенжайы: %(ip)s\n"
+"- Браузер: %(user_agent)s\n"
+"- Күні: %(timestamp)s"
+
+#, python-format
+msgid "Your email has been changed from %(from_email)s to %(to_email)s."
+msgstr ""
+"Электрондық поштаңыз %(from_email)s мекенжайынан %(to_email)s мекенжайына "
+"өзгертілді."
+
+msgid "Email Changed"
+msgstr "Электрондық пошта өзгертілді"
+
+msgid "Your email has been confirmed."
+msgstr "Электрондық поштаңыз расталды."
+
+msgid "Email Confirmation"
+msgstr "Электрондық поштаны растау"
+
+#, python-format
+msgid ""
+"You're receiving this email because user %(user_display)s has given your "
+"email address to register an account on %(site_domain)s."
+msgstr ""
+"Сіз бұл хатты %(user_display)s пайдаланушысы %(site_domain)s сайтында "
+"аккаунт тіркеу үшін сіздің электрондық пошта мекенжайыңызды көрсеткендіктен "
+"алып отырсыз."
+
+msgid ""
+"Your email verification code is listed below. Please enter it in your open "
+"browser window."
+msgstr ""
+"Электрондық поштаны растау кодыңыз төменде көрсетілген. Оны ашық тұрған "
+"браузер терезесіне енгізіңіз."
+
+#, python-format
+msgid "To confirm this is correct, go to %(activate_url)s"
+msgstr "Дұрыс екенін растау үшін мына сілтемеге өтіңіз: %(activate_url)s"
+
+msgid "Please Confirm Your Email Address"
+msgstr "Электрондық пошта мекенжайыңызды растаңыз"
+
+#, python-format
+msgid "Email address %(deleted_email)s has been removed from your account."
+msgstr "%(deleted_email)s электрондық пошта мекенжайы аккаунтыңыздан жойылды."
+
+msgid "Email Removed"
+msgstr "Электрондық пошта жойылды"
+
+msgid ""
+"Your sign-in code is listed below. Please enter it in your open browser "
+"window."
+msgstr ""
+"Кіру кодыңыз төменде көрсетілген. Оны ашық тұрған браузер терезесіне "
+"енгізіңіз."
+
+msgid "This mail can be safely ignored if you did not initiate this action."
+msgstr "Егер бұл әрекетті сіз бастамасаңыз, бұл хатты елемеуге болады."
+
+msgid "Sign-In Code"
+msgstr "Кіру коды"
+
+msgid "Your password has been changed."
+msgstr "Құпиясөзіңіз өзгертілді."
+
+msgid "Password Changed"
+msgstr "Құпиясөз өзгертілді"
+
+msgid ""
+"Your password reset code is listed below. Please enter it in your open "
+"browser window."
+msgstr ""
+"Құпиясөзді қалпына келтіру кодыңыз төменде көрсетілген. Оны ашық тұрған "
+"браузер терезесіне енгізіңіз."
+
+msgid "Password Reset Code"
+msgstr "Құпиясөзді қалпына келтіру коды"
+
+msgid ""
+"You're receiving this email because you or someone else has requested a password reset for your user account.\n"
+"It can be safely ignored if you did not request a password reset. Click the link below to reset your password."
+msgstr ""
+"Сіз бұл хатты сіз немесе басқа біреу аккаунтыңыздың құпиясөзін қалпына келтіруді сұрағандықтан алып отырсыз.\n"
+"Егер құпиясөзді қалпына келтіруді сұрамасаңыз, бұл хатты елемеуге болады. Құпиясөзді қалпына келтіру үшін төмендегі сілтемені басыңыз."
+
+#, python-format
+msgid "In case you forgot, your username is %(username)s."
+msgstr "Ұмытып қалсаңыз, пайдаланушы атыңыз: %(username)s."
+
+msgid "Password Reset Email"
+msgstr "Құпиясөзді қалпына келтіру хаты"
+
+msgid "Your password has been reset."
+msgstr "Құпиясөзіңіз қалпына келтірілді."
+
+msgid "Your password has been set."
+msgstr "Құпиясөзіңіз орнатылды."
+
+msgid "Password Set"
+msgstr "Құпиясөз орнатылды"
+
+#, python-format
+msgid ""
+"You are receiving this email because you, or someone else, tried to access "
+"an account with email %(email)s. However, we do not have any record of such "
+"an account in our database."
+msgstr ""
+"Сіз бұл хатты сіз немесе басқа біреу %(email)s электрондық поштасы бар "
+"аккаунтқа кіруге тырысқандықтан алып отырсыз. Алайда біздің дерекқорда "
+"мұндай аккаунт жоқ."
+
+msgid "If it was you, you can sign up for an account using the link below."
+msgstr ""
+"Егер бұл сіз болсаңыз, төмендегі сілтеме арқылы аккаунт тіркей аласыз."
+
+msgid "Unknown Account"
+msgstr "Белгісіз аккаунт"
+
+msgid "Email Address"
+msgstr "Электрондық пошта мекенжайы"
+
+msgid "Current email"
+msgstr "Қазіргі электрондық пошта"
+
+msgid "Changing to"
+msgstr "Жаңа мекенжай"
+
+msgid "Your email address is still pending verification."
+msgstr "Электрондық пошта мекенжайыңыз әлі расталмаған."
+
+msgid "Cancel Change"
+msgstr "Өзгертуді болдырмау"
+
+msgid "Change to"
+msgstr "Өзгерту"
+
+msgid "Change Email"
+msgstr "Электрондық поштаны өзгерту"
+
+msgid "Confirm Email Address"
+msgstr "Электрондық пошта мекенжайын растау"
+
+#, python-format
+msgid ""
+"Please confirm that <a href=\"mailto:%(email)s\">%(email)s</a> is an email "
+"address for user %(user_display)s."
+msgstr ""
+"<a href=\"mailto:%(email)s\">%(email)s</a> мекенжайы %(user_display)s "
+"пайдаланушысының электрондық поштасы екенін растаңыз."
+
+#, python-format
+msgid ""
+"Unable to confirm %(email)s because it is already confirmed by a different "
+"account."
+msgstr ""
+"%(email)s мекенжайын растау мүмкін емес, себебі ол басқа аккаунтпен "
+"расталған."
+
+#, python-format
+msgid ""
+"This email confirmation link expired or is invalid. Please <a "
+"href=\"%(email_url)s\">issue a new email confirmation request</a>."
+msgstr ""
+"Электрондық поштаны растау сілтемесінің мерзімі өтті немесе ол жарамсыз. <a "
+"href=\"%(email_url)s\">Жаңа растау сұрауын жіберіңіз</a>."
+
+msgid "Login"
+msgstr "Кіру"
+
+msgid "Don't have an account?"
+msgstr "Аккаунтыңыз жоқ па?"
+
+msgid "Register"
+msgstr "Тіркелу"
+
+msgid "Log Out"
+msgstr "Шығу"
+
+msgid "Log out"
+msgstr "Шығу"
+
+msgid "Are you sure you want to log out?"
+msgstr "Шыққыңыз келетініне сенімдісіз бе?"
+
+#, python-format
+msgid "You cannot remove your primary email address (%(email)s)."
+msgstr "Негізгі электрондық пошта мекенжайыңызды (%(email)s) жоя алмайсыз."
+
+#, python-format
+msgid "Confirmation email sent to %(email)s."
+msgstr "Растау хаты %(email)s мекенжайына жіберілді."
+
+#, python-format
+msgid "You have confirmed %(email)s."
+msgstr "Сіз %(email)s мекенжайын растадыңыз."
+
+#, python-format
+msgid "Removed email address %(email)s."
+msgstr "%(email)s электрондық пошта мекенжайы жойылды."
+
+#, python-format
+msgid "Successfully signed in as %(name)s."
+msgstr "%(name)s ретінде сәтті кірдіңіз."
+
+msgid "You have signed out."
+msgstr "Сіз жүйеден шықтыңыз."
+
+#, python-format
+msgid "A sign-in code has been sent to %(recipient)s."
+msgstr "Кіру коды %(recipient)s мекенжайына жіберілді."
+
+msgid "Password successfully changed."
+msgstr "Құпиясөз сәтті өзгертілді."
+
+msgid "Password successfully set."
+msgstr "Құпиясөз сәтті орнатылды."
+
+#, python-format
+msgid "A verification code has been sent to %(phone)s."
+msgstr "Растау коды %(phone)s нөміріне жіберілді."
+
+#, python-format
+msgid "You have verified phone number %(phone)s."
+msgstr "Сіз %(phone)s телефон нөмірін растадыңыз."
+
+msgid "Primary email address set."
+msgstr "Негізгі электрондық пошта мекенжайы орнатылды."
+
+msgid "Your primary email address must be verified."
+msgstr "Негізгі электрондық пошта мекенжайыңыз расталған болуы керек."
+
+msgid "Change Password"
+msgstr "Құпиясөзді өзгерту"
+
+msgid "Forgot Password?"
+msgstr "Құпиясөзді ұмыттыңыз ба?"
+
+msgid ""
+"Forgotten your password? Enter your email address below, and we'll send you "
+"a reset link."
+msgstr ""
+"Құпиясөзіңізді ұмыттыңыз ба? Төменде электрондық пошта мекенжайыңызды "
+"енгізіңіз, біз сізге қалпына келтіру сілтемесін жібереміз."
+
+msgid "Reset My Password"
+msgstr "Құпиясөзімді қалпына келтіру"
+
+msgid ""
+"\n"
+"            We have sent you an email.\n"
+"            "
+msgstr ""
+"\n"
+"            Біз сізге хат жібердік.\n"
+"            "
+
+msgid ""
+"\n"
+"            If you have not received it, please check your spam folder.\n"
+"            "
+msgstr ""
+"\n"
+"            Егер хат келмесе, спам қалтасын тексеріңіз.\n"
+"            "
+
+msgid "Bad Token"
+msgstr "Жарамсыз сілтеме"
+
+msgid ""
+"\n"
+"                The password reset link was invalid,\n"
+"                possibly because it has already been used.\n"
+"                Please request a new password reset.\n"
+"                "
+msgstr ""
+"\n"
+"                Құпиясөзді қалпына келтіру сілтемесі жарамсыз, мүмкін ол бұрын пайдаланылған. Құпиясөзді қалпына келтіруді қайта сұраңыз.\n"
+"                "
+
+msgid "Your password is now changed."
+msgstr "Құпиясөзіңіз енді өзгертілді."
+
+msgid "Set Password"
+msgstr "Құпиясөзді орнату"
+
+msgid "Change Phone"
+msgstr "Телефонды өзгерту"
+
+msgid "Current phone"
+msgstr "Қазіргі телефон"
+
+msgid "Your phone number is still pending verification."
+msgstr "Телефон нөміріңіз әлі расталмаған."
+
+msgctxt "action"
+msgid "Change Phone"
+msgstr "Телефонды өзгерту"
+
+msgid "Enter your password:"
+msgstr "Құпиясөзіңізді енгізіңіз:"
+
+msgid "Send me a sign-in code"
+msgstr "Маған кіру кодын жіберу"
+
+msgid "You will receive a special code for a password-free sign-in."
+msgstr "Құпиясөзсіз кіру үшін арнайы код аласыз."
+
+msgid "Request Code"
+msgstr "Код сұрау"
+
+msgid "Other sign-in options"
+msgstr "Кірудің басқа тәсілдері"
+
+msgid "Sign Up"
+msgstr "Тіркелу"
+
+msgid "Already have an account?"
+msgstr "Аккаунтыңыз бар ма?"
+
+msgid "Sign in"
+msgstr "Кіру"
+
+msgid "Signup"
+msgstr "Тіркелу"
+
+msgid "Passkey Sign Up"
+msgstr "Кіру кілтімен тіркелу"
+
+#, python-format
+msgid "Already have an account? Then please %(link)ssign in%(end_link)s."
+msgstr "Аккаунтыңыз бар ма? Онда %(link)sкіріңіз%(end_link)s."
+
+msgid "Other options"
+msgstr "Басқа нұсқалар"
+
+msgid "Sign Up Closed"
+msgstr "Тіркелу жабық"
+
+msgid "We are sorry, but the sign up is currently closed."
+msgstr "Кешіріңіз, қазір тіркелу жабық."
+
+msgid "Note"
+msgstr "Ескертпе"
+
+#, python-format
+msgid "You are already logged in as %(user_display)s."
+msgstr "Сіз %(user_display)s ретінде кіріп тұрсыз."
+
+msgid "Warning:"
+msgstr "Назар аударыңыз:"
+
+msgid ""
+"You currently do not have any email address set up. You should really add an"
+" email address so you can receive notifications, reset your password, etc."
+msgstr ""
+"Сізде әзірге электрондық пошта мекенжайы жоқ. Хабарламалар алу, құпиясөзді "
+"қалпына келтіру және т.б. үшін электрондық пошта мекенжайын қосыңыз."
+
+msgid "Verify Your Email Address"
+msgstr "Электрондық пошта мекенжайыңызды растаңыз"
+
+msgid ""
+"We have sent an email to you for verification. Follow the link provided to "
+"finalize the signup process. If you do not see the verification email in "
+"your main inbox, check your spam folder. Please contact us if you do not "
+"receive the verification email within a few minutes."
+msgstr ""
+"Біз сізге растау хатын жібердік. Тіркелуді аяқтау үшін хаттағы сілтемеге "
+"өтіңіз. Растау хаты негізгі қалтада болмаса, спам қалтасын тексеріңіз. "
+"Бірнеше минут ішінде хат келмесе, бізге хабарласыңыз."
+
+msgid ""
+"This part of the site requires us to verify that\n"
+"you are who you claim to be. For this purpose, we require that you\n"
+"verify ownership of your email address. "
+msgstr ""
+"Сайттың бұл бөлігі сіздің шынымен өзіңіз екеніңізді тексеруді талап етеді. "
+"Ол үшін электрондық пошта мекенжайыңыздың сізге тиесілі екенін растауыңыз "
+"керек. "
+
+msgid ""
+"We have sent an email to you for\n"
+"verification. Please click on the link inside that email. If you do not see the verification email in your main inbox, check your spam folder. Otherwise\n"
+"contact us if you do not receive it within a few minutes."
+msgstr ""
+"Біз сізге растау хатын жібердік. Хаттағы сілтемені басыңыз. Растау хаты "
+"негізгі қалтада болмаса, спам қалтасын тексеріңіз. Бірнеше минут ішінде хат "
+"келмесе, бізге хабарласыңыз."
+
+#, python-format
+msgid ""
+"<strong>Note:</strong> you can still <a href=\"%(email_url)s\">change your "
+"email address</a>."
+msgstr ""
+"<strong>Ескертпе:</strong> сіз әлі де <a href=\"%(email_url)s\">электрондық "
+"пошта мекенжайыңызды өзгерте</a> аласыз."
+
+msgid "Messages:"
+msgstr "Хабарламалар:"
+
+msgid "Menu:"
+msgstr "Мәзір:"
+
+msgid "Account Connections"
+msgstr "Аккаунт байланыстары"
+
+msgid "Two-Factor Authentication"
+msgstr "Екі факторлы аутентификация"
+
+msgid "Sessions"
+msgstr "Сеанстар"
+
+msgid "Sign Out"
+msgstr "Шығу"
+
+msgid ""
+"TwoHobby is a social platform where people connect through shared hobbies, "
+"chat in real time, discover nearby users, and build meaningful connections."
+msgstr ""
+"TwoHobby — ортақ хоббилер арқылы адамдар танысатын, нақты уақытта "
+"сөйлесетін, жақын маңдағы адамдарды табатын және мәнді байланыс орнататын "
+"әлеуметтік платформа."
+
+msgid "Filter"
+msgstr "Сүзгі"
+
+msgid "Community"
+msgstr "Қауымдастық"
+
+msgid "Chats"
+msgstr "Чаттар"
+
+msgid "Profile"
+msgstr "Профиль"
+
+msgid "Authorize"
+msgstr ""
+
+#, python-format
+msgid "%(client_name)s wants to access your %(site_name)s account."
+msgstr ""
+
+msgid "Enter Device Code"
+msgstr ""
+
+msgid "Enter the code displayed on your device."
+msgstr ""
+
+msgid "Continue"
+msgstr ""
+
+msgid "Confirm Device"
+msgstr ""
+
+#, python-format
+msgid ""
+"Please confirm the code shown on your %(client_name)s to authorize this "
+"device."
+msgstr ""
+
+msgid "Code"
+msgstr ""
+
+msgid "Deny"
+msgstr ""
+
+msgid "Device Authorized"
+msgstr ""
+
+#, python-format
+msgid "You successfully authorized your %(client_name)s device."
+msgstr ""
+
+msgid "Device Denied"
+msgstr ""
+
+#, python-format
+msgid "Authorization for your %(client_name)s device has been denied."
+msgstr ""
+
+msgid "Error"
+msgstr ""
+
+msgid "Are you sure you want to sign out?"
+msgstr ""
+
+msgid "Stay Signed In"
+msgstr ""
+
+msgid "Language"
+msgstr "Тіл"
+
+msgid "Change"
+msgstr "Өзгерту"
+
+msgid "Meet people nearby who share your interests"
+msgstr "Қызығушылықтарыңыз ортақ жақын маңдағы адамдармен танысыңыз"
+
+msgid "TwoHobby heart logo"
+msgstr "TwoHobby жүрек логотипі"
+
+msgid "LOGIN"
+msgstr "КІРУ"
+
+msgid "REGISTER"
+msgstr "ТІРКЕЛУ"
+
+msgid ""
+"Your account is protected by two-factor authentication. Please enter an "
+"authenticator code:"
+msgstr ""
+
+msgid "Use a security key"
+msgstr ""
+
+msgid ""
+"A new set of Two-Factor Authentication recovery codes has been generated."
+msgstr ""
+
+msgid "New Recovery Codes Generated"
+msgstr ""
+
+msgid "Authenticator app activated."
+msgstr ""
+
+msgid "Authenticator App Activated"
+msgstr ""
+
+msgid "Authenticator app deactivated."
+msgstr ""
+
+msgid "Authenticator App Deactivated"
+msgstr ""
+
+msgid "A new security key has been added."
+msgstr ""
+
+msgid "Security Key Added"
+msgstr ""
+
+msgid "A security key has been removed."
+msgstr ""
+
+msgid "Security Key Removed"
+msgstr ""
+
+msgid "Authenticator App"
+msgstr ""
+
+msgid "Authentication using an authenticator app is active."
+msgstr ""
+
+msgid "An authenticator app is not active."
+msgstr ""
+
+msgid "Deactivate"
+msgstr ""
+
+msgid "Activate"
+msgstr ""
+
+msgid "Security Keys"
+msgstr ""
+
+#, python-format
+msgid "You have added %(count)s security key."
+msgid_plural "You have added %(count)s security keys."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "No security keys have been added."
+msgstr ""
+
+msgid "Manage"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Recovery Codes"
+msgstr ""
+
+#, python-format
+msgid ""
+"There is %(unused_count)s out of %(total_count)s recovery codes available."
+msgid_plural ""
+"There are %(unused_count)s out of %(total_count)s recovery codes available."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "No recovery codes set up."
+msgstr ""
+
+msgid "View"
+msgstr ""
+
+msgid "Download"
+msgstr ""
+
+msgid "Generate"
+msgstr ""
+
+msgid "A new set of recovery codes has been generated."
+msgstr ""
+
+msgid "Save them  in a secure location now — they won't be shown again."
+msgstr ""
+
+msgid "Security key added."
+msgstr ""
+
+msgid "Security key removed."
+msgstr ""
+
+msgid "Enter an authenticator code:"
+msgstr ""
+
+msgid ""
+"You are about to generate a new set of recovery codes for your account."
+msgstr ""
+
+msgid "This action will invalidate your existing codes."
+msgstr ""
+
+msgid "Are you sure?"
+msgstr ""
+
+msgid "Unused codes"
+msgstr ""
+
+msgid "Download codes"
+msgstr ""
+
+msgid "Generate new codes"
+msgstr ""
+
+msgid "I have saved my recovery codes"
+msgstr ""
+
+msgid "Activate Authenticator App"
+msgstr ""
+
+msgid ""
+"To protect your account with two-factor authentication, scan the QR code "
+"below with your authenticator app. Then, input the verification code "
+"generated by the app below."
+msgstr ""
+
+msgid "Authenticator secret"
+msgstr ""
+
+msgid ""
+"You can store this secret and use it to reinstall your authenticator app at "
+"a later time."
+msgstr ""
+
+msgid "Deactivate Authenticator App"
+msgstr ""
+
+msgid ""
+"You are about to deactivate authenticator app based authentication. Are you "
+"sure?"
+msgstr ""
+
+msgid "Trust this Browser?"
+msgstr ""
+
+msgid ""
+"If you choose to trust this browser, you will not be asked for a "
+"verification code the next time you sign in."
+msgstr ""
+
+#, python-format
+msgid "Trust for %(period)s"
+msgstr ""
+
+msgid "Don't Trust"
+msgstr ""
+
+msgid "Add Security Key"
+msgstr ""
+
+msgid "Remove Security Key"
+msgstr ""
+
+msgid "Are you sure you want to remove this security key?"
+msgstr ""
+
+msgid "Key"
+msgstr ""
+
+msgid "Usage"
+msgstr ""
+
+msgid "Passkey"
+msgstr ""
+
+msgid "Security key"
+msgstr ""
+
+msgid "This key does not indicate whether it is a passkey."
+msgstr ""
+
+msgid "Unspecified"
+msgstr ""
+
+#, python-format
+msgid "Added on %(created_at)s"
+msgstr ""
+
+#, python-format
+msgid "Last used %(last_used)s"
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "Edit Security Key"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Create Passkey"
+msgstr ""
+
+msgid ""
+"You are about to create a passkey for your account. As you can add "
+"additional keys later on, you can use a descriptive name to tell the keys "
+"apart."
+msgstr ""
+
+msgid "Create"
+msgstr ""
+
+msgid "This functionality requires JavaScript."
+msgstr ""
+
+msgid "Third-Party Login Failure"
+msgstr ""
+
+msgid ""
+"An error occurred while attempting to login via your third-party account."
+msgstr ""
+
+msgid ""
+"You can sign in to your account using any of the following third-party "
+"accounts:"
+msgstr ""
+
+msgid "You currently have no third-party accounts connected to this account."
+msgstr ""
+
+msgid "Add a Third-Party Account"
+msgstr ""
+
+#, python-format
+msgid ""
+"A third-party account from %(provider)s has been connected to your account."
+msgstr ""
+
+msgid "Third-Party Account Connected"
+msgstr ""
+
+#, python-format
+msgid ""
+"A third-party account from %(provider)s has been disconnected from your "
+"account."
+msgstr ""
+
+msgid "Third-Party Account Disconnected"
+msgstr ""
+
+#, python-format
+msgid "Connect %(provider)s"
+msgstr ""
+
+#, python-format
+msgid "You are about to connect a new third-party account from %(provider)s."
+msgstr ""
+
+#, python-format
+msgid "Sign In Via %(provider)s"
+msgstr ""
+
+#, python-format
+msgid ""
+"You are about to sign in using a third-party account from %(provider)s."
+msgstr ""
+
+msgid "Login Cancelled"
+msgstr ""
+
+#, python-format
+msgid ""
+"You decided to cancel logging in to our site using one of your existing "
+"accounts. If this was a mistake, please proceed to <a "
+"href=\"%(login_url)s\">sign in</a>."
+msgstr ""
+
+msgid "The third-party account has been connected."
+msgstr ""
+
+msgid "The third-party account is already connected to a different account."
+msgstr ""
+
+msgid "The third-party account has been disconnected."
+msgstr ""
+
+#, python-format
+msgid ""
+"You are about to use your %(provider_name)s account to login to\n"
+"%(site_name)s. As a final step, please complete the following form:"
+msgstr ""
+
+msgid "Or use a third-party"
+msgstr ""
+
+msgid "Signed out of all other sessions."
+msgstr ""
+
+msgid "Started At"
+msgstr ""
+
+msgid "IP Address"
+msgstr ""
+
+msgid "Browser"
+msgstr ""
+
+msgid "Last seen at"
+msgstr ""
+
+msgid "Current"
+msgstr ""
+
+msgid "Sign Out Other Sessions"
+msgstr ""

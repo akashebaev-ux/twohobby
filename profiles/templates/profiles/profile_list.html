@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 
 {% load custom_filters %}
-{% block title %}Nearby{% endblock %}
+{% block title %}{% translate "Nearby" %}{% endblock %}
 
 {% block content %}
 
@@ -10,16 +10,16 @@
 
     <form method="get" class="profile-filter-form">
         <select name="gender">
-            <option value="">Everyone</option>
-            <option value="male">Men</option>
-            <option value="female">Women</option>
+            <option value="">{% translate "Everyone" %}</option>
+            <option value="male">{% translate "Men" %}</option>
+            <option value="female">{% translate "Women" %}</option>
         </select>
 
-        <input type="number" name="min_age" placeholder="Min age (18)">
-        <input type="number" name="max_age" placeholder="Max age (100)">
+        <input type="number" name="min_age" placeholder="{% translate 'Min age (18)' %}">
+        <input type="number" name="max_age" placeholder="{% translate 'Max age (100)' %}">
 
         <button type="submit" class="filter-btn">
-            Apply
+            {% translate "Apply" %}
         </button>
     </form>
 </div>
@@ -54,7 +54,7 @@
 
                 {% if profile.distance %}
                     <br>
-                    <small>{{ profile.distance }} km away</small>
+                    <small>{% blocktranslate trimmed with distance=profile.distance %}{{ distance }} km away{% endblocktranslate %}</small>
                 {% endif %}
             </p>
 

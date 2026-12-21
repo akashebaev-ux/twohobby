@@ -8,6 +8,7 @@ from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
+from django.utils.translation import gettext as _
 
 from .forms import (
     DriverDestinationForm,
@@ -301,7 +302,7 @@ def create_live_bid(request):
 
     if not form.is_valid():
         return error_response(
-            "Please check your ride details.",
+            _("Please check your ride details."),
             errors=form_errors(form),
         )
 
@@ -325,8 +326,8 @@ def create_live_bid(request):
         if has_open_bid:
             return error_response(
                 (
-                    "You already have an open bid. "
-                    "Cancel it to post a new one."
+                    _("You already have an open bid. "
+                      "Cancel it to post a new one.")
                 ),
                 status=409,
             )
@@ -382,7 +383,7 @@ def cancel_live_bid(request, pk):
             or bid.ride_id is not None
         ):
             return error_response(
-                "A driver has already picked this bid.",
+                _("A driver has already picked this bid."),
                 status=409,
             )
 
@@ -408,7 +409,7 @@ def driver_go_online(request):
 
     if not form.is_valid():
         return error_response(
-            "Please check your car details.",
+            _("Please check your car details."),
             errors=form_errors(form),
         )
 
@@ -479,7 +480,7 @@ def driver_location(request):
 
     if not form.is_valid():
         return error_response(
-            "Could not update your position.",
+            _("Could not update your position."),
             errors=form_errors(form),
         )
 
@@ -487,7 +488,7 @@ def driver_location(request):
 
     if not presence.is_online:
         return error_response(
-            "Go online to share your position.",
+            _("Go online to share your position."),
             status=409,
         )
 
@@ -525,7 +526,7 @@ def driver_destination(request):
 
         if not form.is_valid():
             return error_response(
-                "Could not set your destination.",
+                _("Could not set your destination."),
                 errors=form_errors(form),
             )
 
@@ -574,11 +575,12 @@ def accept_live_bids(request):
     bid_ids = parse_bid_ids(request)
 
     if not bid_ids:
-        return error_response("Select at least one client.")
+        return error_response(_("Select at least one client."))
 
     if len(bid_ids) > MAX_BIDS_PER_PICK:
         return error_response(
-            f"You can pick up to {MAX_BIDS_PER_PICK} clients at once."
+            _("You can pick up to %(count)s clients at once.")
+            % {"count": MAX_BIDS_PER_PICK}
         )
 
     hidden = hidden_user_ids(request.user)
@@ -594,7 +596,7 @@ def accept_live_bids(request):
 
         if presence is None or not presence.is_online:
             return error_response(
-                "Go online before picking clients.",
+                _("Go online before picking clients."),
                 status=409,
             )
 
@@ -618,7 +620,7 @@ def accept_live_bids(request):
 
         if not bids:
             return error_response(
-                "These clients were already picked by other drivers.",
+                _("These clients were already picked by other drivers."),
                 status=409,
             )
 
@@ -636,10 +638,10 @@ def accept_live_bids(request):
 
         if seats_needed > seats_free:
             return error_response(
-                (
-                    f"These clients need {seats_needed} seats "
-                    f"but you have {seats_free} free."
-                ),
+                _(
+                    "These clients need %(needed)s seats "
+                    "but you have %(free)s free."
+                ) % {"needed": seats_needed, "free": seats_free},
                 status=409,
             )
 
@@ -728,7 +730,7 @@ def finish_live_trip(request):
 
         if presence is None or active_live_ride(presence) is None:
             return error_response(
-                "You have no live trip in progress.",
+                _("You have no live trip in progress."),
                 status=409,
             )
 
@@ -764,13 +766,13 @@ def road_route(request):
         try:
             lat, lng = (float(value) for value in pair.split(","))
         except ValueError:
-            return error_response("Invalid route points.")
+            return error_response(_("Invalid route points."))
 
         if not (
             ALMATY_LAT[0] <= lat <= ALMATY_LAT[1]
             and ALMATY_LNG[0] <= lng <= ALMATY_LNG[1]
         ):
-            return error_response("Route points must be in Almaty.")
+            return error_response(_("Route points must be in Almaty."))
 
         points.append((lat, lng))
 
@@ -782,7 +784,7 @@ def road_route(request):
     result = roads.route(points)
 
     if result is None:
-        return error_response("Routing is not available.", status=503)
+        return error_response(_("Routing is not available."), status=503)
 
     response = JsonResponse({"ok": True, **result})
     response["Cache-Control"] = "private, max-age=300"

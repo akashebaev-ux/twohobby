@@ -1,0 +1,332 @@
+# TwoHobby interface translations.
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: TwoHobby\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 05:43+0000\n"
+"PO-Revision-Date: 2026-12-21 12:00+0500\n"
+"Last-Translator: TwoHobby\n"
+"Language-Team: ru\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+msgid "Call ended"
+msgstr "Звонок завершён"
+
+msgid "Call declined"
+msgstr "Звонок отклонён"
+
+msgid "No answer"
+msgstr "Нет ответа"
+
+msgid "This call is no longer available"
+msgstr "Этот звонок больше недоступен"
+
+msgid "Today's call time is used up"
+msgstr "Время звонков на сегодня закончилось"
+
+msgid "Couldn't connect the call. Please try again."
+msgstr "Не удалось соединить звонок. Попробуйте ещё раз."
+
+msgid "The other person's microphone is off"
+msgstr "У собеседника выключен микрофон"
+
+msgid "Decline"
+msgstr "Отклонить"
+
+msgid "Hang up"
+msgstr "Завершить"
+
+msgid "%(time)s left today"
+msgstr "Осталось сегодня: %(time)s"
+
+msgid "Tap anywhere to hear the call"
+msgstr "Нажмите в любом месте, чтобы слышать собеседника"
+
+msgid "Connected"
+msgstr "Соединено"
+
+msgid "Reconnecting…"
+msgstr "Переподключение…"
+
+msgid "Calling…"
+msgstr "Звоним…"
+
+msgid "Allow microphone access to make calls."
+msgstr "Разрешите доступ к микрофону, чтобы звонить."
+
+msgid "No connection. Please reload the page."
+msgstr "Нет соединения. Обновите страницу."
+
+msgid "Connecting…"
+msgstr "Подключение…"
+
+msgid "Allow microphone access to answer calls."
+msgstr "Разрешите доступ к микрофону, чтобы отвечать на звонки."
+
+msgid "Chat image"
+msgstr "Изображение в чате"
+
+msgid "Image must be smaller than 2MB."
+msgstr "Изображение должно быть меньше 2 МБ."
+
+msgid "Departure:"
+msgstr "Отправление:"
+
+msgid "Remaining seats:"
+msgstr "Осталось мест:"
+
+msgid "View ride"
+msgstr "Открыть поездку"
+
+msgid "Age must be between 18 and 100."
+msgstr "Возраст должен быть от 18 до 100."
+
+msgid "%(name)s is calling you…"
+msgstr "%(name)s звонит вам…"
+
+msgid "Tap the map to set your pickup point"
+msgstr "Нажмите на карту, чтобы указать место посадки"
+
+msgid "Tap the map to set your destination"
+msgstr "Нажмите на карту, чтобы указать пункт назначения"
+
+msgid "Pickup pinned on the map"
+msgstr "Место посадки отмечено на карте"
+
+msgid "Destination pinned on the map"
+msgstr "Пункт назначения отмечен на карте"
+
+msgid "Location is not available on this device."
+msgstr "Геолокация недоступна на этом устройстве."
+
+msgid "Could not get your location. Tap the map to set your pickup point."
+msgstr ""
+"Не удалось определить ваше местоположение. Нажмите на карту, чтобы указать "
+"место посадки."
+
+msgid "Car"
+msgstr "Машина"
+
+msgid "%(count)s free seat"
+msgid_plural "%(count)s free seats"
+msgstr[0] "%(count)s свободное место"
+msgstr[1] "%(count)s свободных места"
+msgstr[2] "%(count)s свободных мест"
+msgstr[3] "%(count)s свободного места"
+
+msgid "%(driver)s accepted your offer."
+msgstr "%(driver)s принял ваше предложение."
+
+msgid "Set your pickup point first."
+msgstr "Сначала укажите место посадки."
+
+msgid "Set your destination."
+msgstr "Укажите пункт назначения."
+
+msgid "Enter the price you offer."
+msgstr "Введите цену, которую предлагаете."
+
+msgid "Sending…"
+msgstr "Отправка…"
+
+msgid "Offer your price"
+msgstr "Предложить цену"
+
+msgid "Live"
+msgstr "В сети"
+
+msgid "Offline"
+msgstr "Не на линии"
+
+msgid "Online"
+msgstr "На линии"
+
+msgid "%(count)s bid"
+msgid_plural "%(count)s bids"
+msgstr[0] "%(count)s заявка"
+msgstr[1] "%(count)s заявки"
+msgstr[2] "%(count)s заявок"
+msgstr[3] "%(count)s заявки"
+
+msgid "%(count)s on your route"
+msgstr "По пути: %(count)s"
+
+msgid "%(count)s client in car"
+msgid_plural "%(count)s clients in car"
+msgstr[0] "%(count)s клиент в машине"
+msgstr[1] "%(count)s клиента в машине"
+msgstr[2] "%(count)s клиентов в машине"
+msgstr[3] "%(count)s клиента в машине"
+
+msgid "Your car: drag to correct your location"
+msgstr "Ваша машина: перетащите, чтобы исправить местоположение"
+
+msgid "%(km)s km"
+msgstr "%(km)s км"
+
+msgid "%(m)s m"
+msgstr "%(m)s м"
+
+msgid ""
+"Your location is approximate (±%(size)s). Drag your car to where you are."
+msgstr ""
+"Местоположение определено приблизительно (±%(size)s). Перетащите машину "
+"туда, где вы находитесь."
+
+msgid "Location is off. Tap the map to place your car."
+msgstr "Геолокация выключена. Нажмите на карту, чтобы поставить машину."
+
+msgid "Tap the map to place your car."
+msgstr "Нажмите на карту, чтобы поставить машину."
+
+msgid "Waiting for your location…"
+msgstr "Ожидание местоположения…"
+
+msgid "Go online to share your position."
+msgstr "Выйдите на линию, чтобы показывать своё местоположение."
+
+msgid "Your destination: drag to change"
+msgstr "Пункт назначения: перетащите, чтобы изменить"
+
+msgid "Tap the map where you are going"
+msgstr "Нажмите на карту там, куда вы едете"
+
+msgid "Waiting for your location to plan the route…"
+msgstr "Ждём ваше местоположение, чтобы построить маршрут…"
+
+msgid "To %(place)s:"
+msgstr "До %(place)s:"
+
+msgid "Trip:"
+msgstr "Поездка:"
+
+msgid "%(km)s km · %(minutes)s min"
+msgstr "%(km)s км · %(minutes)s мин"
+
+msgid "Road route unavailable; showing a direct line."
+msgstr "Маршрут по дорогам недоступен; показана прямая линия."
+
+msgid "Auto-picked %(count)s client on your route"
+msgid_plural "Auto-picked %(count)s clients on your route"
+msgstr[0] "Автоматически взят %(count)s клиент по пути"
+msgstr[1] "Автоматически взято %(count)s клиента по пути"
+msgstr[2] "Автоматически взято %(count)s клиентов по пути"
+msgstr[3] "Автоматически взято %(count)s клиента по пути"
+
+msgid "%(km)s km away"
+msgstr "%(km)s км от вас"
+
+msgid "On your route"
+msgstr "По пути"
+
+msgid ""
+"No client bids right now. New bids appear here and on the map as soon as "
+"they are posted."
+msgstr ""
+"Сейчас заявок от клиентов нет. Новые заявки появятся здесь и на карте сразу "
+"после публикации."
+
+msgid "Pick %(count)s on my route"
+msgid_plural "Pick all %(count)s on my route"
+msgstr[0] "Взять %(count)s по пути"
+msgstr[1] "Взять всех %(count)s по пути"
+msgstr[2] "Взять всех %(count)s по пути"
+msgstr[3] "Взять всех %(count)s по пути"
+
+msgid "No bids on your route yet"
+msgstr "Заявок по пути пока нет"
+
+msgid "Select clients on the map"
+msgstr "Выберите клиентов на карте"
+
+msgid "Needs %(needed)s seats · you have %(free)s free"
+msgstr "Нужно мест: %(needed)s · свободно: %(free)s"
+
+msgid "Pick %(count)s client"
+msgid_plural "Pick %(count)s clients"
+msgstr[0] "Взять %(count)s клиента"
+msgstr[1] "Взять %(count)s клиентов"
+msgstr[2] "Взять %(count)s клиентов"
+msgstr[3] "Взять %(count)s клиента"
+
+msgid "%(count)s of the selected clients was already taken by another driver."
+msgid_plural ""
+"%(count)s of the selected clients were already taken by another driver."
+msgstr[0] "%(count)s из выбранных клиентов уже забрал другой водитель."
+msgstr[1] "%(count)s из выбранных клиентов уже забрал другой водитель."
+msgstr[2] "%(count)s из выбранных клиентов уже забрал другой водитель."
+msgstr[3] "%(count)s из выбранных клиентов уже забрал другой водитель."
+
+msgid "pickup"
+msgstr "посадка"
+
+msgid "drop-off"
+msgstr "высадка"
+
+msgid "Chat"
+msgstr "Чат"
+
+msgid "Current trip"
+msgstr "Текущая поездка"
+
+msgid "%(count)s client"
+msgid_plural "%(count)s clients"
+msgstr[0] "%(count)s клиент"
+msgstr[1] "%(count)s клиента"
+msgstr[2] "%(count)s клиентов"
+msgstr[3] "%(count)s клиента"
+
+msgid "%(count)s free seat left"
+msgid_plural "%(count)s free seats left"
+msgstr[0] "осталось %(count)s свободное место"
+msgstr[1] "осталось %(count)s свободных места"
+msgstr[2] "осталось %(count)s свободных мест"
+msgstr[3] "осталось %(count)s свободного места"
+
+msgid "Show route"
+msgstr "Показать маршрут"
+
+msgid "Finish trip"
+msgstr "Завершить поездку"
+
+msgid "Finish this trip for all clients?"
+msgstr "Завершить поездку для всех клиентов?"
+
+msgid "No connection. Please try again."
+msgstr "Нет соединения. Попробуйте ещё раз."
+
+msgid "Something went wrong."
+msgstr "Что-то пошло не так."
+
+msgid "Start:"
+msgstr "Начало:"
+
+msgid "Destination:"
+msgstr "Пункт назначения:"
+
+msgid "Starting point"
+msgstr "Точка отправления"
+
+msgid "Destination"
+msgstr "Пункт назначения"
+
+msgid "Distance: %(km)s km"
+msgstr "Расстояние: %(km)s км"
+
+msgid "Estimated time: %(minutes)s minutes"
+msgstr "Примерное время: %(minutes)s мин"
+
+msgid "Route unavailable"
+msgstr "Маршрут недоступен"
+
+msgid ""
+"A direct line is shown because the road routing service could not return a "
+"route."
+msgstr ""
+"Показана прямая линия, потому что сервис маршрутов не смог построить маршрут"
+" по дорогам."

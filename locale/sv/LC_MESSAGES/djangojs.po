@@ -1,0 +1,312 @@
+# TwoHobby interface translations.
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: TwoHobby\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 05:43+0000\n"
+"PO-Revision-Date: 2026-12-21 12:00+0500\n"
+"Last-Translator: TwoHobby\n"
+"Language-Team: sv\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Call ended"
+msgstr "Samtalet avslutades"
+
+msgid "Call declined"
+msgstr "Samtalet avböjdes"
+
+msgid "No answer"
+msgstr "Inget svar"
+
+msgid "This call is no longer available"
+msgstr "Samtalet är inte längre tillgängligt"
+
+msgid "Today's call time is used up"
+msgstr "Dagens samtalstid är slut"
+
+msgid "Couldn't connect the call. Please try again."
+msgstr "Det gick inte att koppla samtalet. Försök igen."
+
+msgid "The other person's microphone is off"
+msgstr "Den andra personens mikrofon är avstängd"
+
+msgid "Decline"
+msgstr "Avböj"
+
+msgid "Hang up"
+msgstr "Lägg på"
+
+msgid "%(time)s left today"
+msgstr "%(time)s kvar i dag"
+
+msgid "Tap anywhere to hear the call"
+msgstr "Tryck var som helst för att höra samtalet"
+
+msgid "Connected"
+msgstr "Ansluten"
+
+msgid "Reconnecting…"
+msgstr "Återansluter…"
+
+msgid "Calling…"
+msgstr "Ringer…"
+
+msgid "Allow microphone access to make calls."
+msgstr "Tillåt mikrofonen för att kunna ringa."
+
+msgid "No connection. Please reload the page."
+msgstr "Ingen anslutning. Ladda om sidan."
+
+msgid "Connecting…"
+msgstr "Ansluter…"
+
+msgid "Allow microphone access to answer calls."
+msgstr "Tillåt mikrofonen för att kunna svara."
+
+msgid "Chat image"
+msgstr "Chattbild"
+
+msgid "Image must be smaller than 2MB."
+msgstr "Bilden måste vara mindre än 2 MB."
+
+msgid "Departure:"
+msgstr "Avgång:"
+
+msgid "Remaining seats:"
+msgstr "Platser kvar:"
+
+msgid "View ride"
+msgstr "Visa resan"
+
+msgid "Age must be between 18 and 100."
+msgstr "Åldern måste vara mellan 18 och 100."
+
+msgid "%(name)s is calling you…"
+msgstr "%(name)s ringer dig…"
+
+msgid "Tap the map to set your pickup point"
+msgstr "Tryck på kartan för att välja upphämtningsplats"
+
+msgid "Tap the map to set your destination"
+msgstr "Tryck på kartan för att välja destination"
+
+msgid "Pickup pinned on the map"
+msgstr "Upphämtningen är markerad på kartan"
+
+msgid "Destination pinned on the map"
+msgstr "Destinationen är markerad på kartan"
+
+msgid "Location is not available on this device."
+msgstr "Platstjänster är inte tillgängliga på den här enheten."
+
+msgid "Could not get your location. Tap the map to set your pickup point."
+msgstr ""
+"Det gick inte att hitta din plats. Tryck på kartan för att välja "
+"upphämtningsplats."
+
+msgid "Car"
+msgstr "Bil"
+
+msgid "%(count)s free seat"
+msgid_plural "%(count)s free seats"
+msgstr[0] "%(count)s ledig plats"
+msgstr[1] "%(count)s lediga platser"
+
+msgid "%(driver)s accepted your offer."
+msgstr "%(driver)s accepterade ditt bud."
+
+msgid "Set your pickup point first."
+msgstr "Välj upphämtningsplats först."
+
+msgid "Set your destination."
+msgstr "Välj destination."
+
+msgid "Enter the price you offer."
+msgstr "Ange priset du erbjuder."
+
+msgid "Sending…"
+msgstr "Skickar…"
+
+msgid "Offer your price"
+msgstr "Lägg ditt bud"
+
+msgid "Live"
+msgstr "Live"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "Online"
+msgstr "Online"
+
+msgid "%(count)s bid"
+msgid_plural "%(count)s bids"
+msgstr[0] "%(count)s bud"
+msgstr[1] "%(count)s bud"
+
+msgid "%(count)s on your route"
+msgstr "%(count)s längs din rutt"
+
+msgid "%(count)s client in car"
+msgid_plural "%(count)s clients in car"
+msgstr[0] "%(count)s kund i bilen"
+msgstr[1] "%(count)s kunder i bilen"
+
+msgid "Your car: drag to correct your location"
+msgstr "Din bil: dra för att rätta din plats"
+
+msgid "%(km)s km"
+msgstr "%(km)s km"
+
+msgid "%(m)s m"
+msgstr "%(m)s m"
+
+msgid ""
+"Your location is approximate (±%(size)s). Drag your car to where you are."
+msgstr "Din plats är ungefärlig (±%(size)s). Dra bilen dit du befinner dig."
+
+msgid "Location is off. Tap the map to place your car."
+msgstr "Platstjänster är avstängda. Tryck på kartan för att placera bilen."
+
+msgid "Tap the map to place your car."
+msgstr "Tryck på kartan för att placera bilen."
+
+msgid "Waiting for your location…"
+msgstr "Väntar på din plats…"
+
+msgid "Go online to share your position."
+msgstr "Gå online för att dela din position."
+
+msgid "Your destination: drag to change"
+msgstr "Din destination: dra för att ändra"
+
+msgid "Tap the map where you are going"
+msgstr "Tryck på kartan där du ska åka"
+
+msgid "Waiting for your location to plan the route…"
+msgstr "Väntar på din plats för att planera rutten…"
+
+msgid "To %(place)s:"
+msgstr "Till %(place)s:"
+
+msgid "Trip:"
+msgstr "Resa:"
+
+msgid "%(km)s km · %(minutes)s min"
+msgstr "%(km)s km · %(minutes)s min"
+
+msgid "Road route unavailable; showing a direct line."
+msgstr "Ingen vägrutt tillgänglig; en rak linje visas."
+
+msgid "Auto-picked %(count)s client on your route"
+msgid_plural "Auto-picked %(count)s clients on your route"
+msgstr[0] "Valde automatiskt %(count)s kund längs din rutt"
+msgstr[1] "Valde automatiskt %(count)s kunder längs din rutt"
+
+msgid "%(km)s km away"
+msgstr "%(km)s km bort"
+
+msgid "On your route"
+msgstr "Längs din rutt"
+
+msgid ""
+"No client bids right now. New bids appear here and on the map as soon as "
+"they are posted."
+msgstr ""
+"Inga bud från kunder just nu. Nya bud visas här och på kartan så fort de "
+"läggs."
+
+msgid "Pick %(count)s on my route"
+msgid_plural "Pick all %(count)s on my route"
+msgstr[0] "Välj %(count)s längs min rutt"
+msgstr[1] "Välj alla %(count)s längs min rutt"
+
+msgid "No bids on your route yet"
+msgstr "Inga bud längs din rutt än"
+
+msgid "Select clients on the map"
+msgstr "Välj kunder på kartan"
+
+msgid "Needs %(needed)s seats · you have %(free)s free"
+msgstr "Behöver %(needed)s platser · du har %(free)s lediga"
+
+msgid "Pick %(count)s client"
+msgid_plural "Pick %(count)s clients"
+msgstr[0] "Välj %(count)s kund"
+msgstr[1] "Välj %(count)s kunder"
+
+msgid "%(count)s of the selected clients was already taken by another driver."
+msgid_plural ""
+"%(count)s of the selected clients were already taken by another driver."
+msgstr[0] ""
+"%(count)s av de valda kunderna har redan tagits av en annan förare."
+msgstr[1] ""
+"%(count)s av de valda kunderna har redan tagits av en annan förare."
+
+msgid "pickup"
+msgstr "upphämtning"
+
+msgid "drop-off"
+msgstr "avlämning"
+
+msgid "Chat"
+msgstr "Chatt"
+
+msgid "Current trip"
+msgstr "Pågående resa"
+
+msgid "%(count)s client"
+msgid_plural "%(count)s clients"
+msgstr[0] "%(count)s kund"
+msgstr[1] "%(count)s kunder"
+
+msgid "%(count)s free seat left"
+msgid_plural "%(count)s free seats left"
+msgstr[0] "%(count)s ledig plats kvar"
+msgstr[1] "%(count)s lediga platser kvar"
+
+msgid "Show route"
+msgstr "Visa rutt"
+
+msgid "Finish trip"
+msgstr "Avsluta resan"
+
+msgid "Finish this trip for all clients?"
+msgstr "Avsluta resan för alla kunder?"
+
+msgid "No connection. Please try again."
+msgstr "Ingen anslutning. Försök igen."
+
+msgid "Something went wrong."
+msgstr "Något gick fel."
+
+msgid "Start:"
+msgstr "Start:"
+
+msgid "Destination:"
+msgstr "Destination:"
+
+msgid "Starting point"
+msgstr "Startpunkt"
+
+msgid "Destination"
+msgstr "Destination"
+
+msgid "Distance: %(km)s km"
+msgstr "Avstånd: %(km)s km"
+
+msgid "Estimated time: %(minutes)s minutes"
+msgstr "Beräknad tid: %(minutes)s minuter"
+
+msgid "Route unavailable"
+msgstr "Rutt inte tillgänglig"
+
+msgid ""
+"A direct line is shown because the road routing service could not return a "
+"route."
+msgstr "En rak linje visas eftersom vägtjänsten inte kunde ta fram en rutt."

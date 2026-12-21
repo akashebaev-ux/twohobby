@@ -7,6 +7,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.http import urlencode
 from django.views.decorators.http import require_POST
+from django.utils.translation import gettext as _
 
 
 from .forms import (
@@ -30,9 +31,9 @@ def warn_if_not_on_map(request, form):
         messages.warning(
             request,
             (
-                "The map service is unavailable, so this "
-                "route will not appear on the map yet. "
-                "Edit the ride later to try again."
+                _("The map service is unavailable, so this "
+                  "route will not appear on the map yet. "
+                  "Edit the ride later to try again.")
             ),
         )
 
@@ -125,7 +126,7 @@ def create_ride(request):
 
             messages.success(
                 request,
-                "Your driving plan has been created.",
+                _("Your driving plan has been created."),
             )
 
             return redirect(
@@ -199,7 +200,7 @@ def edit_ride(request, pk):
 
             messages.success(
                 request,
-                "Your driving plan has been updated.",
+                _("Your driving plan has been updated."),
             )
 
             return redirect(
@@ -235,7 +236,7 @@ def cancel_ride(request, pk):
 
     messages.success(
         request,
-        "Your driving plan has been cancelled.",
+        _("Your driving plan has been cancelled."),
     )
 
     return redirect(
@@ -254,7 +255,7 @@ def request_ride(request, pk):
     if ride.driver == request.user:
         messages.error(
             request,
-            "You cannot request to join your own ride.",
+            _("You cannot request to join your own ride."),
         )
 
         return redirect(
@@ -265,7 +266,7 @@ def request_ride(request, pk):
     if ride.status != Ride.STATUS_PLANNED:
         messages.error(
             request,
-            "This ride is not accepting requests.",
+            _("This ride is not accepting requests."),
         )
 
         return redirect(
@@ -278,7 +279,7 @@ def request_ride(request, pk):
         ride.driver,
     ):
         return HttpResponseForbidden(
-            "You cannot request this ride."
+            _("You cannot request this ride.")
         )
 
     if request.method == "POST":
@@ -292,8 +293,8 @@ def request_ride(request, pk):
                 form.add_error(
                     "seats_requested",
                     (
-                        "You cannot request more seats "
-                        "than are currently available."
+                        _("You cannot request more seats "
+                          "than are currently available.")
                     ),
                 )
             else:
@@ -329,7 +330,7 @@ def request_ride(request, pk):
 
                 messages.success(
                     request,
-                    "Your ride request has been sent.",
+                    _("Your ride request has been sent."),
                 )
 
                 return redirect(
@@ -415,7 +416,7 @@ def accept_request(request, pk):
         if ride.status != Ride.STATUS_PLANNED:
             messages.error(
                 request,
-                "This ride is not accepting requests.",
+                _("This ride is not accepting requests."),
             )
 
             return redirect(
@@ -427,8 +428,8 @@ def accept_request(request, pk):
             messages.error(
                 request,
                 (
-                    "This bid does not match "
-                    "your driving plan."
+                    _("This bid does not match "
+                      "your driving plan.")
                 ),
             )
 
@@ -443,7 +444,7 @@ def accept_request(request, pk):
         ):
             messages.error(
                 request,
-                "Not enough remaining seats.",
+                _("Not enough remaining seats."),
             )
 
             return redirect(
@@ -468,7 +469,7 @@ def accept_request(request, pk):
 
     messages.success(
         request,
-        "The client bid has been accepted.",
+        _("The client bid has been accepted."),
     )
 
     return redirect(
@@ -498,7 +499,7 @@ def reject_request(request, pk):
 
     messages.success(
         request,
-        "The client bid has been rejected.",
+        _("The client bid has been rejected."),
     )
 
     return redirect(
@@ -705,8 +706,8 @@ def client_ride_list(request):
             messages.success(
                 request,
                 (
-                    "Your ride request has been saved "
-                    "and published to compatible drivers."
+                    _("Your ride request has been saved "
+                      "and published to compatible drivers.")
                 ),
             )
     else:
@@ -815,8 +816,8 @@ def accept_open_request(
             messages.error(
                 request,
                 (
-                    "This passenger request is no "
-                    "longer available."
+                    _("This passenger request is no "
+                      "longer available.")
                 ),
             )
 
@@ -829,7 +830,7 @@ def accept_open_request(
             ride_request.passenger,
         ):
             return HttpResponseForbidden(
-                "You cannot accept this request."
+                _("You cannot accept this request.")
             )
 
         if not open_request_matches_ride(
@@ -839,8 +840,8 @@ def accept_open_request(
             messages.error(
                 request,
                 (
-                    "This request does not match "
-                    "your driving plan."
+                    _("This request does not match "
+                      "your driving plan.")
                 ),
             )
 
@@ -869,7 +870,7 @@ def accept_open_request(
 
     messages.success(
         request,
-        "The passenger request was accepted.",
+        _("The passenger request was accepted."),
     )
 
     return redirect(
@@ -900,8 +901,8 @@ def decline_open_request(
     messages.success(
         request,
         (
-            "The request was removed from "
-            "your driver dashboard."
+            _("The request was removed from "
+              "your driver dashboard.")
         ),
     )
 

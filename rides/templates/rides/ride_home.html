@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block title %}
     RideBody
@@ -12,7 +13,7 @@
     <h1>RideBody</h1>
 
     <p>
-        Choose how you want to use RideBody.
+        {% translate "Choose how you want to use RideBody." %}
     </p>
 
     <div class="ride-role-actions">
@@ -21,10 +22,9 @@
             class="ride-role-card"
         >
             <span class="ride-role-icon">📍</span>
-            <strong>Order a ride now</strong>
+            <strong>{% translate "Order a ride now" %}</strong>
             <small>
-                Pin your pickup on the live map, offer your
-                price and see cars around you.
+                {% blocktranslate trimmed %}Pin your pickup on the live map, offer your price and see cars around you.{% endblocktranslate %}
             </small>
         </a>
 
@@ -33,10 +33,9 @@
             class="ride-role-card"
         >
             <span class="ride-role-icon">🛞</span>
-            <strong>Drive now</strong>
+            <strong>{% translate "Drive now" %}</strong>
             <small>
-                Go online, see client bids on the map and
-                pick one or several of them.
+                {% blocktranslate trimmed %}Go online, see client bids on the map and pick one or several of them.{% endblocktranslate %}
             </small>
         </a>
 
@@ -45,9 +44,9 @@
             class="ride-role-card"
         >
             <span class="ride-role-icon">🚗</span>
-            <strong>Plan a drive</strong>
+            <strong>{% translate "Plan a drive" %}</strong>
             <small>
-                Publish your driving plan and choose client bids.
+                {% translate "Publish your driving plan and choose client bids." %}
             </small>
         </a>
 
@@ -56,9 +55,9 @@
             class="ride-role-card"
         >
             <span class="ride-role-icon">👤</span>
-            <strong>Find a planned ride</strong>
+            <strong>{% translate "Find a planned ride" %}</strong>
             <small>
-                Find a suitable route and offer your price.
+                {% translate "Find a suitable route and offer your price." %}
             </small>
         </a>
     </div>

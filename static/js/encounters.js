@@ -1,4 +1,5 @@
 /* jshint esversion: 11 */
+/* global gettext, interpolate */
 
 
 const filterBtn =
@@ -48,7 +49,7 @@ function validateAgeInput(input) {
         if (this.value && (age < 18 || age > 100)) {
 
             this.setCustomValidity(
-                "Age must be between 18 and 100."
+                gettext("Age must be between 18 and 100.")
             );
 
         } else {

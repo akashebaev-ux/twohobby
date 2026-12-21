@@ -1,0 +1,1982 @@
+# TwoHobby interface translations.
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: TwoHobby\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 05:48+0000\n"
+"PO-Revision-Date: 2026-12-21 12:00+0500\n"
+"Last-Translator: TwoHobby\n"
+"Language-Team: ru\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+msgid "There is nobody to call in this chat."
+msgstr "В этом чате некому позвонить."
+
+msgid ""
+"You have used your 5 minutes of calls for today. Calls are available again "
+"after midnight."
+msgstr ""
+"Вы использовали свои 5 минут звонков на сегодня. Звонки снова будут доступны"
+" после полуночи."
+
+#, python-format
+msgid "%(name)s has no call time left today."
+msgstr "У %(name)s на сегодня не осталось времени для звонков."
+
+#, python-format
+msgid "%(name)s is on another call."
+msgstr "%(name)s сейчас разговаривает по другому звонку."
+
+msgid "← Back to Nearby"
+msgstr "← Назад к людям рядом"
+
+msgid "All connections"
+msgstr "Все контакты"
+
+msgid "No messages yet"
+msgstr "Сообщений пока нет"
+
+msgid "Delete this chat?"
+msgstr "Удалить этот чат?"
+
+msgid "This action cannot be undone. The chat will be permanently removed."
+msgstr "Это действие нельзя отменить. Чат будет удалён навсегда."
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "No chats yet."
+msgstr "Чатов пока нет."
+
+msgid "Private conversation"
+msgstr "Личная переписка"
+
+msgid "✅ Unblock"
+msgstr "✅ Разблокировать"
+
+msgid "🚫 Block"
+msgstr "🚫 Заблокировать"
+
+msgid "Ready to call"
+msgstr "Готов к звонку"
+
+msgid "Hang up"
+msgstr "Завершить"
+
+msgid "Answer"
+msgstr "Ответить"
+
+msgid "Chat image"
+msgstr "Изображение в чате"
+
+msgid "No messages yet. Start the conversation!"
+msgstr "Сообщений пока нет. Начните разговор!"
+
+msgid "Upload chat image"
+msgstr "Загрузить изображение в чат"
+
+msgid "Type a message..."
+msgstr "Введите сообщение..."
+
+msgid "Send"
+msgstr "Отправить"
+
+msgid "Share something with liked people..."
+msgstr "Поделитесь чем-нибудь с теми, кто вам понравился..."
+
+msgid "Reply..."
+msgstr "Ответить..."
+
+msgid "Like"
+msgstr "Нравится"
+
+msgid "Pass"
+msgstr "Пропустить"
+
+msgid "Likes"
+msgstr "Симпатии"
+
+msgid "Default profile picture"
+msgstr "Стандартное фото профиля"
+
+msgid "Post"
+msgstr "Опубликовать"
+
+#, python-format
+msgid "%(created_on)s ago"
+msgstr "%(created_on)s назад"
+
+msgid "Delete this post?"
+msgstr "Удалить эту публикацию?"
+
+msgid "This action cannot be undone. The post will be permanently removed."
+msgstr "Это действие нельзя отменить. Публикация будет удалена навсегда."
+
+#, python-format
+msgid "%(count)s replies · %(count2)s likes"
+msgstr "Ответов: %(count)s · Отметок «нравится»: %(count2)s"
+
+msgid "Reply"
+msgstr "Ответить"
+
+msgid "No posts yet."
+msgstr "Публикаций пока нет."
+
+msgid "Display name"
+msgstr "Отображаемое имя"
+
+msgid "Age"
+msgstr "Возраст"
+
+msgid "Bio"
+msgstr "О себе"
+
+msgid "Location"
+msgstr "Местоположение"
+
+msgid "Gender"
+msgstr "Пол"
+
+msgid "Looking for"
+msgstr "Ищу"
+
+msgid "Profile image"
+msgstr "Фото профиля"
+
+msgid "Male"
+msgstr "Мужчина"
+
+msgid "Female"
+msgstr "Женщина"
+
+msgid "Other"
+msgstr "Другое"
+
+msgid "Everyone"
+msgstr "Все"
+
+msgid "Delete Account"
+msgstr "Удалить аккаунт"
+
+msgid "Are you sure you want to permanently delete your TwoHobby account?"
+msgstr "Вы уверены, что хотите навсегда удалить свой аккаунт TwoHobby?"
+
+msgid ""
+"This action cannot be undone. Your profile, likes, messages, ride "
+"information, and other associated account data may be permanently deleted."
+msgstr ""
+"Это действие нельзя отменить. Ваш профиль, симпатии, сообщения, данные о "
+"поездках и другие данные аккаунта могут быть удалены навсегда."
+
+msgid "Permanently Delete Account"
+msgstr "Удалить аккаунт навсегда"
+
+msgid "Edit Profile"
+msgstr "Редактировать профиль"
+
+msgid "Save Profile"
+msgstr "Сохранить профиль"
+
+msgid "Encounters"
+msgstr "Знакомства"
+
+msgid "Men"
+msgstr "Мужчины"
+
+msgid "Women"
+msgstr "Женщины"
+
+msgid "Min age (18)"
+msgstr "Мин. возраст (18)"
+
+msgid "Max age (100)"
+msgstr "Макс. возраст (100)"
+
+msgid "Apply"
+msgstr "Применить"
+
+#, python-format
+msgid "Age: %(age)s"
+msgstr "Возраст: %(age)s"
+
+msgid "Pass ❌"
+msgstr "Пропустить ❌"
+
+msgid "Like ❤️"
+msgstr "Нравится ❤️"
+
+msgid "No more profiles"
+msgstr "Больше профилей нет"
+
+msgid "You have viewed everyone for now."
+msgstr "Вы пока просмотрели всех."
+
+msgid "My Profile"
+msgstr "Мой профиль"
+
+msgid "Logout"
+msgstr "Выйти"
+
+msgid "Browse Profiles"
+msgstr "Смотреть профили"
+
+msgid "Delete account"
+msgstr "Удалить аккаунт"
+
+msgid "Profile Detail"
+msgstr "Профиль"
+
+msgid "Message"
+msgstr "Написать"
+
+msgid "Back to Nearby"
+msgstr "Назад к людям рядом"
+
+msgid "Nearby"
+msgstr "Рядом"
+
+#, python-format
+msgid "%(distance)s km away"
+msgstr "%(distance)s км от вас"
+
+msgid "Your account has been permanently deleted."
+msgstr "Ваш аккаунт удалён навсегда."
+
+msgid "Choose car brand"
+msgstr "Выберите марку автомобиля"
+
+msgid "Monday"
+msgstr "Понедельник"
+
+msgid "Tuesday"
+msgstr "Вторник"
+
+msgid "Wednesday"
+msgstr "Среда"
+
+msgid "Thursday"
+msgstr "Четверг"
+
+msgid "Friday"
+msgstr "Пятница"
+
+msgid "Saturday"
+msgstr "Суббота"
+
+msgid "Sunday"
+msgstr "Воскресенье"
+
+msgid "From"
+msgstr "Откуда"
+
+msgid "Pickup location"
+msgstr "Место посадки"
+
+msgid "To"
+msgstr "Куда"
+
+msgid "Destination"
+msgstr "Пункт назначения"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Time"
+msgstr "Время"
+
+msgid "Passengers"
+msgstr "Пассажиры"
+
+msgid "Your offer"
+msgstr "Ваша цена"
+
+msgid "Price in ₸"
+msgstr "Цена в ₸"
+
+msgid "Choose car model"
+msgstr "Выберите модель автомобиля"
+
+msgid "Starting point"
+msgstr "Точка отправления"
+
+msgid "Car year"
+msgstr "Год выпуска"
+
+msgid "Additional information about your trip"
+msgstr "Дополнительная информация о поездке"
+
+msgid "Choose at least one day for a recurring trip."
+msgstr "Выберите хотя бы один день для регулярной поездки."
+
+msgid "Add a message for the driver"
+msgstr "Добавьте сообщение для водителя"
+
+msgid "Pickup and drop-off must be different."
+msgstr "Места посадки и высадки должны различаться."
+
+msgid "Select at least one recurring day."
+msgstr "Выберите хотя бы один день."
+
+msgid "You must request at least one seat."
+msgstr "Нужно запросить хотя бы одно место."
+
+msgid "The offered price must be greater than zero."
+msgstr "Предложенная цена должна быть больше нуля."
+
+msgid "The pickup point must be inside Almaty."
+msgstr "Место посадки должно быть в Алматы."
+
+msgid "Choose a pickup point on the map or type an address."
+msgstr "Выберите место посадки на карте или введите адрес."
+
+msgid "The destination must be inside Almaty."
+msgstr "Пункт назначения должен быть в Алматы."
+
+msgid "Choose a destination on the map or type an address."
+msgstr "Выберите пункт назначения на карте или введите адрес."
+
+msgid "Pin on the map"
+msgstr "Точка на карте"
+
+msgid "Pickup and destination must be different."
+msgstr "Место посадки и пункт назначения должны различаться."
+
+msgid "Your position is outside the Almaty service area."
+msgstr "Ваше местоположение за пределами зоны обслуживания Алматы."
+
+msgid "Location cannot be empty."
+msgstr "Адрес не может быть пустым."
+
+msgid "Geocoding service unavailable."
+msgstr "Сервис поиска адресов недоступен."
+
+#, python-format
+msgid "“%(place)s” was not found."
+msgstr "«%(place)s» не найдено."
+
+msgid "Invalid location data."
+msgstr "Неверные данные о местоположении."
+
+msgid "Location must be inside Almaty."
+msgstr "Место должно быть в Алматы."
+
+msgid "Please check your ride details."
+msgstr "Проверьте данные поездки."
+
+msgid "You already have an open bid. Cancel it to post a new one."
+msgstr "У вас уже есть активная заявка. Отмените её, чтобы создать новую."
+
+msgid "A driver has already picked this bid."
+msgstr "Водитель уже принял эту заявку."
+
+msgid "Please check your car details."
+msgstr "Проверьте данные автомобиля."
+
+msgid "Could not update your position."
+msgstr "Не удалось обновить ваше местоположение."
+
+msgid "Go online to share your position."
+msgstr "Выйдите на линию, чтобы показывать своё местоположение."
+
+msgid "Could not set your destination."
+msgstr "Не удалось задать пункт назначения."
+
+msgid "Select at least one client."
+msgstr "Выберите хотя бы одного клиента."
+
+#, python-format
+msgid "You can pick up to %(count)s clients at once."
+msgstr "За один раз можно выбрать до %(count)s клиентов."
+
+msgid "Go online before picking clients."
+msgstr "Выйдите на линию, прежде чем выбирать клиентов."
+
+msgid "These clients were already picked by other drivers."
+msgstr "Этих клиентов уже забрали другие водители."
+
+#, python-format
+msgid "These clients need %(needed)s seats but you have %(free)s free."
+msgstr "Этим клиентам нужно мест: %(needed)s, а у вас свободно: %(free)s."
+
+msgid "You have no live trip in progress."
+msgstr "У вас нет текущей поездки."
+
+msgid "Invalid route points."
+msgstr "Неверные точки маршрута."
+
+msgid "Route points must be in Almaty."
+msgstr "Точки маршрута должны быть в Алматы."
+
+msgid "Routing is not available."
+msgstr "Построение маршрута недоступно."
+
+msgid "Single trip"
+msgstr "Разовая поездка"
+
+msgid "Recurring trip"
+msgstr "Регулярная поездка"
+
+msgid "Planned"
+msgstr "Запланирована"
+
+msgid "Full"
+msgstr "Мест нет"
+
+msgid "Cancelled"
+msgstr "Отменена"
+
+msgid "Completed"
+msgstr "Завершена"
+
+msgid "Pending"
+msgstr "Ожидает"
+
+msgid "Accepted"
+msgstr "Принята"
+
+msgid "Rejected"
+msgstr "Отклонена"
+
+msgid "Find a Ride"
+msgstr "Найти поездку"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Where are you going?"
+msgstr "Куда вы едете?"
+
+msgid "Find drivers"
+msgstr "Найти водителей"
+
+msgid "Available drivers"
+msgstr "Доступные водители"
+
+#, python-format
+msgid "%(drivers)s driver"
+msgid_plural "%(drivers)s drivers"
+msgstr[0] "%(drivers)s водитель"
+msgstr[1] "%(drivers)s водителя"
+msgstr[2] "%(drivers)s водителей"
+msgstr[3] "%(drivers)s водителя"
+
+msgid "Find your route"
+msgstr "Найдите свой маршрут"
+
+msgid "Enter your journey details above"
+msgstr "Введите данные поездки выше"
+
+msgid "From:"
+msgstr "Откуда:"
+
+msgid "To:"
+msgstr "Куда:"
+
+msgid "Departure:"
+msgstr "Отправление:"
+
+msgid "Available seats:"
+msgstr "Свободные места:"
+
+msgid "Schedule:"
+msgstr "Расписание:"
+
+msgid "Days:"
+msgstr "Дни:"
+
+msgid "Choose driver"
+msgstr "Выбрать водителя"
+
+msgid "No matching drivers were found."
+msgstr "Подходящих водителей не найдено."
+
+msgid "Try a different time or route."
+msgstr "Попробуйте другое время или маршрут."
+
+msgid "My ride requests"
+msgstr "Мои запросы на поездку"
+
+msgid "Date:"
+msgstr "Дата:"
+
+msgid "Preferred time:"
+msgstr "Желаемое время:"
+
+msgid "Passengers:"
+msgstr "Пассажиры:"
+
+msgid "Offer:"
+msgstr "Цена:"
+
+msgid "Driver:"
+msgstr "Водитель:"
+
+msgid "Waiting for a driver"
+msgstr "Ожидание водителя"
+
+msgid "Status:"
+msgstr "Статус:"
+
+msgid "You have not published any requests yet."
+msgstr "Вы ещё не опубликовали ни одного запроса."
+
+msgid "Create Driving Plan"
+msgstr "Создать план поездки"
+
+msgid "Back to Driver Plans"
+msgstr "Назад к планам водителя"
+
+msgid "← Back"
+msgstr "← Назад"
+
+msgid "My driving plan"
+msgstr "Мой план поездки"
+
+msgid "Add your route, schedule and car details."
+msgstr "Укажите маршрут, расписание и данные автомобиля."
+
+msgid "Departure time"
+msgstr "Время отправления"
+
+msgid "Available seats"
+msgstr "Свободные места"
+
+msgid "Car details"
+msgstr "Данные автомобиля"
+
+msgid "Car brand"
+msgstr "Марка автомобиля"
+
+msgid "Car model"
+msgstr "Модель автомобиля"
+
+msgid "Car image"
+msgstr "Фото автомобиля"
+
+msgid "Trip schedule"
+msgstr "Расписание поездки"
+
+msgid "Trip type"
+msgstr "Тип поездки"
+
+msgid "Recurring days"
+msgstr "Дни поездок"
+
+msgid "Description"
+msgstr "Описание"
+
+msgid "Publish driving plan"
+msgstr "Опубликовать план поездки"
+
+msgid "Edit Ride"
+msgstr "Редактировать поездку"
+
+msgid "Save Changes"
+msgstr "Сохранить изменения"
+
+msgid "Order a ride"
+msgstr "Заказать поездку"
+
+msgid "Live ride map"
+msgstr "Карта поездок онлайн"
+
+msgid "Back to RideBody"
+msgstr "Назад в RideBody"
+
+msgid "Connecting…"
+msgstr "Подключение…"
+
+msgid "Switch light or dark mode"
+msgstr "Светлая или тёмная тема"
+
+msgid "Use my location as pickup"
+msgstr "Взять моё местоположение как место посадки"
+
+msgid "Ride order"
+msgstr "Заказ поездки"
+
+msgid "Show or hide the order panel"
+msgstr "Показать или скрыть панель заказа"
+
+#, python-format
+msgid "is picking you up at %(pickup_point)s"
+msgstr "заберёт вас: %(pickup_point)s"
+
+msgid "Track"
+msgstr "Отследить"
+
+msgid "Where to?"
+msgstr "Куда?"
+
+msgid "Pickup: tap the map or type"
+msgstr "Посадка: нажмите на карту или введите"
+
+msgid "Pickup point"
+msgstr "Место посадки"
+
+msgid "On map"
+msgstr "На карте"
+
+msgid "Destination: tap the map or type"
+msgstr "Куда: нажмите на карту или введите"
+
+msgid "Note for the driver"
+msgstr "Комментарий для водителя"
+
+msgid "Optional, e.g. entrance 2"
+msgstr "Необязательно, например: подъезд 2"
+
+msgid "Looking for a driver"
+msgstr "Ищем водителя"
+
+msgid "Drivers nearby can see your offer and pick you up."
+msgstr "Водители поблизости видят ваше предложение и могут вас забрать."
+
+msgid "Cars nearby"
+msgstr "Машины рядом"
+
+msgid "Cancel my bid"
+msgstr "Отменить мою заявку"
+
+msgid "Your driver is on the way"
+msgstr "Водитель уже едет"
+
+msgid "Offer your price"
+msgstr "Предложить цену"
+
+msgid "Track my driver"
+msgstr "Отследить водителя"
+
+msgid "Drive now"
+msgstr "Начать работу"
+
+msgid "Live driver map"
+msgstr "Карта водителя онлайн"
+
+msgid "Offline"
+msgstr "Не на линии"
+
+msgid "Center on my car"
+msgstr "Показать мою машину"
+
+msgid "Show all client bids"
+msgstr "Показать все заявки клиентов"
+
+msgid "📍 Manual location · Use GPS"
+msgstr "📍 Задано вручную · Включить GPS"
+
+msgid "Driver panel"
+msgstr "Панель водителя"
+
+msgid "Show or hide the driver panel"
+msgstr "Показать или скрыть панель водителя"
+
+msgid "Ready to drive?"
+msgstr "Готовы ехать?"
+
+msgid "Go online to share your car on the map and see client bids around you."
+msgstr ""
+"Выйдите на линию, чтобы ваша машина была видна на карте, и смотрите заявки "
+"клиентов вокруг."
+
+msgid "Toyota"
+msgstr "Toyota"
+
+msgid "Model"
+msgstr "Модель"
+
+msgid "Camry"
+msgstr "Camry"
+
+msgid "Seats for clients"
+msgstr "Мест для клиентов"
+
+msgid "Your destination"
+msgstr "Ваш пункт назначения"
+
+msgid "Clear destination"
+msgstr "Очистить пункт назначения"
+
+msgid "Auto-pick new bids on my route"
+msgstr "Автоматически брать новые заявки по пути"
+
+msgid "Client bids"
+msgstr "Заявки клиентов"
+
+msgid "Select all"
+msgstr "Выбрать все"
+
+msgid "Go offline"
+msgstr "Уйти с линии"
+
+msgid "Go online"
+msgstr "Выйти на линию"
+
+msgid "Select clients on the map"
+msgstr "Выберите клиентов на карте"
+
+msgid "Request This Ride"
+msgstr "Запросить эту поездку"
+
+#, python-format
+msgid "Driver: %(driver)s"
+msgstr "Водитель: %(driver)s"
+
+#, python-format
+msgid "Departure: %(departure_time)s"
+msgstr "Отправление: %(departure_time)s"
+
+#, python-format
+msgid "Remaining Seats: %(remaining_seats)s"
+msgstr "Осталось мест: %(remaining_seats)s"
+
+msgid "Send Request"
+msgstr "Отправить запрос"
+
+msgid "Back to Ride"
+msgstr "Назад к поездке"
+
+msgid "Ride Activity"
+msgstr "Мои поездки"
+
+msgid "My routes"
+msgstr "Мои маршруты"
+
+msgid "My route"
+msgstr "Мой маршрут"
+
+#, python-format
+msgid "%(seats)s seat left"
+msgid_plural "%(seats)s seats left"
+msgstr[0] "Осталось %(seats)s место"
+msgstr[1] "Осталось %(seats)s места"
+msgstr[2] "Осталось %(seats)s мест"
+msgstr[3] "Осталось %(seats)s места"
+
+msgid "Matches your schedule"
+msgstr "Подходит по расписанию"
+
+msgid "Different schedule"
+msgstr "Другое расписание"
+
+#, python-format
+msgid "Date: %(preferred_date)s"
+msgstr "Дата: %(preferred_date)s"
+
+#, python-format
+msgid "Time: %(preferred_time)s"
+msgstr "Время: %(preferred_time)s"
+
+#, python-format
+msgid "Passengers: %(seats_requested)s"
+msgstr "Пассажиры: %(seats_requested)s"
+
+#, python-format
+msgid "Message: %(message)s"
+msgstr "Сообщение: %(message)s"
+
+msgid "Offer"
+msgstr "Цена"
+
+msgid "Accept"
+msgstr "Принять"
+
+msgid "Decline"
+msgstr "Отклонить"
+
+msgid "No open passenger requests yet."
+msgstr "Открытых запросов от пассажиров пока нет."
+
+msgid "You have not created any driving plans yet."
+msgstr "Вы ещё не создали ни одного плана поездки."
+
+msgid "Create driving plan"
+msgstr "Создать план поездки"
+
+msgid "My passenger requests"
+msgstr "Мои запросы как пассажира"
+
+#, python-format
+msgid "Driver: %(display_name)s"
+msgstr "Водитель: %(display_name)s"
+
+#, python-format
+msgid "Driver route: %(start_name)s → %(destination_name)s"
+msgstr "Маршрут водителя: %(start_name)s → %(destination_name)s"
+
+msgid "View accepted ride"
+msgstr "Открыть принятую поездку"
+
+msgid "Track ride"
+msgstr "Отследить поездку"
+
+msgid "You have not published any passenger requests yet."
+msgstr "Вы ещё не опубликовали ни одного запроса как пассажир."
+
+msgid "Ride details"
+msgstr "Детали поездки"
+
+#, python-format
+msgid "Available seats: %(available_seats)s"
+msgstr "Свободные места: %(available_seats)s"
+
+#, python-format
+msgid "Remaining seats: %(remaining_seats)s"
+msgstr "Осталось мест: %(remaining_seats)s"
+
+#, python-format
+msgid "Status: %(get_status_display)s"
+msgstr "Статус: %(get_status_display)s"
+
+#, python-format
+msgid "Schedule: %(get_trip_type_display)s"
+msgstr "Расписание: %(get_trip_type_display)s"
+
+#, python-format
+msgid "Days: %(recurring_days)s"
+msgstr "Дни: %(recurring_days)s"
+
+#, python-format
+msgid "Car: %(car_brand)s %(car_model)s"
+msgstr "Автомобиль: %(car_brand)s %(car_model)s"
+
+msgid "Edit ride"
+msgstr "Редактировать поездку"
+
+msgid "Cancel ride"
+msgstr "Отменить поездку"
+
+msgid "✓ Matches your driving plan"
+msgstr "✓ Подходит к вашему плану поездки"
+
+msgid "✗ Does not fully match your driving plan"
+msgstr "✗ Не полностью подходит к вашему плану поездки"
+
+#, python-format
+msgid "Pickup: %(pickup_point)s"
+msgstr "Посадка: %(pickup_point)s"
+
+#, python-format
+msgid "Drop-off: %(dropoff_point)s"
+msgstr "Высадка: %(dropoff_point)s"
+
+#, python-format
+msgid "Preferred time: %(preferred_time)s"
+msgstr "Желаемое время: %(preferred_time)s"
+
+#, python-format
+msgid "Seats: %(seats_requested)s"
+msgstr "Мест: %(seats_requested)s"
+
+#, python-format
+msgid "Offered price: %(offered_price)s ₸"
+msgstr "Предложенная цена: %(offered_price)s ₸"
+
+msgid "Accept bid"
+msgstr "Принять заявку"
+
+msgid "Reject bid"
+msgstr "Отклонить заявку"
+
+msgid ""
+"This bid cannot be accepted because it does not fully match the driving "
+"plan."
+msgstr "Эту заявку нельзя принять: она не полностью подходит к плану поездки."
+
+msgid "No client bids yet."
+msgstr "Заявок от клиентов пока нет."
+
+msgid "Choose how you want to use RideBody."
+msgstr "Выберите, как вы хотите пользоваться RideBody."
+
+msgid "Order a ride now"
+msgstr "Заказать поездку сейчас"
+
+msgid ""
+"Pin your pickup on the live map, offer your price and see cars around you."
+msgstr ""
+"Отметьте место посадки на карте, предложите свою цену и смотрите машины "
+"вокруг."
+
+msgid "Go online, see client bids on the map and pick one or several of them."
+msgstr ""
+"Выйдите на линию, смотрите заявки клиентов на карте и выбирайте одну или "
+"несколько."
+
+msgid "Plan a drive"
+msgstr "Запланировать поездку"
+
+msgid "Publish your driving plan and choose client bids."
+msgstr "Опубликуйте план поездки и выбирайте заявки клиентов."
+
+msgid "Find a planned ride"
+msgstr "Найти запланированную поездку"
+
+msgid "Find a suitable route and offer your price."
+msgstr "Найдите подходящий маршрут и предложите свою цену."
+
+msgid "Driver plans"
+msgstr "Планы водителя"
+
+msgid "My orders"
+msgstr "Мои заказы"
+
+msgid "Available routes"
+msgstr "Доступные маршруты"
+
+#, python-format
+msgid "%(plans)s driving plan"
+msgid_plural "%(plans)s driving plans"
+msgstr[0] "%(plans)s план поездки"
+msgstr[1] "%(plans)s плана поездки"
+msgstr[2] "%(plans)s планов поездки"
+msgstr[3] "%(plans)s плана поездки"
+
+msgid "Available driving plans"
+msgstr "Доступные планы поездок"
+
+msgid "Car:"
+msgstr "Автомобиль:"
+
+msgid "Not provided"
+msgstr "Не указано"
+
+msgid "No driving plans available yet."
+msgstr "Планов поездок пока нет."
+
+msgid "Ride Tracking"
+msgstr "Отслеживание поездки"
+
+msgid "Meet at the pick-up point"
+msgstr "Встреча в месте посадки"
+
+msgid "min"
+msgstr "мин"
+
+#, python-format
+msgid "Seats requested: %(seats_requested)s"
+msgstr "Запрошено мест: %(seats_requested)s"
+
+#, python-format
+msgid "Agreed price: %(offered_price)s ₸"
+msgstr "Согласованная цена: %(offered_price)s ₸"
+
+msgid "Message driver"
+msgstr "Написать водителю"
+
+msgid "Call driver"
+msgstr "Позвонить водителю"
+
+msgid "Ride safety"
+msgstr "Безопасность поездки"
+
+msgid ""
+"The map service is unavailable, so this route will not appear on the map "
+"yet. Edit the ride later to try again."
+msgstr ""
+"Сервис карт недоступен, поэтому маршрут пока не появится на карте. "
+"Отредактируйте поездку позже, чтобы попробовать снова."
+
+msgid "Your driving plan has been created."
+msgstr "План поездки создан."
+
+msgid "Your driving plan has been updated."
+msgstr "План поездки обновлён."
+
+msgid "Your driving plan has been cancelled."
+msgstr "План поездки отменён."
+
+msgid "You cannot request to join your own ride."
+msgstr "Нельзя запросить место в своей собственной поездке."
+
+msgid "This ride is not accepting requests."
+msgstr "Эта поездка не принимает запросы."
+
+msgid "You cannot request this ride."
+msgstr "Вы не можете запросить эту поездку."
+
+msgid "You cannot request more seats than are currently available."
+msgstr "Нельзя запросить больше мест, чем сейчас свободно."
+
+msgid "Your ride request has been sent."
+msgstr "Запрос на поездку отправлен."
+
+msgid "This bid does not match your driving plan."
+msgstr "Эта заявка не подходит к вашему плану поездки."
+
+msgid "Not enough remaining seats."
+msgstr "Недостаточно свободных мест."
+
+msgid "The client bid has been accepted."
+msgstr "Заявка клиента принята."
+
+msgid "The client bid has been rejected."
+msgstr "Заявка клиента отклонена."
+
+msgid "Your ride request has been saved and published to compatible drivers."
+msgstr "Запрос на поездку сохранён и отправлен подходящим водителям."
+
+msgid "This passenger request is no longer available."
+msgstr "Этот запрос пассажира больше недоступен."
+
+msgid "You cannot accept this request."
+msgstr "Вы не можете принять этот запрос."
+
+msgid "This request does not match your driving plan."
+msgstr "Этот запрос не подходит к вашему плану поездки."
+
+msgid "The passenger request was accepted."
+msgstr "Запрос пассажира принят."
+
+msgid "The request was removed from your driver dashboard."
+msgstr "Запрос удалён с вашей панели водителя."
+
+msgid "Broken heart"
+msgstr "Разбитое сердце"
+
+msgid "Page Not Found"
+msgstr "Страница не найдена"
+
+msgid "Oops! This page seems to be broken or no longer exists."
+msgstr "Упс! Похоже, эта страница сломана или больше не существует."
+
+msgid "Go Home"
+msgstr "На главную"
+
+msgid "Account Inactive"
+msgstr ""
+
+msgid "This account is inactive."
+msgstr ""
+
+#, python-format
+msgid ""
+"We've sent a code to %(recipient)s. The code expires shortly, so please "
+"enter it soon."
+msgstr ""
+
+msgid "Confirm"
+msgstr ""
+
+msgid "Request new code"
+msgstr ""
+
+msgid "Confirm Access"
+msgstr ""
+
+msgid "Please reauthenticate to safeguard your account."
+msgstr ""
+
+msgid "Alternative options"
+msgstr ""
+
+msgid "Email Verification"
+msgstr ""
+
+msgid "Enter Email Verification Code"
+msgstr ""
+
+msgid "Use a different email address"
+msgstr ""
+
+msgid "Sign In"
+msgstr ""
+
+msgid "Enter Sign-In Code"
+msgstr ""
+
+msgid "Password Reset"
+msgstr ""
+
+msgid "Enter Password Reset Code"
+msgstr ""
+
+msgid "Phone Verification"
+msgstr ""
+
+msgid "Enter Phone Verification Code"
+msgstr ""
+
+msgid "Use a different phone number"
+msgstr ""
+
+msgid "Email Addresses"
+msgstr ""
+
+msgid "The following email addresses are associated with your account:"
+msgstr ""
+
+msgid "Verified"
+msgstr ""
+
+msgid "Unverified"
+msgstr ""
+
+msgid "Primary"
+msgstr ""
+
+msgid "Make Primary"
+msgstr ""
+
+msgid "Re-send Verification"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Add Email Address"
+msgstr ""
+
+msgid "Add Email"
+msgstr ""
+
+msgid "Do you really want to remove the selected email address?"
+msgstr ""
+
+#, python-format
+msgid ""
+"You are receiving this email because you or someone else tried to signup for an\n"
+"account using email address:\n"
+"\n"
+"%(email)s\n"
+"\n"
+"However, an account using that email address already exists.  In case you have\n"
+"forgotten about this, please use the password forgotten procedure to recover\n"
+"your account:\n"
+"\n"
+"%(password_reset_url)s"
+msgstr ""
+
+msgid "Account Already Exists"
+msgstr ""
+
+#, python-format
+msgid "Hello from %(site_name)s!"
+msgstr ""
+
+#, python-format
+msgid ""
+"Thank you for using %(site_name)s!\n"
+"%(site_domain)s"
+msgstr ""
+
+msgid ""
+"You are receiving this mail because the following change was made to your "
+"account:"
+msgstr ""
+
+#, python-format
+msgid ""
+"If you do not recognize this change then please take proper security precautions immediately. The change to your account originates from:\n"
+"\n"
+"- IP address: %(ip)s\n"
+"- Browser: %(user_agent)s\n"
+"- Date: %(timestamp)s"
+msgstr ""
+
+#, python-format
+msgid "Your email has been changed from %(from_email)s to %(to_email)s."
+msgstr ""
+
+msgid "Email Changed"
+msgstr ""
+
+msgid "Your email has been confirmed."
+msgstr ""
+
+msgid "Email Confirmation"
+msgstr ""
+
+#, python-format
+msgid ""
+"You're receiving this email because user %(user_display)s has given your "
+"email address to register an account on %(site_domain)s."
+msgstr ""
+
+msgid ""
+"Your email verification code is listed below. Please enter it in your open "
+"browser window."
+msgstr ""
+
+#, python-format
+msgid "To confirm this is correct, go to %(activate_url)s"
+msgstr ""
+
+msgid "Please Confirm Your Email Address"
+msgstr ""
+
+#, python-format
+msgid "Email address %(deleted_email)s has been removed from your account."
+msgstr ""
+
+msgid "Email Removed"
+msgstr ""
+
+msgid ""
+"Your sign-in code is listed below. Please enter it in your open browser "
+"window."
+msgstr ""
+
+msgid "This mail can be safely ignored if you did not initiate this action."
+msgstr ""
+
+msgid "Sign-In Code"
+msgstr ""
+
+msgid "Your password has been changed."
+msgstr ""
+
+msgid "Password Changed"
+msgstr ""
+
+msgid ""
+"Your password reset code is listed below. Please enter it in your open "
+"browser window."
+msgstr ""
+
+msgid "Password Reset Code"
+msgstr ""
+
+msgid ""
+"You're receiving this email because you or someone else has requested a password reset for your user account.\n"
+"It can be safely ignored if you did not request a password reset. Click the link below to reset your password."
+msgstr ""
+
+#, python-format
+msgid "In case you forgot, your username is %(username)s."
+msgstr ""
+
+msgid "Password Reset Email"
+msgstr ""
+
+msgid "Your password has been reset."
+msgstr ""
+
+msgid "Your password has been set."
+msgstr ""
+
+msgid "Password Set"
+msgstr ""
+
+#, python-format
+msgid ""
+"You are receiving this email because you, or someone else, tried to access "
+"an account with email %(email)s. However, we do not have any record of such "
+"an account in our database."
+msgstr ""
+
+msgid "If it was you, you can sign up for an account using the link below."
+msgstr ""
+
+msgid "Unknown Account"
+msgstr ""
+
+msgid "Email Address"
+msgstr ""
+
+msgid "Current email"
+msgstr ""
+
+msgid "Changing to"
+msgstr ""
+
+msgid "Your email address is still pending verification."
+msgstr ""
+
+msgid "Cancel Change"
+msgstr ""
+
+msgid "Change to"
+msgstr ""
+
+msgid "Change Email"
+msgstr ""
+
+msgid "Confirm Email Address"
+msgstr ""
+
+#, python-format
+msgid ""
+"Please confirm that <a href=\"mailto:%(email)s\">%(email)s</a> is an email "
+"address for user %(user_display)s."
+msgstr ""
+
+#, python-format
+msgid ""
+"Unable to confirm %(email)s because it is already confirmed by a different "
+"account."
+msgstr ""
+
+#, python-format
+msgid ""
+"This email confirmation link expired or is invalid. Please <a "
+"href=\"%(email_url)s\">issue a new email confirmation request</a>."
+msgstr ""
+
+msgid "Login"
+msgstr "Войти"
+
+msgid "Don't have an account?"
+msgstr "Нет аккаунта?"
+
+msgid "Register"
+msgstr "Зарегистрироваться"
+
+msgid "Log Out"
+msgstr "Выйти"
+
+msgid "Log out"
+msgstr "Выйти"
+
+msgid "Are you sure you want to log out?"
+msgstr "Вы уверены, что хотите выйти?"
+
+#, python-format
+msgid "You cannot remove your primary email address (%(email)s)."
+msgstr ""
+
+#, python-format
+msgid "Confirmation email sent to %(email)s."
+msgstr ""
+
+#, python-format
+msgid "You have confirmed %(email)s."
+msgstr ""
+
+#, python-format
+msgid "Removed email address %(email)s."
+msgstr ""
+
+#, python-format
+msgid "Successfully signed in as %(name)s."
+msgstr ""
+
+msgid "You have signed out."
+msgstr ""
+
+#, python-format
+msgid "A sign-in code has been sent to %(recipient)s."
+msgstr ""
+
+msgid "Password successfully changed."
+msgstr ""
+
+msgid "Password successfully set."
+msgstr ""
+
+#, python-format
+msgid "A verification code has been sent to %(phone)s."
+msgstr ""
+
+#, python-format
+msgid "You have verified phone number %(phone)s."
+msgstr ""
+
+msgid "Primary email address set."
+msgstr ""
+
+msgid "Your primary email address must be verified."
+msgstr ""
+
+msgid "Change Password"
+msgstr ""
+
+msgid "Forgot Password?"
+msgstr ""
+
+msgid ""
+"Forgotten your password? Enter your email address below, and we'll send you "
+"a reset link."
+msgstr ""
+"Забыли пароль? Введите свой адрес электронной почты, и мы отправим вам "
+"ссылку для сброса."
+
+msgid "Reset My Password"
+msgstr ""
+
+msgid ""
+"\n"
+"            We have sent you an email.\n"
+"            "
+msgstr ""
+"\n"
+"            Мы отправили вам письмо.\n"
+"            "
+
+msgid ""
+"\n"
+"            If you have not received it, please check your spam folder.\n"
+"            "
+msgstr ""
+"\n"
+"            Если письмо не пришло, проверьте папку «Спам».\n"
+"            "
+
+msgid "Bad Token"
+msgstr ""
+
+msgid ""
+"\n"
+"                The password reset link was invalid,\n"
+"                possibly because it has already been used.\n"
+"                Please request a new password reset.\n"
+"                "
+msgstr ""
+"\n"
+"                Ссылка для сброса пароля недействительна — возможно, ею уже воспользовались. Запросите сброс пароля ещё раз.\n"
+"                "
+
+msgid "Your password is now changed."
+msgstr ""
+
+msgid "Set Password"
+msgstr ""
+
+msgid "Change Phone"
+msgstr ""
+
+msgid "Current phone"
+msgstr ""
+
+msgid "Your phone number is still pending verification."
+msgstr ""
+
+msgctxt "action"
+msgid "Change Phone"
+msgstr ""
+
+msgid "Enter your password:"
+msgstr ""
+
+msgid "Send me a sign-in code"
+msgstr ""
+
+msgid "You will receive a special code for a password-free sign-in."
+msgstr ""
+
+msgid "Request Code"
+msgstr ""
+
+msgid "Other sign-in options"
+msgstr ""
+
+msgid "Sign Up"
+msgstr "Регистрация"
+
+msgid "Already have an account?"
+msgstr "Уже есть аккаунт?"
+
+msgid "Sign in"
+msgstr "Войти"
+
+msgid "Signup"
+msgstr ""
+
+msgid "Passkey Sign Up"
+msgstr ""
+
+#, python-format
+msgid "Already have an account? Then please %(link)ssign in%(end_link)s."
+msgstr ""
+
+msgid "Other options"
+msgstr ""
+
+msgid "Sign Up Closed"
+msgstr ""
+
+msgid "We are sorry, but the sign up is currently closed."
+msgstr ""
+
+msgid "Note"
+msgstr ""
+
+#, python-format
+msgid "You are already logged in as %(user_display)s."
+msgstr ""
+
+msgid "Warning:"
+msgstr ""
+
+msgid ""
+"You currently do not have any email address set up. You should really add an"
+" email address so you can receive notifications, reset your password, etc."
+msgstr ""
+
+msgid "Verify Your Email Address"
+msgstr ""
+
+msgid ""
+"We have sent an email to you for verification. Follow the link provided to "
+"finalize the signup process. If you do not see the verification email in "
+"your main inbox, check your spam folder. Please contact us if you do not "
+"receive the verification email within a few minutes."
+msgstr ""
+
+msgid ""
+"This part of the site requires us to verify that\n"
+"you are who you claim to be. For this purpose, we require that you\n"
+"verify ownership of your email address. "
+msgstr ""
+
+msgid ""
+"We have sent an email to you for\n"
+"verification. Please click on the link inside that email. If you do not see the verification email in your main inbox, check your spam folder. Otherwise\n"
+"contact us if you do not receive it within a few minutes."
+msgstr ""
+
+#, python-format
+msgid ""
+"<strong>Note:</strong> you can still <a href=\"%(email_url)s\">change your "
+"email address</a>."
+msgstr ""
+
+msgid "Messages:"
+msgstr ""
+
+msgid "Menu:"
+msgstr ""
+
+msgid "Account Connections"
+msgstr ""
+
+msgid "Two-Factor Authentication"
+msgstr ""
+
+msgid "Sessions"
+msgstr ""
+
+msgid "Sign Out"
+msgstr ""
+
+msgid ""
+"TwoHobby is a social platform where people connect through shared hobbies, "
+"chat in real time, discover nearby users, and build meaningful connections."
+msgstr ""
+"TwoHobby — социальная платформа, где люди знакомятся благодаря общим хобби, "
+"общаются в реальном времени, находят людей поблизости и заводят настоящие "
+"знакомства."
+
+msgid "Filter"
+msgstr "Фильтр"
+
+msgid "Community"
+msgstr "Сообщество"
+
+msgid "Chats"
+msgstr "Чаты"
+
+msgid "Profile"
+msgstr "Профиль"
+
+msgid "Authorize"
+msgstr ""
+
+#, python-format
+msgid "%(client_name)s wants to access your %(site_name)s account."
+msgstr ""
+
+msgid "Enter Device Code"
+msgstr ""
+
+msgid "Enter the code displayed on your device."
+msgstr ""
+
+msgid "Continue"
+msgstr ""
+
+msgid "Confirm Device"
+msgstr ""
+
+#, python-format
+msgid ""
+"Please confirm the code shown on your %(client_name)s to authorize this "
+"device."
+msgstr ""
+
+msgid "Code"
+msgstr ""
+
+msgid "Deny"
+msgstr ""
+
+msgid "Device Authorized"
+msgstr ""
+
+#, python-format
+msgid "You successfully authorized your %(client_name)s device."
+msgstr ""
+
+msgid "Device Denied"
+msgstr ""
+
+#, python-format
+msgid "Authorization for your %(client_name)s device has been denied."
+msgstr ""
+
+msgid "Error"
+msgstr ""
+
+msgid "Are you sure you want to sign out?"
+msgstr ""
+
+msgid "Stay Signed In"
+msgstr ""
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "Change"
+msgstr "Сменить"
+
+msgid "Meet people nearby who share your interests"
+msgstr "Знакомьтесь с людьми рядом, у которых те же интересы"
+
+msgid "TwoHobby heart logo"
+msgstr "Логотип TwoHobby в виде сердца"
+
+msgid "LOGIN"
+msgstr "ВОЙТИ"
+
+msgid "REGISTER"
+msgstr "РЕГИСТРАЦИЯ"
+
+msgid ""
+"Your account is protected by two-factor authentication. Please enter an "
+"authenticator code:"
+msgstr ""
+
+msgid "Use a security key"
+msgstr ""
+
+msgid ""
+"A new set of Two-Factor Authentication recovery codes has been generated."
+msgstr ""
+
+msgid "New Recovery Codes Generated"
+msgstr ""
+
+msgid "Authenticator app activated."
+msgstr ""
+
+msgid "Authenticator App Activated"
+msgstr ""
+
+msgid "Authenticator app deactivated."
+msgstr ""
+
+msgid "Authenticator App Deactivated"
+msgstr ""
+
+msgid "A new security key has been added."
+msgstr ""
+
+msgid "Security Key Added"
+msgstr ""
+
+msgid "A security key has been removed."
+msgstr ""
+
+msgid "Security Key Removed"
+msgstr ""
+
+msgid "Authenticator App"
+msgstr ""
+
+msgid "Authentication using an authenticator app is active."
+msgstr ""
+
+msgid "An authenticator app is not active."
+msgstr ""
+
+msgid "Deactivate"
+msgstr ""
+
+msgid "Activate"
+msgstr ""
+
+msgid "Security Keys"
+msgstr ""
+
+#, python-format
+msgid "You have added %(count)s security key."
+msgid_plural "You have added %(count)s security keys."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "No security keys have been added."
+msgstr ""
+
+msgid "Manage"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Recovery Codes"
+msgstr ""
+
+#, python-format
+msgid ""
+"There is %(unused_count)s out of %(total_count)s recovery codes available."
+msgid_plural ""
+"There are %(unused_count)s out of %(total_count)s recovery codes available."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "No recovery codes set up."
+msgstr ""
+
+msgid "View"
+msgstr ""
+
+msgid "Download"
+msgstr ""
+
+msgid "Generate"
+msgstr ""
+
+msgid "A new set of recovery codes has been generated."
+msgstr ""
+
+msgid "Save them  in a secure location now — they won't be shown again."
+msgstr ""
+
+msgid "Security key added."
+msgstr ""
+
+msgid "Security key removed."
+msgstr ""
+
+msgid "Enter an authenticator code:"
+msgstr ""
+
+msgid ""
+"You are about to generate a new set of recovery codes for your account."
+msgstr ""
+
+msgid "This action will invalidate your existing codes."
+msgstr ""
+
+msgid "Are you sure?"
+msgstr ""
+
+msgid "Unused codes"
+msgstr ""
+
+msgid "Download codes"
+msgstr ""
+
+msgid "Generate new codes"
+msgstr ""
+
+msgid "I have saved my recovery codes"
+msgstr ""
+
+msgid "Activate Authenticator App"
+msgstr ""
+
+msgid ""
+"To protect your account with two-factor authentication, scan the QR code "
+"below with your authenticator app. Then, input the verification code "
+"generated by the app below."
+msgstr ""
+
+msgid "Authenticator secret"
+msgstr ""
+
+msgid ""
+"You can store this secret and use it to reinstall your authenticator app at "
+"a later time."
+msgstr ""
+
+msgid "Deactivate Authenticator App"
+msgstr ""
+
+msgid ""
+"You are about to deactivate authenticator app based authentication. Are you "
+"sure?"
+msgstr ""
+
+msgid "Trust this Browser?"
+msgstr ""
+
+msgid ""
+"If you choose to trust this browser, you will not be asked for a "
+"verification code the next time you sign in."
+msgstr ""
+
+#, python-format
+msgid "Trust for %(period)s"
+msgstr ""
+
+msgid "Don't Trust"
+msgstr ""
+
+msgid "Add Security Key"
+msgstr ""
+
+msgid "Remove Security Key"
+msgstr ""
+
+msgid "Are you sure you want to remove this security key?"
+msgstr ""
+
+msgid "Key"
+msgstr ""
+
+msgid "Usage"
+msgstr ""
+
+msgid "Passkey"
+msgstr ""
+
+msgid "Security key"
+msgstr ""
+
+msgid "This key does not indicate whether it is a passkey."
+msgstr ""
+
+msgid "Unspecified"
+msgstr ""
+
+#, python-format
+msgid "Added on %(created_at)s"
+msgstr ""
+
+#, python-format
+msgid "Last used %(last_used)s"
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "Edit Security Key"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Create Passkey"
+msgstr ""
+
+msgid ""
+"You are about to create a passkey for your account. As you can add "
+"additional keys later on, you can use a descriptive name to tell the keys "
+"apart."
+msgstr ""
+
+msgid "Create"
+msgstr ""
+
+msgid "This functionality requires JavaScript."
+msgstr ""
+
+msgid "Third-Party Login Failure"
+msgstr ""
+
+msgid ""
+"An error occurred while attempting to login via your third-party account."
+msgstr ""
+
+msgid ""
+"You can sign in to your account using any of the following third-party "
+"accounts:"
+msgstr ""
+
+msgid "You currently have no third-party accounts connected to this account."
+msgstr ""
+
+msgid "Add a Third-Party Account"
+msgstr ""
+
+#, python-format
+msgid ""
+"A third-party account from %(provider)s has been connected to your account."
+msgstr ""
+
+msgid "Third-Party Account Connected"
+msgstr ""
+
+#, python-format
+msgid ""
+"A third-party account from %(provider)s has been disconnected from your "
+"account."
+msgstr ""
+
+msgid "Third-Party Account Disconnected"
+msgstr ""
+
+#, python-format
+msgid "Connect %(provider)s"
+msgstr ""
+
+#, python-format
+msgid "You are about to connect a new third-party account from %(provider)s."
+msgstr ""
+
+#, python-format
+msgid "Sign In Via %(provider)s"
+msgstr ""
+
+#, python-format
+msgid ""
+"You are about to sign in using a third-party account from %(provider)s."
+msgstr ""
+
+msgid "Login Cancelled"
+msgstr ""
+
+#, python-format
+msgid ""
+"You decided to cancel logging in to our site using one of your existing "
+"accounts. If this was a mistake, please proceed to <a "
+"href=\"%(login_url)s\">sign in</a>."
+msgstr ""
+
+msgid "The third-party account has been connected."
+msgstr ""
+
+msgid "The third-party account is already connected to a different account."
+msgstr ""
+
+msgid "The third-party account has been disconnected."
+msgstr ""
+
+#, python-format
+msgid ""
+"You are about to use your %(provider_name)s account to login to\n"
+"%(site_name)s. As a final step, please complete the following form:"
+msgstr ""
+
+msgid "Or use a third-party"
+msgstr ""
+
+msgid "Signed out of all other sessions."
+msgstr ""
+
+msgid "Started At"
+msgstr ""
+
+msgid "IP Address"
+msgstr ""
+
+msgid "Browser"
+msgstr ""
+
+msgid "Last seen at"
+msgstr ""
+
+msgid "Current"
+msgstr ""
+
+msgid "Sign Out Other Sessions"
+msgstr ""

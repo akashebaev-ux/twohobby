@@ -1,23 +1,23 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 {% load custom_filters %}
-{% block title %}Encounters{% endblock %}
+{% block title %}{% translate "Encounters" %}{% endblock %}
 
 {% block content %}
 
 <div id="filter-box" class="filter-box">
     <form method="get" class="profile-filter-form">
         <select name="gender">
-            <option value="">Everyone</option>
-            <option value="male">Men</option>
-            <option value="female">Women</option>
+            <option value="">{% translate "Everyone" %}</option>
+            <option value="male">{% translate "Men" %}</option>
+            <option value="female">{% translate "Women" %}</option>
         </select>
 
-        <input type="number" name="min_age" placeholder="Min age (18)">
-        <input type="number" name="max_age" placeholder="Max age (100)">
+        <input type="number" name="min_age" placeholder="{% translate 'Min age (18)' %}">
+        <input type="number" name="max_age" placeholder="{% translate 'Max age (100)' %}">
 
         <button type="submit" class="filter-btn">
-            Apply
+            {% translate "Apply" %}
         </button>
     </form>
 </div>
@@ -46,7 +46,7 @@
         <h2>{{ profile.display_name|default:profile.user.username }}</h2>
 
         {% if profile.age %}
-            <p>Age: {{ profile.age }}</p>
+            <p>{% blocktranslate trimmed with age=profile.age %}Age: {{ age }}{% endblocktranslate %}</p>
         {% endif %}
 
         <p>{{ profile.bio }}</p>
@@ -55,20 +55,20 @@
 
             <a href="{% url 'swipe_user' profile.user.id 'pass' %}"
                class="filter-btn">
-                Pass ❌
+                {% translate "Pass ❌" %}
             </a>
 
             <a href="{% url 'swipe_user' profile.user.id 'like' %}"
                class="filter-btn">
-                Like ❤️
+                {% translate "Like ❤️" %}
             </a>
 
         </div>
 
     {% else %}
 
-        <h2>No more profiles</h2>
-        <p>You have viewed everyone for now.</p>
+        <h2>{% translate "No more profiles" %}</h2>
+        <p>{% translate "You have viewed everyone for now." %}</p>
 
     {% endif %}
 

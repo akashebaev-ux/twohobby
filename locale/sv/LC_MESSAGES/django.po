@@ -1,0 +1,1973 @@
+# TwoHobby interface translations.
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: TwoHobby\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 05:48+0000\n"
+"PO-Revision-Date: 2026-12-21 12:00+0500\n"
+"Last-Translator: TwoHobby\n"
+"Language-Team: sv\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "There is nobody to call in this chat."
+msgstr "Det finns ingen att ringa i den här chatten."
+
+msgid ""
+"You have used your 5 minutes of calls for today. Calls are available again "
+"after midnight."
+msgstr ""
+"Du har använt dina 5 minuter samtal för i dag. Samtal blir tillgängliga igen"
+" efter midnatt."
+
+#, python-format
+msgid "%(name)s has no call time left today."
+msgstr "%(name)s har ingen samtalstid kvar i dag."
+
+#, python-format
+msgid "%(name)s is on another call."
+msgstr "%(name)s är upptagen i ett annat samtal."
+
+msgid "← Back to Nearby"
+msgstr "← Tillbaka till I närheten"
+
+msgid "All connections"
+msgstr "Alla kontakter"
+
+msgid "No messages yet"
+msgstr "Inga meddelanden än"
+
+msgid "Delete this chat?"
+msgstr "Radera den här chatten?"
+
+msgid "This action cannot be undone. The chat will be permanently removed."
+msgstr "Detta kan inte ångras. Chatten tas bort permanent."
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Delete"
+msgstr "Radera"
+
+msgid "No chats yet."
+msgstr "Inga chattar än."
+
+msgid "Private conversation"
+msgstr "Privat konversation"
+
+msgid "✅ Unblock"
+msgstr "✅ Avblockera"
+
+msgid "🚫 Block"
+msgstr "🚫 Blockera"
+
+msgid "Ready to call"
+msgstr "Redo att ringa"
+
+msgid "Hang up"
+msgstr "Lägg på"
+
+msgid "Answer"
+msgstr "Svara"
+
+msgid "Chat image"
+msgstr "Chattbild"
+
+msgid "No messages yet. Start the conversation!"
+msgstr "Inga meddelanden än. Starta konversationen!"
+
+msgid "Upload chat image"
+msgstr "Ladda upp bild i chatten"
+
+msgid "Type a message..."
+msgstr "Skriv ett meddelande..."
+
+msgid "Send"
+msgstr "Skicka"
+
+msgid "Share something with liked people..."
+msgstr "Dela något med dem du gillar..."
+
+msgid "Reply..."
+msgstr "Svara..."
+
+msgid "Like"
+msgstr "Gilla"
+
+msgid "Pass"
+msgstr "Hoppa över"
+
+msgid "Likes"
+msgstr "Gillningar"
+
+msgid "Default profile picture"
+msgstr "Standardprofilbild"
+
+msgid "Post"
+msgstr "Publicera"
+
+#, python-format
+msgid "%(created_on)s ago"
+msgstr "för %(created_on)s sedan"
+
+msgid "Delete this post?"
+msgstr "Radera det här inlägget?"
+
+msgid "This action cannot be undone. The post will be permanently removed."
+msgstr "Detta kan inte ångras. Inlägget tas bort permanent."
+
+#, python-format
+msgid "%(count)s replies · %(count2)s likes"
+msgstr "Svar: %(count)s · Gillningar: %(count2)s"
+
+msgid "Reply"
+msgstr "Svara"
+
+msgid "No posts yet."
+msgstr "Inga inlägg än."
+
+msgid "Display name"
+msgstr "Visningsnamn"
+
+msgid "Age"
+msgstr "Ålder"
+
+msgid "Bio"
+msgstr "Om mig"
+
+msgid "Location"
+msgstr "Plats"
+
+msgid "Gender"
+msgstr "Kön"
+
+msgid "Looking for"
+msgstr "Söker"
+
+msgid "Profile image"
+msgstr "Profilbild"
+
+msgid "Male"
+msgstr "Man"
+
+msgid "Female"
+msgstr "Kvinna"
+
+msgid "Other"
+msgstr "Annat"
+
+msgid "Everyone"
+msgstr "Alla"
+
+msgid "Delete Account"
+msgstr "Radera konto"
+
+msgid "Are you sure you want to permanently delete your TwoHobby account?"
+msgstr "Är du säker på att du vill radera ditt TwoHobby-konto permanent?"
+
+msgid ""
+"This action cannot be undone. Your profile, likes, messages, ride "
+"information, and other associated account data may be permanently deleted."
+msgstr ""
+"Detta kan inte ångras. Din profil, dina gillningar, meddelanden, "
+"reseuppgifter och annan kontodata kan raderas permanent."
+
+msgid "Permanently Delete Account"
+msgstr "Radera kontot permanent"
+
+msgid "Edit Profile"
+msgstr "Redigera profil"
+
+msgid "Save Profile"
+msgstr "Spara profil"
+
+msgid "Encounters"
+msgstr "Möten"
+
+msgid "Men"
+msgstr "Män"
+
+msgid "Women"
+msgstr "Kvinnor"
+
+msgid "Min age (18)"
+msgstr "Lägsta ålder (18)"
+
+msgid "Max age (100)"
+msgstr "Högsta ålder (100)"
+
+msgid "Apply"
+msgstr "Använd"
+
+#, python-format
+msgid "Age: %(age)s"
+msgstr "Ålder: %(age)s"
+
+msgid "Pass ❌"
+msgstr "Hoppa över ❌"
+
+msgid "Like ❤️"
+msgstr "Gilla ❤️"
+
+msgid "No more profiles"
+msgstr "Inga fler profiler"
+
+msgid "You have viewed everyone for now."
+msgstr "Du har sett alla för tillfället."
+
+msgid "My Profile"
+msgstr "Min profil"
+
+msgid "Logout"
+msgstr "Logga ut"
+
+msgid "Browse Profiles"
+msgstr "Bläddra bland profiler"
+
+msgid "Delete account"
+msgstr "Radera konto"
+
+msgid "Profile Detail"
+msgstr "Profil"
+
+msgid "Message"
+msgstr "Skicka meddelande"
+
+msgid "Back to Nearby"
+msgstr "Tillbaka till I närheten"
+
+msgid "Nearby"
+msgstr "I närheten"
+
+#, python-format
+msgid "%(distance)s km away"
+msgstr "%(distance)s km bort"
+
+msgid "Your account has been permanently deleted."
+msgstr "Ditt konto har raderats permanent."
+
+msgid "Choose car brand"
+msgstr "Välj bilmärke"
+
+msgid "Monday"
+msgstr "Måndag"
+
+msgid "Tuesday"
+msgstr "Tisdag"
+
+msgid "Wednesday"
+msgstr "Onsdag"
+
+msgid "Thursday"
+msgstr "Torsdag"
+
+msgid "Friday"
+msgstr "Fredag"
+
+msgid "Saturday"
+msgstr "Lördag"
+
+msgid "Sunday"
+msgstr "Söndag"
+
+msgid "From"
+msgstr "Från"
+
+msgid "Pickup location"
+msgstr "Upphämtningsplats"
+
+msgid "To"
+msgstr "Till"
+
+msgid "Destination"
+msgstr "Destination"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Time"
+msgstr "Tid"
+
+msgid "Passengers"
+msgstr "Passagerare"
+
+msgid "Your offer"
+msgstr "Ditt bud"
+
+msgid "Price in ₸"
+msgstr "Pris i ₸"
+
+msgid "Choose car model"
+msgstr "Välj bilmodell"
+
+msgid "Starting point"
+msgstr "Startpunkt"
+
+msgid "Car year"
+msgstr "Årsmodell"
+
+msgid "Additional information about your trip"
+msgstr "Mer information om din resa"
+
+msgid "Choose at least one day for a recurring trip."
+msgstr "Välj minst en dag för en återkommande resa."
+
+msgid "Add a message for the driver"
+msgstr "Lägg till ett meddelande till föraren"
+
+msgid "Pickup and drop-off must be different."
+msgstr "Upphämtning och avlämning måste vara olika."
+
+msgid "Select at least one recurring day."
+msgstr "Välj minst en dag."
+
+msgid "You must request at least one seat."
+msgstr "Du måste begära minst en plats."
+
+msgid "The offered price must be greater than zero."
+msgstr "Det erbjudna priset måste vara högre än noll."
+
+msgid "The pickup point must be inside Almaty."
+msgstr "Upphämtningsplatsen måste ligga i Almaty."
+
+msgid "Choose a pickup point on the map or type an address."
+msgstr "Välj en upphämtningsplats på kartan eller skriv en adress."
+
+msgid "The destination must be inside Almaty."
+msgstr "Destinationen måste ligga i Almaty."
+
+msgid "Choose a destination on the map or type an address."
+msgstr "Välj en destination på kartan eller skriv en adress."
+
+msgid "Pin on the map"
+msgstr "Plats på kartan"
+
+msgid "Pickup and destination must be different."
+msgstr "Upphämtning och destination måste vara olika."
+
+msgid "Your position is outside the Almaty service area."
+msgstr "Din position ligger utanför Almatys serviceområde."
+
+msgid "Location cannot be empty."
+msgstr "Platsen får inte vara tom."
+
+msgid "Geocoding service unavailable."
+msgstr "Adresstjänsten är inte tillgänglig."
+
+#, python-format
+msgid "“%(place)s” was not found."
+msgstr "”%(place)s” hittades inte."
+
+msgid "Invalid location data."
+msgstr "Ogiltiga platsuppgifter."
+
+msgid "Location must be inside Almaty."
+msgstr "Platsen måste ligga i Almaty."
+
+msgid "Please check your ride details."
+msgstr "Kontrollera uppgifterna om resan."
+
+msgid "You already have an open bid. Cancel it to post a new one."
+msgstr "Du har redan ett öppet bud. Avbryt det för att lägga ett nytt."
+
+msgid "A driver has already picked this bid."
+msgstr "En förare har redan valt det här budet."
+
+msgid "Please check your car details."
+msgstr "Kontrollera uppgifterna om bilen."
+
+msgid "Could not update your position."
+msgstr "Det gick inte att uppdatera din position."
+
+msgid "Go online to share your position."
+msgstr "Gå online för att dela din position."
+
+msgid "Could not set your destination."
+msgstr "Det gick inte att ställa in din destination."
+
+msgid "Select at least one client."
+msgstr "Välj minst en kund."
+
+#, python-format
+msgid "You can pick up to %(count)s clients at once."
+msgstr "Du kan välja upp till %(count)s kunder åt gången."
+
+msgid "Go online before picking clients."
+msgstr "Gå online innan du väljer kunder."
+
+msgid "These clients were already picked by other drivers."
+msgstr "De här kunderna har redan valts av andra förare."
+
+#, python-format
+msgid "These clients need %(needed)s seats but you have %(free)s free."
+msgstr ""
+"De här kunderna behöver %(needed)s platser men du har %(free)s lediga."
+
+msgid "You have no live trip in progress."
+msgstr "Du har ingen pågående resa."
+
+msgid "Invalid route points."
+msgstr "Ogiltiga ruttpunkter."
+
+msgid "Route points must be in Almaty."
+msgstr "Ruttpunkterna måste ligga i Almaty."
+
+msgid "Routing is not available."
+msgstr "Ruttplanering är inte tillgänglig."
+
+msgid "Single trip"
+msgstr "Enkel resa"
+
+msgid "Recurring trip"
+msgstr "Återkommande resa"
+
+msgid "Planned"
+msgstr "Planerad"
+
+msgid "Full"
+msgstr "Fullbokad"
+
+msgid "Cancelled"
+msgstr "Avbokad"
+
+msgid "Completed"
+msgstr "Genomförd"
+
+msgid "Pending"
+msgstr "Väntar"
+
+msgid "Accepted"
+msgstr "Accepterad"
+
+msgid "Rejected"
+msgstr "Avvisad"
+
+msgid "Find a Ride"
+msgstr "Hitta en resa"
+
+msgid "Back"
+msgstr "Tillbaka"
+
+msgid "Where are you going?"
+msgstr "Vart ska du?"
+
+msgid "Find drivers"
+msgstr "Hitta förare"
+
+msgid "Available drivers"
+msgstr "Tillgängliga förare"
+
+#, python-format
+msgid "%(drivers)s driver"
+msgid_plural "%(drivers)s drivers"
+msgstr[0] "%(drivers)s förare"
+msgstr[1] "%(drivers)s förare"
+
+msgid "Find your route"
+msgstr "Hitta din rutt"
+
+msgid "Enter your journey details above"
+msgstr "Fyll i resans uppgifter ovan"
+
+msgid "From:"
+msgstr "Från:"
+
+msgid "To:"
+msgstr "Till:"
+
+msgid "Departure:"
+msgstr "Avgång:"
+
+msgid "Available seats:"
+msgstr "Lediga platser:"
+
+msgid "Schedule:"
+msgstr "Schema:"
+
+msgid "Days:"
+msgstr "Dagar:"
+
+msgid "Choose driver"
+msgstr "Välj förare"
+
+msgid "No matching drivers were found."
+msgstr "Inga matchande förare hittades."
+
+msgid "Try a different time or route."
+msgstr "Prova en annan tid eller rutt."
+
+msgid "My ride requests"
+msgstr "Mina reseförfrågningar"
+
+msgid "Date:"
+msgstr "Datum:"
+
+msgid "Preferred time:"
+msgstr "Önskad tid:"
+
+msgid "Passengers:"
+msgstr "Passagerare:"
+
+msgid "Offer:"
+msgstr "Bud:"
+
+msgid "Driver:"
+msgstr "Förare:"
+
+msgid "Waiting for a driver"
+msgstr "Väntar på en förare"
+
+msgid "Status:"
+msgstr "Status:"
+
+msgid "You have not published any requests yet."
+msgstr "Du har inte publicerat några förfrågningar än."
+
+msgid "Create Driving Plan"
+msgstr "Skapa körplan"
+
+msgid "Back to Driver Plans"
+msgstr "Tillbaka till förarplaner"
+
+msgid "← Back"
+msgstr "← Tillbaka"
+
+msgid "My driving plan"
+msgstr "Min körplan"
+
+msgid "Add your route, schedule and car details."
+msgstr "Lägg till rutt, schema och bilens uppgifter."
+
+msgid "Departure time"
+msgstr "Avgångstid"
+
+msgid "Available seats"
+msgstr "Lediga platser"
+
+msgid "Car details"
+msgstr "Bilens uppgifter"
+
+msgid "Car brand"
+msgstr "Bilmärke"
+
+msgid "Car model"
+msgstr "Bilmodell"
+
+msgid "Car image"
+msgstr "Bild på bilen"
+
+msgid "Trip schedule"
+msgstr "Reseschema"
+
+msgid "Trip type"
+msgstr "Typ av resa"
+
+msgid "Recurring days"
+msgstr "Återkommande dagar"
+
+msgid "Description"
+msgstr "Beskrivning"
+
+msgid "Publish driving plan"
+msgstr "Publicera körplan"
+
+msgid "Edit Ride"
+msgstr "Redigera resa"
+
+msgid "Save Changes"
+msgstr "Spara ändringar"
+
+msgid "Order a ride"
+msgstr "Beställ en resa"
+
+msgid "Live ride map"
+msgstr "Livekarta för resor"
+
+msgid "Back to RideBody"
+msgstr "Tillbaka till RideBody"
+
+msgid "Connecting…"
+msgstr "Ansluter…"
+
+msgid "Switch light or dark mode"
+msgstr "Växla ljust eller mörkt läge"
+
+msgid "Use my location as pickup"
+msgstr "Använd min plats som upphämtning"
+
+msgid "Ride order"
+msgstr "Resebeställning"
+
+msgid "Show or hide the order panel"
+msgstr "Visa eller dölj beställningspanelen"
+
+#, python-format
+msgid "is picking you up at %(pickup_point)s"
+msgstr "hämtar dig vid %(pickup_point)s"
+
+msgid "Track"
+msgstr "Följ"
+
+msgid "Where to?"
+msgstr "Vart?"
+
+msgid "Pickup: tap the map or type"
+msgstr "Upphämtning: tryck på kartan eller skriv"
+
+msgid "Pickup point"
+msgstr "Upphämtningsplats"
+
+msgid "On map"
+msgstr "På kartan"
+
+msgid "Destination: tap the map or type"
+msgstr "Destination: tryck på kartan eller skriv"
+
+msgid "Note for the driver"
+msgstr "Meddelande till föraren"
+
+msgid "Optional, e.g. entrance 2"
+msgstr "Valfritt, t.ex. ingång 2"
+
+msgid "Looking for a driver"
+msgstr "Letar efter en förare"
+
+msgid "Drivers nearby can see your offer and pick you up."
+msgstr "Förare i närheten ser ditt bud och kan hämta dig."
+
+msgid "Cars nearby"
+msgstr "Bilar i närheten"
+
+msgid "Cancel my bid"
+msgstr "Avbryt mitt bud"
+
+msgid "Your driver is on the way"
+msgstr "Din förare är på väg"
+
+msgid "Offer your price"
+msgstr "Lägg ditt bud"
+
+msgid "Track my driver"
+msgstr "Följ min förare"
+
+msgid "Drive now"
+msgstr "Kör nu"
+
+msgid "Live driver map"
+msgstr "Livekarta för förare"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "Center on my car"
+msgstr "Centrera på min bil"
+
+msgid "Show all client bids"
+msgstr "Visa alla kunders bud"
+
+msgid "📍 Manual location · Use GPS"
+msgstr "📍 Manuell plats · Använd GPS"
+
+msgid "Driver panel"
+msgstr "Förarpanel"
+
+msgid "Show or hide the driver panel"
+msgstr "Visa eller dölj förarpanelen"
+
+msgid "Ready to drive?"
+msgstr "Redo att köra?"
+
+msgid "Go online to share your car on the map and see client bids around you."
+msgstr ""
+"Gå online för att visa din bil på kartan och se kunders bud omkring dig."
+
+msgid "Toyota"
+msgstr "Toyota"
+
+msgid "Model"
+msgstr "Modell"
+
+msgid "Camry"
+msgstr "Camry"
+
+msgid "Seats for clients"
+msgstr "Platser för kunder"
+
+msgid "Your destination"
+msgstr "Din destination"
+
+msgid "Clear destination"
+msgstr "Rensa destination"
+
+msgid "Auto-pick new bids on my route"
+msgstr "Välj nya bud längs min rutt automatiskt"
+
+msgid "Client bids"
+msgstr "Kunders bud"
+
+msgid "Select all"
+msgstr "Välj alla"
+
+msgid "Go offline"
+msgstr "Gå offline"
+
+msgid "Go online"
+msgstr "Gå online"
+
+msgid "Select clients on the map"
+msgstr "Välj kunder på kartan"
+
+msgid "Request This Ride"
+msgstr "Begär den här resan"
+
+#, python-format
+msgid "Driver: %(driver)s"
+msgstr "Förare: %(driver)s"
+
+#, python-format
+msgid "Departure: %(departure_time)s"
+msgstr "Avgång: %(departure_time)s"
+
+#, python-format
+msgid "Remaining Seats: %(remaining_seats)s"
+msgstr "Platser kvar: %(remaining_seats)s"
+
+msgid "Send Request"
+msgstr "Skicka förfrågan"
+
+msgid "Back to Ride"
+msgstr "Tillbaka till resan"
+
+msgid "Ride Activity"
+msgstr "Reseaktivitet"
+
+msgid "My routes"
+msgstr "Mina rutter"
+
+msgid "My route"
+msgstr "Min rutt"
+
+#, python-format
+msgid "%(seats)s seat left"
+msgid_plural "%(seats)s seats left"
+msgstr[0] "%(seats)s plats kvar"
+msgstr[1] "%(seats)s platser kvar"
+
+msgid "Matches your schedule"
+msgstr "Passar ditt schema"
+
+msgid "Different schedule"
+msgstr "Annat schema"
+
+#, python-format
+msgid "Date: %(preferred_date)s"
+msgstr "Datum: %(preferred_date)s"
+
+#, python-format
+msgid "Time: %(preferred_time)s"
+msgstr "Tid: %(preferred_time)s"
+
+#, python-format
+msgid "Passengers: %(seats_requested)s"
+msgstr "Passagerare: %(seats_requested)s"
+
+#, python-format
+msgid "Message: %(message)s"
+msgstr "Meddelande: %(message)s"
+
+msgid "Offer"
+msgstr "Bud"
+
+msgid "Accept"
+msgstr "Acceptera"
+
+msgid "Decline"
+msgstr "Avböj"
+
+msgid "No open passenger requests yet."
+msgstr "Inga öppna förfrågningar från passagerare än."
+
+msgid "You have not created any driving plans yet."
+msgstr "Du har inte skapat några körplaner än."
+
+msgid "Create driving plan"
+msgstr "Skapa körplan"
+
+msgid "My passenger requests"
+msgstr "Mina förfrågningar som passagerare"
+
+#, python-format
+msgid "Driver: %(display_name)s"
+msgstr "Förare: %(display_name)s"
+
+#, python-format
+msgid "Driver route: %(start_name)s → %(destination_name)s"
+msgstr "Förarens rutt: %(start_name)s → %(destination_name)s"
+
+msgid "View accepted ride"
+msgstr "Visa accepterad resa"
+
+msgid "Track ride"
+msgstr "Följ resan"
+
+msgid "You have not published any passenger requests yet."
+msgstr "Du har inte publicerat några förfrågningar som passagerare än."
+
+msgid "Ride details"
+msgstr "Om resan"
+
+#, python-format
+msgid "Available seats: %(available_seats)s"
+msgstr "Lediga platser: %(available_seats)s"
+
+#, python-format
+msgid "Remaining seats: %(remaining_seats)s"
+msgstr "Platser kvar: %(remaining_seats)s"
+
+#, python-format
+msgid "Status: %(get_status_display)s"
+msgstr "Status: %(get_status_display)s"
+
+#, python-format
+msgid "Schedule: %(get_trip_type_display)s"
+msgstr "Schema: %(get_trip_type_display)s"
+
+#, python-format
+msgid "Days: %(recurring_days)s"
+msgstr "Dagar: %(recurring_days)s"
+
+#, python-format
+msgid "Car: %(car_brand)s %(car_model)s"
+msgstr "Bil: %(car_brand)s %(car_model)s"
+
+msgid "Edit ride"
+msgstr "Redigera resa"
+
+msgid "Cancel ride"
+msgstr "Avboka resa"
+
+msgid "✓ Matches your driving plan"
+msgstr "✓ Passar din körplan"
+
+msgid "✗ Does not fully match your driving plan"
+msgstr "✗ Passar inte helt din körplan"
+
+#, python-format
+msgid "Pickup: %(pickup_point)s"
+msgstr "Upphämtning: %(pickup_point)s"
+
+#, python-format
+msgid "Drop-off: %(dropoff_point)s"
+msgstr "Avlämning: %(dropoff_point)s"
+
+#, python-format
+msgid "Preferred time: %(preferred_time)s"
+msgstr "Önskad tid: %(preferred_time)s"
+
+#, python-format
+msgid "Seats: %(seats_requested)s"
+msgstr "Platser: %(seats_requested)s"
+
+#, python-format
+msgid "Offered price: %(offered_price)s ₸"
+msgstr "Erbjudet pris: %(offered_price)s ₸"
+
+msgid "Accept bid"
+msgstr "Acceptera bud"
+
+msgid "Reject bid"
+msgstr "Avvisa bud"
+
+msgid ""
+"This bid cannot be accepted because it does not fully match the driving "
+"plan."
+msgstr "Budet kan inte accepteras eftersom det inte helt passar körplanen."
+
+msgid "No client bids yet."
+msgstr "Inga bud från kunder än."
+
+msgid "Choose how you want to use RideBody."
+msgstr "Välj hur du vill använda RideBody."
+
+msgid "Order a ride now"
+msgstr "Beställ en resa nu"
+
+msgid ""
+"Pin your pickup on the live map, offer your price and see cars around you."
+msgstr ""
+"Markera upphämtningen på livekartan, lägg ditt bud och se bilar omkring dig."
+
+msgid "Go online, see client bids on the map and pick one or several of them."
+msgstr "Gå online, se kunders bud på kartan och välj ett eller flera."
+
+msgid "Plan a drive"
+msgstr "Planera en körning"
+
+msgid "Publish your driving plan and choose client bids."
+msgstr "Publicera din körplan och välj kunders bud."
+
+msgid "Find a planned ride"
+msgstr "Hitta en planerad resa"
+
+msgid "Find a suitable route and offer your price."
+msgstr "Hitta en passande rutt och lägg ditt bud."
+
+msgid "Driver plans"
+msgstr "Förarplaner"
+
+msgid "My orders"
+msgstr "Mina beställningar"
+
+msgid "Available routes"
+msgstr "Tillgängliga rutter"
+
+#, python-format
+msgid "%(plans)s driving plan"
+msgid_plural "%(plans)s driving plans"
+msgstr[0] "%(plans)s körplan"
+msgstr[1] "%(plans)s körplaner"
+
+msgid "Available driving plans"
+msgstr "Tillgängliga körplaner"
+
+msgid "Car:"
+msgstr "Bil:"
+
+msgid "Not provided"
+msgstr "Inte angivet"
+
+msgid "No driving plans available yet."
+msgstr "Inga körplaner tillgängliga än."
+
+msgid "Ride Tracking"
+msgstr "Följ resan"
+
+msgid "Meet at the pick-up point"
+msgstr "Möts vid upphämtningsplatsen"
+
+msgid "min"
+msgstr "min"
+
+#, python-format
+msgid "Seats requested: %(seats_requested)s"
+msgstr "Begärda platser: %(seats_requested)s"
+
+#, python-format
+msgid "Agreed price: %(offered_price)s ₸"
+msgstr "Överenskommet pris: %(offered_price)s ₸"
+
+msgid "Message driver"
+msgstr "Skriv till föraren"
+
+msgid "Call driver"
+msgstr "Ring föraren"
+
+msgid "Ride safety"
+msgstr "Säkerhet under resan"
+
+msgid ""
+"The map service is unavailable, so this route will not appear on the map "
+"yet. Edit the ride later to try again."
+msgstr ""
+"Karttjänsten är inte tillgänglig, så rutten visas inte på kartan än. "
+"Redigera resan senare för att försöka igen."
+
+msgid "Your driving plan has been created."
+msgstr "Din körplan har skapats."
+
+msgid "Your driving plan has been updated."
+msgstr "Din körplan har uppdaterats."
+
+msgid "Your driving plan has been cancelled."
+msgstr "Din körplan har avbokats."
+
+msgid "You cannot request to join your own ride."
+msgstr "Du kan inte begära plats i din egen resa."
+
+msgid "This ride is not accepting requests."
+msgstr "Den här resan tar inte emot förfrågningar."
+
+msgid "You cannot request this ride."
+msgstr "Du kan inte begära den här resan."
+
+msgid "You cannot request more seats than are currently available."
+msgstr "Du kan inte begära fler platser än som är lediga."
+
+msgid "Your ride request has been sent."
+msgstr "Din reseförfrågan har skickats."
+
+msgid "This bid does not match your driving plan."
+msgstr "Det här budet passar inte din körplan."
+
+msgid "Not enough remaining seats."
+msgstr "Inte tillräckligt med lediga platser."
+
+msgid "The client bid has been accepted."
+msgstr "Kundens bud har accepterats."
+
+msgid "The client bid has been rejected."
+msgstr "Kundens bud har avvisats."
+
+msgid "Your ride request has been saved and published to compatible drivers."
+msgstr "Din reseförfrågan har sparats och publicerats för passande förare."
+
+msgid "This passenger request is no longer available."
+msgstr "Den här passagerarförfrågan är inte längre tillgänglig."
+
+msgid "You cannot accept this request."
+msgstr "Du kan inte acceptera den här förfrågan."
+
+msgid "This request does not match your driving plan."
+msgstr "Den här förfrågan passar inte din körplan."
+
+msgid "The passenger request was accepted."
+msgstr "Passagerarförfrågan har accepterats."
+
+msgid "The request was removed from your driver dashboard."
+msgstr "Förfrågan har tagits bort från din förarpanel."
+
+msgid "Broken heart"
+msgstr "Krossat hjärta"
+
+msgid "Page Not Found"
+msgstr "Sidan hittades inte"
+
+msgid "Oops! This page seems to be broken or no longer exists."
+msgstr "Hoppsan! Sidan verkar vara trasig eller finns inte längre."
+
+msgid "Go Home"
+msgstr "Till startsidan"
+
+msgid "Account Inactive"
+msgstr ""
+
+msgid "This account is inactive."
+msgstr ""
+
+#, python-format
+msgid ""
+"We've sent a code to %(recipient)s. The code expires shortly, so please "
+"enter it soon."
+msgstr ""
+
+msgid "Confirm"
+msgstr ""
+
+msgid "Request new code"
+msgstr ""
+
+msgid "Confirm Access"
+msgstr ""
+
+msgid "Please reauthenticate to safeguard your account."
+msgstr ""
+
+msgid "Alternative options"
+msgstr ""
+
+msgid "Email Verification"
+msgstr ""
+
+msgid "Enter Email Verification Code"
+msgstr ""
+
+msgid "Use a different email address"
+msgstr ""
+
+msgid "Sign In"
+msgstr ""
+
+msgid "Enter Sign-In Code"
+msgstr ""
+
+msgid "Password Reset"
+msgstr ""
+
+msgid "Enter Password Reset Code"
+msgstr ""
+
+msgid "Phone Verification"
+msgstr ""
+
+msgid "Enter Phone Verification Code"
+msgstr ""
+
+msgid "Use a different phone number"
+msgstr ""
+
+msgid "Email Addresses"
+msgstr ""
+
+msgid "The following email addresses are associated with your account:"
+msgstr ""
+
+msgid "Verified"
+msgstr ""
+
+msgid "Unverified"
+msgstr ""
+
+msgid "Primary"
+msgstr ""
+
+msgid "Make Primary"
+msgstr ""
+
+msgid "Re-send Verification"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Add Email Address"
+msgstr ""
+
+msgid "Add Email"
+msgstr ""
+
+msgid "Do you really want to remove the selected email address?"
+msgstr ""
+
+#, python-format
+msgid ""
+"You are receiving this email because you or someone else tried to signup for an\n"
+"account using email address:\n"
+"\n"
+"%(email)s\n"
+"\n"
+"However, an account using that email address already exists.  In case you have\n"
+"forgotten about this, please use the password forgotten procedure to recover\n"
+"your account:\n"
+"\n"
+"%(password_reset_url)s"
+msgstr ""
+
+msgid "Account Already Exists"
+msgstr ""
+
+#, python-format
+msgid "Hello from %(site_name)s!"
+msgstr ""
+
+#, python-format
+msgid ""
+"Thank you for using %(site_name)s!\n"
+"%(site_domain)s"
+msgstr ""
+
+msgid ""
+"You are receiving this mail because the following change was made to your "
+"account:"
+msgstr ""
+
+#, python-format
+msgid ""
+"If you do not recognize this change then please take proper security precautions immediately. The change to your account originates from:\n"
+"\n"
+"- IP address: %(ip)s\n"
+"- Browser: %(user_agent)s\n"
+"- Date: %(timestamp)s"
+msgstr ""
+
+#, python-format
+msgid "Your email has been changed from %(from_email)s to %(to_email)s."
+msgstr ""
+
+msgid "Email Changed"
+msgstr ""
+
+msgid "Your email has been confirmed."
+msgstr ""
+
+msgid "Email Confirmation"
+msgstr ""
+
+#, python-format
+msgid ""
+"You're receiving this email because user %(user_display)s has given your "
+"email address to register an account on %(site_domain)s."
+msgstr ""
+
+msgid ""
+"Your email verification code is listed below. Please enter it in your open "
+"browser window."
+msgstr ""
+
+#, python-format
+msgid "To confirm this is correct, go to %(activate_url)s"
+msgstr ""
+
+msgid "Please Confirm Your Email Address"
+msgstr ""
+
+#, python-format
+msgid "Email address %(deleted_email)s has been removed from your account."
+msgstr ""
+
+msgid "Email Removed"
+msgstr ""
+
+msgid ""
+"Your sign-in code is listed below. Please enter it in your open browser "
+"window."
+msgstr ""
+
+msgid "This mail can be safely ignored if you did not initiate this action."
+msgstr ""
+
+msgid "Sign-In Code"
+msgstr ""
+
+msgid "Your password has been changed."
+msgstr ""
+
+msgid "Password Changed"
+msgstr ""
+
+msgid ""
+"Your password reset code is listed below. Please enter it in your open "
+"browser window."
+msgstr ""
+
+msgid "Password Reset Code"
+msgstr ""
+
+msgid ""
+"You're receiving this email because you or someone else has requested a password reset for your user account.\n"
+"It can be safely ignored if you did not request a password reset. Click the link below to reset your password."
+msgstr ""
+
+#, python-format
+msgid "In case you forgot, your username is %(username)s."
+msgstr ""
+
+msgid "Password Reset Email"
+msgstr ""
+
+msgid "Your password has been reset."
+msgstr ""
+
+msgid "Your password has been set."
+msgstr ""
+
+msgid "Password Set"
+msgstr ""
+
+#, python-format
+msgid ""
+"You are receiving this email because you, or someone else, tried to access "
+"an account with email %(email)s. However, we do not have any record of such "
+"an account in our database."
+msgstr ""
+
+msgid "If it was you, you can sign up for an account using the link below."
+msgstr ""
+
+msgid "Unknown Account"
+msgstr ""
+
+msgid "Email Address"
+msgstr ""
+
+msgid "Current email"
+msgstr ""
+
+msgid "Changing to"
+msgstr ""
+
+msgid "Your email address is still pending verification."
+msgstr ""
+
+msgid "Cancel Change"
+msgstr ""
+
+msgid "Change to"
+msgstr ""
+
+msgid "Change Email"
+msgstr ""
+
+msgid "Confirm Email Address"
+msgstr ""
+
+#, python-format
+msgid ""
+"Please confirm that <a href=\"mailto:%(email)s\">%(email)s</a> is an email "
+"address for user %(user_display)s."
+msgstr ""
+
+#, python-format
+msgid ""
+"Unable to confirm %(email)s because it is already confirmed by a different "
+"account."
+msgstr ""
+
+#, python-format
+msgid ""
+"This email confirmation link expired or is invalid. Please <a "
+"href=\"%(email_url)s\">issue a new email confirmation request</a>."
+msgstr ""
+
+msgid "Login"
+msgstr "Logga in"
+
+msgid "Don't have an account?"
+msgstr "Har du inget konto?"
+
+msgid "Register"
+msgstr "Registrera dig"
+
+msgid "Log Out"
+msgstr "Logga ut"
+
+msgid "Log out"
+msgstr "Logga ut"
+
+msgid "Are you sure you want to log out?"
+msgstr "Är du säker på att du vill logga ut?"
+
+#, python-format
+msgid "You cannot remove your primary email address (%(email)s)."
+msgstr ""
+
+#, python-format
+msgid "Confirmation email sent to %(email)s."
+msgstr ""
+
+#, python-format
+msgid "You have confirmed %(email)s."
+msgstr ""
+
+#, python-format
+msgid "Removed email address %(email)s."
+msgstr ""
+
+#, python-format
+msgid "Successfully signed in as %(name)s."
+msgstr ""
+
+msgid "You have signed out."
+msgstr ""
+
+#, python-format
+msgid "A sign-in code has been sent to %(recipient)s."
+msgstr ""
+
+msgid "Password successfully changed."
+msgstr ""
+
+msgid "Password successfully set."
+msgstr ""
+
+#, python-format
+msgid "A verification code has been sent to %(phone)s."
+msgstr ""
+
+#, python-format
+msgid "You have verified phone number %(phone)s."
+msgstr ""
+
+msgid "Primary email address set."
+msgstr ""
+
+msgid "Your primary email address must be verified."
+msgstr ""
+
+msgid "Change Password"
+msgstr ""
+
+msgid "Forgot Password?"
+msgstr ""
+
+msgid ""
+"Forgotten your password? Enter your email address below, and we'll send you "
+"a reset link."
+msgstr ""
+"Glömt ditt lösenord? Ange din e-postadress nedan så skickar vi en länk för "
+"att återställa det."
+
+msgid "Reset My Password"
+msgstr ""
+
+msgid ""
+"\n"
+"            We have sent you an email.\n"
+"            "
+msgstr ""
+"\n"
+"            Vi har skickat ett e-postmeddelande till dig.\n"
+"            "
+
+msgid ""
+"\n"
+"            If you have not received it, please check your spam folder.\n"
+"            "
+msgstr ""
+"\n"
+"            Om du inte har fått det, kontrollera skräpposten.\n"
+"            "
+
+msgid "Bad Token"
+msgstr ""
+
+msgid ""
+"\n"
+"                The password reset link was invalid,\n"
+"                possibly because it has already been used.\n"
+"                Please request a new password reset.\n"
+"                "
+msgstr ""
+"\n"
+"                Länken för att återställa lösenordet var ogiltig, kanske för att den redan har använts. Begär en ny återställning.\n"
+"                "
+
+msgid "Your password is now changed."
+msgstr ""
+
+msgid "Set Password"
+msgstr ""
+
+msgid "Change Phone"
+msgstr ""
+
+msgid "Current phone"
+msgstr ""
+
+msgid "Your phone number is still pending verification."
+msgstr ""
+
+msgctxt "action"
+msgid "Change Phone"
+msgstr ""
+
+msgid "Enter your password:"
+msgstr ""
+
+msgid "Send me a sign-in code"
+msgstr ""
+
+msgid "You will receive a special code for a password-free sign-in."
+msgstr ""
+
+msgid "Request Code"
+msgstr ""
+
+msgid "Other sign-in options"
+msgstr ""
+
+msgid "Sign Up"
+msgstr "Registrera dig"
+
+msgid "Already have an account?"
+msgstr "Har du redan ett konto?"
+
+msgid "Sign in"
+msgstr "Logga in"
+
+msgid "Signup"
+msgstr ""
+
+msgid "Passkey Sign Up"
+msgstr ""
+
+#, python-format
+msgid "Already have an account? Then please %(link)ssign in%(end_link)s."
+msgstr ""
+
+msgid "Other options"
+msgstr ""
+
+msgid "Sign Up Closed"
+msgstr ""
+
+msgid "We are sorry, but the sign up is currently closed."
+msgstr ""
+
+msgid "Note"
+msgstr ""
+
+#, python-format
+msgid "You are already logged in as %(user_display)s."
+msgstr ""
+
+msgid "Warning:"
+msgstr ""
+
+msgid ""
+"You currently do not have any email address set up. You should really add an"
+" email address so you can receive notifications, reset your password, etc."
+msgstr ""
+
+msgid "Verify Your Email Address"
+msgstr ""
+
+msgid ""
+"We have sent an email to you for verification. Follow the link provided to "
+"finalize the signup process. If you do not see the verification email in "
+"your main inbox, check your spam folder. Please contact us if you do not "
+"receive the verification email within a few minutes."
+msgstr ""
+
+msgid ""
+"This part of the site requires us to verify that\n"
+"you are who you claim to be. For this purpose, we require that you\n"
+"verify ownership of your email address. "
+msgstr ""
+
+msgid ""
+"We have sent an email to you for\n"
+"verification. Please click on the link inside that email. If you do not see the verification email in your main inbox, check your spam folder. Otherwise\n"
+"contact us if you do not receive it within a few minutes."
+msgstr ""
+
+#, python-format
+msgid ""
+"<strong>Note:</strong> you can still <a href=\"%(email_url)s\">change your "
+"email address</a>."
+msgstr ""
+
+msgid "Messages:"
+msgstr ""
+
+msgid "Menu:"
+msgstr ""
+
+msgid "Account Connections"
+msgstr ""
+
+msgid "Two-Factor Authentication"
+msgstr ""
+
+msgid "Sessions"
+msgstr ""
+
+msgid "Sign Out"
+msgstr ""
+
+msgid ""
+"TwoHobby is a social platform where people connect through shared hobbies, "
+"chat in real time, discover nearby users, and build meaningful connections."
+msgstr ""
+"TwoHobby är en social plattform där människor möts genom gemensamma hobbyer,"
+" chattar i realtid, hittar personer i närheten och skapar meningsfulla "
+"kontakter."
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Community"
+msgstr "Gemenskap"
+
+msgid "Chats"
+msgstr "Chattar"
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "Authorize"
+msgstr ""
+
+#, python-format
+msgid "%(client_name)s wants to access your %(site_name)s account."
+msgstr ""
+
+msgid "Enter Device Code"
+msgstr ""
+
+msgid "Enter the code displayed on your device."
+msgstr ""
+
+msgid "Continue"
+msgstr ""
+
+msgid "Confirm Device"
+msgstr ""
+
+#, python-format
+msgid ""
+"Please confirm the code shown on your %(client_name)s to authorize this "
+"device."
+msgstr ""
+
+msgid "Code"
+msgstr ""
+
+msgid "Deny"
+msgstr ""
+
+msgid "Device Authorized"
+msgstr ""
+
+#, python-format
+msgid "You successfully authorized your %(client_name)s device."
+msgstr ""
+
+msgid "Device Denied"
+msgstr ""
+
+#, python-format
+msgid "Authorization for your %(client_name)s device has been denied."
+msgstr ""
+
+msgid "Error"
+msgstr ""
+
+msgid "Are you sure you want to sign out?"
+msgstr ""
+
+msgid "Stay Signed In"
+msgstr ""
+
+msgid "Language"
+msgstr "Språk"
+
+msgid "Change"
+msgstr "Byt"
+
+msgid "Meet people nearby who share your interests"
+msgstr "Träffa personer i närheten som delar dina intressen"
+
+msgid "TwoHobby heart logo"
+msgstr "TwoHobbys hjärtlogotyp"
+
+msgid "LOGIN"
+msgstr "LOGGA IN"
+
+msgid "REGISTER"
+msgstr "REGISTRERA"
+
+msgid ""
+"Your account is protected by two-factor authentication. Please enter an "
+"authenticator code:"
+msgstr ""
+
+msgid "Use a security key"
+msgstr ""
+
+msgid ""
+"A new set of Two-Factor Authentication recovery codes has been generated."
+msgstr ""
+
+msgid "New Recovery Codes Generated"
+msgstr ""
+
+msgid "Authenticator app activated."
+msgstr ""
+
+msgid "Authenticator App Activated"
+msgstr ""
+
+msgid "Authenticator app deactivated."
+msgstr ""
+
+msgid "Authenticator App Deactivated"
+msgstr ""
+
+msgid "A new security key has been added."
+msgstr ""
+
+msgid "Security Key Added"
+msgstr ""
+
+msgid "A security key has been removed."
+msgstr ""
+
+msgid "Security Key Removed"
+msgstr ""
+
+msgid "Authenticator App"
+msgstr ""
+
+msgid "Authentication using an authenticator app is active."
+msgstr ""
+
+msgid "An authenticator app is not active."
+msgstr ""
+
+msgid "Deactivate"
+msgstr ""
+
+msgid "Activate"
+msgstr ""
+
+msgid "Security Keys"
+msgstr ""
+
+#, python-format
+msgid "You have added %(count)s security key."
+msgid_plural "You have added %(count)s security keys."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "No security keys have been added."
+msgstr ""
+
+msgid "Manage"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Recovery Codes"
+msgstr ""
+
+#, python-format
+msgid ""
+"There is %(unused_count)s out of %(total_count)s recovery codes available."
+msgid_plural ""
+"There are %(unused_count)s out of %(total_count)s recovery codes available."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "No recovery codes set up."
+msgstr ""
+
+msgid "View"
+msgstr ""
+
+msgid "Download"
+msgstr ""
+
+msgid "Generate"
+msgstr ""
+
+msgid "A new set of recovery codes has been generated."
+msgstr ""
+
+msgid "Save them  in a secure location now — they won't be shown again."
+msgstr ""
+
+msgid "Security key added."
+msgstr ""
+
+msgid "Security key removed."
+msgstr ""
+
+msgid "Enter an authenticator code:"
+msgstr ""
+
+msgid ""
+"You are about to generate a new set of recovery codes for your account."
+msgstr ""
+
+msgid "This action will invalidate your existing codes."
+msgstr ""
+
+msgid "Are you sure?"
+msgstr ""
+
+msgid "Unused codes"
+msgstr ""
+
+msgid "Download codes"
+msgstr ""
+
+msgid "Generate new codes"
+msgstr ""
+
+msgid "I have saved my recovery codes"
+msgstr ""
+
+msgid "Activate Authenticator App"
+msgstr ""
+
+msgid ""
+"To protect your account with two-factor authentication, scan the QR code "
+"below with your authenticator app. Then, input the verification code "
+"generated by the app below."
+msgstr ""
+
+msgid "Authenticator secret"
+msgstr ""
+
+msgid ""
+"You can store this secret and use it to reinstall your authenticator app at "
+"a later time."
+msgstr ""
+
+msgid "Deactivate Authenticator App"
+msgstr ""
+
+msgid ""
+"You are about to deactivate authenticator app based authentication. Are you "
+"sure?"
+msgstr ""
+
+msgid "Trust this Browser?"
+msgstr ""
+
+msgid ""
+"If you choose to trust this browser, you will not be asked for a "
+"verification code the next time you sign in."
+msgstr ""
+
+#, python-format
+msgid "Trust for %(period)s"
+msgstr ""
+
+msgid "Don't Trust"
+msgstr ""
+
+msgid "Add Security Key"
+msgstr ""
+
+msgid "Remove Security Key"
+msgstr ""
+
+msgid "Are you sure you want to remove this security key?"
+msgstr ""
+
+msgid "Key"
+msgstr ""
+
+msgid "Usage"
+msgstr ""
+
+msgid "Passkey"
+msgstr ""
+
+msgid "Security key"
+msgstr ""
+
+msgid "This key does not indicate whether it is a passkey."
+msgstr ""
+
+msgid "Unspecified"
+msgstr ""
+
+#, python-format
+msgid "Added on %(created_at)s"
+msgstr ""
+
+#, python-format
+msgid "Last used %(last_used)s"
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "Edit Security Key"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Create Passkey"
+msgstr ""
+
+msgid ""
+"You are about to create a passkey for your account. As you can add "
+"additional keys later on, you can use a descriptive name to tell the keys "
+"apart."
+msgstr ""
+
+msgid "Create"
+msgstr ""
+
+msgid "This functionality requires JavaScript."
+msgstr ""
+
+msgid "Third-Party Login Failure"
+msgstr ""
+
+msgid ""
+"An error occurred while attempting to login via your third-party account."
+msgstr ""
+
+msgid ""
+"You can sign in to your account using any of the following third-party "
+"accounts:"
+msgstr ""
+
+msgid "You currently have no third-party accounts connected to this account."
+msgstr ""
+
+msgid "Add a Third-Party Account"
+msgstr ""
+
+#, python-format
+msgid ""
+"A third-party account from %(provider)s has been connected to your account."
+msgstr ""
+
+msgid "Third-Party Account Connected"
+msgstr ""
+
+#, python-format
+msgid ""
+"A third-party account from %(provider)s has been disconnected from your "
+"account."
+msgstr ""
+
+msgid "Third-Party Account Disconnected"
+msgstr ""
+
+#, python-format
+msgid "Connect %(provider)s"
+msgstr ""
+
+#, python-format
+msgid "You are about to connect a new third-party account from %(provider)s."
+msgstr ""
+
+#, python-format
+msgid "Sign In Via %(provider)s"
+msgstr ""
+
+#, python-format
+msgid ""
+"You are about to sign in using a third-party account from %(provider)s."
+msgstr ""
+
+msgid "Login Cancelled"
+msgstr ""
+
+#, python-format
+msgid ""
+"You decided to cancel logging in to our site using one of your existing "
+"accounts. If this was a mistake, please proceed to <a "
+"href=\"%(login_url)s\">sign in</a>."
+msgstr ""
+
+msgid "The third-party account has been connected."
+msgstr ""
+
+msgid "The third-party account is already connected to a different account."
+msgstr ""
+
+msgid "The third-party account has been disconnected."
+msgstr ""
+
+#, python-format
+msgid ""
+"You are about to use your %(provider_name)s account to login to\n"
+"%(site_name)s. As a final step, please complete the following form:"
+msgstr ""
+
+msgid "Or use a third-party"
+msgstr ""
+
+msgid "Signed out of all other sessions."
+msgstr ""
+
+msgid "Started At"
+msgstr ""
+
+msgid "IP Address"
+msgstr ""
+
+msgid "Browser"
+msgstr ""
+
+msgid "Last seen at"
+msgstr ""
+
+msgid "Current"
+msgstr ""
+
+msgid "Sign Out Other Sessions"
+msgstr ""

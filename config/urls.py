@@ -19,11 +19,26 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path, include
+from django.utils import timezone
+from django.views.decorators.http import last_modified
+from django.views.i18n import JavaScriptCatalog
 
 from rides.basemap import basemap
 
+# Script translations only change with a deploy.
+DEPLOYED_AT = timezone.now()
+
 urlpatterns = [
     path("maps/almaty.pmtiles", basemap, name="basemap"),
+    # Language switcher (POST) and translations for scripts.
+    path("i18n/", include("django.conf.urls.i18n")),
+    path(
+        "jsi18n/",
+        last_modified(lambda request, **kwargs: DEPLOYED_AT)(
+            JavaScriptCatalog.as_view()
+        ),
+        name="javascript-catalog",
+    ),
     path("", include('profiles.urls'), name='profile-urls'),
     path('accounts/', include('allauth.urls')),
     path('admin/', admin.site.urls),

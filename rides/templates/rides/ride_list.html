@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 
 {% block filter_button %}{% endblock %}
 
@@ -12,21 +12,21 @@
 
 {% block content %}
 <div class="container">
-    <h1>Driver plans</h1>
+    <h1>{% translate "Driver plans" %}</h1>
 
     <div class="ride-page-actions">
         <a
             href="{% url 'rides:create_ride' %}"
             class="filter-btn"
         >
-            My driving plan
+            {% translate "My driving plan" %}
         </a>
 
         <a
             href="{% url 'rides:ride_activity' %}"
             class="filter-btn"
         >
-            My orders
+            {% translate "My orders" %}
         </a>
     </div>
 
@@ -40,17 +40,16 @@
         ></div>
 
         <div class="ride-map-summary">
-            <strong>Available routes</strong>
+            <strong>{% translate "Available routes" %}</strong>
 
             <span>
-                {{ rides|length }}
-                driving plan{{ rides|length|pluralize }}
+                {% blocktranslate trimmed count plans=rides|length %}{{ plans }} driving plan{% plural %}{{ plans }} driving plans{% endblocktranslate %}
             </span>
         </div>
     </div>
 
     <section>
-        <h2>Available driving plans</h2>
+        <h2>{% translate "Available driving plans" %}</h2>
 
         {% for ride in rides %}
             <article class="ride-card">
@@ -71,22 +70,19 @@
                 </h3>
 
                 <p>
-                    Driver:
-                    {{ ride.driver.profile.display_name|default:ride.driver.username }}
+                    {% blocktranslate trimmed with display_name=ride.driver.profile.display_name|default:ride.driver.username %}Driver: {{ display_name }}{% endblocktranslate %}
                 </p>
 
                 <p>
-                    Departure:
-                    {{ ride.departure_time }}
+                    {% blocktranslate trimmed with departure_time=ride.departure_time %}Departure: {{ departure_time }}{% endblocktranslate %}
                 </p>
 
                 <p>
-                    Remaining seats:
-                    {{ ride.remaining_seats }}
+                    {% blocktranslate trimmed with remaining_seats=ride.remaining_seats %}Remaining seats: {{ remaining_seats }}{% endblocktranslate %}
                 </p>
 
                 <p>
-                    Car:
+                    {% translate "Car:" %}
                     {% if ride.car_brand or ride.car_model %}
                         {{ ride.car_brand }}
                         {{ ride.car_model }}
@@ -95,29 +91,26 @@
                             ({{ ride.car_year }})
                         {% endif %}
                     {% else %}
-                        Not provided
+                        {% translate "Not provided" %}
                     {% endif %}
                 </p>
 
                 <p>
-                    Schedule:
-                    {{ ride.get_trip_type_display }}
+                    {% blocktranslate trimmed with get_trip_type_display=ride.get_trip_type_display %}Schedule: {{ get_trip_type_display }}{% endblocktranslate %}
                 </p>
 
                 {% if ride.trip_type == ride.TRIP_RECURRING %}
                     <p>
-                        Days:
-                        {{ ride.recurring_days }}
+                        {% blocktranslate trimmed with recurring_days=ride.recurring_days %}Days: {{ recurring_days }}{% endblocktranslate %}
                     </p>
                 {% endif %}
 
                 <p>
-                    Status:
-                    {{ ride.get_status_display }}
+                    {% blocktranslate trimmed with get_status_display=ride.get_status_display %}Status: {{ get_status_display }}{% endblocktranslate %}
                 </p>
             </article>
         {% empty %}
-            <p>No driving plans available yet.</p>
+            <p>{% translate "No driving plans available yet." %}</p>
         {% endfor %}
     </section>
 </div>

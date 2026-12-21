@@ -1,6 +1,7 @@
 from decimal import ROUND_HALF_UP, Decimal
 
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from .geocoding import (
     GeocodingError,
@@ -117,50 +118,50 @@ CAR_MODELS = {
 
 
 CAR_BRAND_CHOICES = [
-    ("", "Choose car brand"),
+    ("", _("Choose car brand")),
 ] + [
     (brand, brand)
     for brand in CAR_MODELS
 ]
 
 DAY_CHOICES = [
-    ("monday", "Monday"),
-    ("tuesday", "Tuesday"),
-    ("wednesday", "Wednesday"),
-    ("thursday", "Thursday"),
-    ("friday", "Friday"),
-    ("saturday", "Saturday"),
-    ("sunday", "Sunday"),
+    ("monday", _("Monday")),
+    ("tuesday", _("Tuesday")),
+    ("wednesday", _("Wednesday")),
+    ("thursday", _("Thursday")),
+    ("friday", _("Friday")),
+    ("saturday", _("Saturday")),
+    ("sunday", _("Sunday")),
 ]
 
 
 class ClientRideSearchForm(forms.Form):
     start_name = forms.CharField(
-        label="From",
+        label=_("From"),
         max_length=255,
         widget=forms.TextInput(
             attrs={
                 "class": "ride-search-input",
-                "placeholder": "Pickup location",
+                "placeholder": _("Pickup location"),
                 "autocomplete": "off",
             },
         ),
     )
 
     destination_name = forms.CharField(
-        label="To",
+        label=_("To"),
         max_length=255,
         widget=forms.TextInput(
             attrs={
                 "class": "ride-search-input",
-                "placeholder": "Destination",
+                "placeholder": _("Destination"),
                 "autocomplete": "off",
             },
         ),
     )
 
     preferred_date = forms.DateField(
-        label="Date",
+        label=_("Date"),
         widget=forms.DateInput(
             attrs={
                 "class": "ride-search-input",
@@ -170,7 +171,7 @@ class ClientRideSearchForm(forms.Form):
     )
 
     preferred_time = forms.TimeField(
-        label="Time",
+        label=_("Time"),
         widget=forms.TimeInput(
             attrs={
                 "class": "ride-search-input",
@@ -180,7 +181,7 @@ class ClientRideSearchForm(forms.Form):
     )
 
     seats_requested = forms.IntegerField(
-        label="Passengers",
+        label=_("Passengers"),
         min_value=1,
         initial=1,
         widget=forms.NumberInput(
@@ -192,14 +193,14 @@ class ClientRideSearchForm(forms.Form):
     )
 
     offered_price = forms.DecimalField(
-        label="Your offer",
+        label=_("Your offer"),
         min_value=1,
         max_digits=8,
         decimal_places=2,
         widget=forms.NumberInput(
             attrs={
                 "class": "ride-search-input",
-                "placeholder": "Price in ₸",
+                "placeholder": _("Price in ₸"),
                 "min": "0",
                 "step": "100",
             },
@@ -226,7 +227,7 @@ class RideForm(forms.ModelForm):
 
     car_model = forms.ChoiceField(
         choices=[
-            ("", "Choose car model"),
+            ("", _("Choose car model")),
         ],
         widget=forms.Select(
             attrs={
@@ -257,13 +258,13 @@ class RideForm(forms.ModelForm):
             "start_name": forms.TextInput(
                 attrs={
                     "class": "driver-form-input",
-                    "placeholder": "Starting point",
+                    "placeholder": _("Starting point"),
                 }
             ),
             "destination_name": forms.TextInput(
                 attrs={
                     "class": "driver-form-input",
-                    "placeholder": "Destination",
+                    "placeholder": _("Destination"),
                 }
             ),
             "departure_time": forms.DateTimeInput(
@@ -285,7 +286,7 @@ class RideForm(forms.ModelForm):
                     "class": "driver-form-input",
                     "min": 1980,
                     "max": 2030,
-                    "placeholder": "Car year",
+                    "placeholder": _("Car year"),
                 }
             ),
             "car_image": forms.ClearableFileInput(
@@ -305,7 +306,7 @@ class RideForm(forms.ModelForm):
                     "class": "driver-form-input",
                     "rows": 4,
                     "placeholder": (
-                        "Additional information about your trip"
+                        _("Additional information about your trip")
                     ),
                 }
             ),
@@ -330,7 +331,7 @@ class RideForm(forms.ModelForm):
 
         if selected_brand in CAR_MODELS:
             self.fields["car_model"].choices = [
-                ("", "Choose car model"),
+                ("", _("Choose car model")),
             ] + [
                 (model, model)
                 for model in CAR_MODELS[selected_brand]
@@ -365,8 +366,10 @@ class RideForm(forms.ModelForm):
             self.add_error(
                 "recurring_days",
                 (
-                    "Choose at least one day "
-                    "for a recurring trip."
+                    _(
+                        "Choose at least one day "
+                        "for a recurring trip."
+                    )
                 ),
             )
 
@@ -464,14 +467,14 @@ class RideRequestForm(forms.ModelForm):
             "pickup_point": forms.TextInput(
                 attrs={
                     "class": "ride-search-input",
-                    "placeholder": "Pickup location",
+                    "placeholder": _("Pickup location"),
                     "autocomplete": "off",
                 },
             ),
             "dropoff_point": forms.TextInput(
                 attrs={
                     "class": "ride-search-input",
-                    "placeholder": "Destination",
+                    "placeholder": _("Destination"),
                     "autocomplete": "off",
                 },
             ),
@@ -492,7 +495,7 @@ class RideRequestForm(forms.ModelForm):
                     "class": "ride-search-input",
                     "min": "1",
                     "step": "100",
-                    "placeholder": "Price in ₸",
+                    "placeholder": _("Price in ₸"),
                 },
             ),
             "trip_type": forms.Select(
@@ -505,7 +508,7 @@ class RideRequestForm(forms.ModelForm):
                     "class": "ride-search-input",
                     "rows": 3,
                     "placeholder": (
-                        "Add a message for the driver"
+                        _("Add a message for the driver")
                     ),
                 },
             ),
@@ -540,7 +543,7 @@ class RideRequestForm(forms.ModelForm):
         ):
             self.add_error(
                 "dropoff_point",
-                "Pickup and drop-off must be different.",
+                _("Pickup and drop-off must be different."),
             )
 
         if (
@@ -549,7 +552,7 @@ class RideRequestForm(forms.ModelForm):
         ):
             self.add_error(
                 "recurring_days",
-                "Select at least one recurring day.",
+                _("Select at least one recurring day."),
             )
 
         return cleaned_data
@@ -561,7 +564,7 @@ class RideRequestForm(forms.ModelForm):
 
         if seats_requested < 1:
             raise forms.ValidationError(
-                "You must request at least one seat."
+                _("You must request at least one seat.")
             )
 
         return seats_requested
@@ -573,7 +576,7 @@ class RideRequestForm(forms.ModelForm):
 
         if offered_price <= 0:
             raise forms.ValidationError(
-                "The offered price must be greater than zero."
+                _("The offered price must be greater than zero.")
             )
 
         return offered_price
@@ -604,6 +607,19 @@ def to_coordinate(value):
     )
 
 
+# Whole sentences per point, so each language can phrase them.
+POINT_MESSAGES = {
+    "pickup point": (
+        _("The pickup point must be inside Almaty."),
+        _("Choose a pickup point on the map or type an address."),
+    ),
+    "destination": (
+        _("The destination must be inside Almaty."),
+        _("Choose a destination on the map or type an address."),
+    ),
+}
+
+
 def resolve_point(form, prefix, label):
     """
     Turn a map pin (coordinates, optional name) or a typed
@@ -624,14 +640,14 @@ def resolve_point(form, prefix, label):
         if not is_inside_almaty(latitude, longitude):
             form.add_error(
                 name_field,
-                f"The {label} must be inside Almaty.",
+                POINT_MESSAGES[label][0],
             )
             return
 
         if not name:
             name = (
                 reverse_geocode(latitude, longitude)
-                or "Pin on the map"
+                or _("Pin on the map")
             )
 
     elif name:
@@ -644,7 +660,7 @@ def resolve_point(form, prefix, label):
     else:
         form.add_error(
             name_field,
-            f"Choose a {label} on the map or type an address.",
+            POINT_MESSAGES[label][1],
         )
         return
 
@@ -715,7 +731,7 @@ class LiveBidForm(forms.Form):
         if same_place:
             self.add_error(
                 "dropoff_name",
-                "Pickup and destination must be different.",
+                _("Pickup and destination must be different."),
             )
 
         return cleaned_data
@@ -777,7 +793,7 @@ class DriverLocationForm(forms.Form):
 
         if not is_inside_almaty(latitude, longitude):
             raise forms.ValidationError(
-                "Your position is outside the Almaty service area."
+                _("Your position is outside the Almaty service area.")
             )
 
         cleaned_data["latitude"] = latitude

@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 
 {% block title %}
-    Find a Ride
+    {% translate "Find a Ride" %}
 {% endblock %}
 
 {% block extra_css %}
@@ -17,14 +17,14 @@
         href="{% url 'rides:ride_home' %}"
         class="filter-btn"
     >
-        Back
+        {% translate "Back" %}
     </a>
 {% endblock %}
 
 {% block content %}
 <div class="container client-ride-page">
     <section class="ride-search-card">
-        <h1>Where are you going?</h1>
+        <h1>{% translate "Where are you going?" %}</h1>
 
         <form
             method="post"
@@ -42,7 +42,7 @@
                         <label
                             for="{{ form.start_name.id_for_label }}"
                         >
-                            From
+                            {% translate "From" %}
                         </label>
 
                         {{ form.start_name }}
@@ -59,7 +59,7 @@
                         <label
                             for="{{ form.destination_name.id_for_label }}"
                         >
-                            To
+                            {% translate "To" %}
                         </label>
 
                         {{ form.destination_name }}
@@ -73,7 +73,7 @@
                     <label
                         for="{{ form.preferred_date.id_for_label }}"
                     >
-                        Date
+                        {% translate "Date" %}
                     </label>
 
                     {{ form.preferred_date }}
@@ -84,7 +84,7 @@
                     <label
                         for="{{ form.preferred_time.id_for_label }}"
                     >
-                        Time
+                        {% translate "Time" %}
                     </label>
 
                     {{ form.preferred_time }}
@@ -97,7 +97,7 @@
                     <label
                         for="{{ form.seats_requested.id_for_label }}"
                     >
-                        Passengers
+                        {% translate "Passengers" %}
                     </label>
 
                     {{ form.seats_requested }}
@@ -108,7 +108,7 @@
                     <label
                         for="{{ form.offered_price.id_for_label }}"
                     >
-                        Your offer
+                        {% translate "Your offer" %}
                     </label>
 
                     <div class="price-offer-field">
@@ -124,7 +124,7 @@
                 type="submit"
                 class="find-driver-btn"
             >
-                Find drivers
+                {% translate "Find drivers" %}
             </button>
         </form>
     </section>
@@ -140,17 +140,16 @@
 
         <div class="ride-map-summary">
             {% if search_performed %}
-                <strong>Available drivers</strong>
+                <strong>{% translate "Available drivers" %}</strong>
 
                 <span>
-                    {{ rides|length }}
-                    driver{{ rides|length|pluralize }}
+                    {% blocktranslate trimmed count drivers=rides|length %}{{ drivers }} driver{% plural %}{{ drivers }} drivers{% endblocktranslate %}
                 </span>
             {% else %}
-                <strong>Find your route</strong>
+                <strong>{% translate "Find your route" %}</strong>
 
                 <span>
-                    Enter your journey details above
+                    {% translate "Enter your journey details above" %}
                 </span>
             {% endif %}
         </div>
@@ -158,7 +157,7 @@
 
     {% if search_performed %}
         <section class="driver-results">
-            <h2>Available drivers</h2>
+            <h2>{% translate "Available drivers" %}</h2>
 
             {% for ride in rides %}
                 <article class="driver-result-card">
@@ -198,35 +197,35 @@
 
                     <div class="driver-route">
                         <p>
-                            <strong>From:</strong>
+                            <strong>{% translate "From:" %}</strong>
                             {{ ride.start_name }}
                         </p>
 
                         <p>
-                            <strong>To:</strong>
+                            <strong>{% translate "To:" %}</strong>
                             {{ ride.destination_name }}
                         </p>
                     </div>
 
                     <div class="driver-plan-details">
                         <p>
-                            <strong>Departure:</strong>
+                            <strong>{% translate "Departure:" %}</strong>
                             {{ ride.departure_time|date:"M j, H:i" }}
                         </p>
 
                         <p>
-                            <strong>Available seats:</strong>
+                            <strong>{% translate "Available seats:" %}</strong>
                             {{ ride.remaining_seats }}
                         </p>
 
                         <p>
-                            <strong>Schedule:</strong>
+                            <strong>{% translate "Schedule:" %}</strong>
                             {{ ride.get_trip_type_display }}
                         </p>
 
                         {% if ride.trip_type == ride.TRIP_RECURRING %}
                             <p>
-                                <strong>Days:</strong>
+                                <strong>{% translate "Days:" %}</strong>
                                 {{ ride.recurring_days }}
                             </p>
                         {% endif %}
@@ -236,17 +235,17 @@
                         href="{{ ride.bid_url }}"
                         class="choose-driver-btn"
                     >
-                        Choose driver
+                        {% translate "Choose driver" %}
                     </a>
                 </article>
             {% empty %}
                 <div class="no-driver-results">
                     <p>
-                        No matching drivers were found.
+                        {% translate "No matching drivers were found." %}
                     </p>
 
                     <p>
-                        Try a different time or route.
+                        {% translate "Try a different time or route." %}
                     </p>
                 </div>
             {% endfor %}
@@ -254,7 +253,7 @@
     {% endif %}
 
     <section class="client-saved-requests">
-        <h2>My ride requests</h2>
+        <h2>{% translate "My ride requests" %}</h2>
 
         {% for request_item in my_saved_requests %}
             <article class="driver-result-card">
@@ -265,44 +264,44 @@
                 </h3>
 
                 <p>
-                    <strong>Date:</strong>
+                    <strong>{% translate "Date:" %}</strong>
                     {{ request_item.preferred_date }}
                 </p>
 
                 <p>
-                    <strong>Preferred time:</strong>
+                    <strong>{% translate "Preferred time:" %}</strong>
                     {{ request_item.preferred_time }}
                 </p>
 
                 <p>
-                    <strong>Passengers:</strong>
+                    <strong>{% translate "Passengers:" %}</strong>
                     {{ request_item.seats_requested }}
                 </p>
 
                 <p>
-                    <strong>Offer:</strong>
+                    <strong>{% translate "Offer:" %}</strong>
                     {{ request_item.offered_price }} ₸
                 </p>
 
                 {% if request_item.ride %}
                     <p>
-                        <strong>Driver:</strong>
+                        <strong>{% translate "Driver:" %}</strong>
                         {{ request_item.ride.driver.profile.display_name|default:request_item.ride.driver.username }}
                     </p>
                 {% else %}
                     <p>
-                        Waiting for a driver
+                        {% translate "Waiting for a driver" %}
                     </p>
                 {% endif %}
 
                 <p>
-                    <strong>Status:</strong>
+                    <strong>{% translate "Status:" %}</strong>
                     {{ request_item.get_status_display }}
                 </p>
             </article>
         {% empty %}
             <p>
-                You have not published any requests yet.
+                {% translate "You have not published any requests yet." %}
             </p>
         {% endfor %}
     </section>

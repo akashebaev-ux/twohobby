@@ -1,5 +1,5 @@
 /* jshint esversion: 11 */
-/* global L */
+/* global L, gettext, interpolate */
 
 document.addEventListener(
     "DOMContentLoaded",
@@ -133,28 +133,28 @@ document.addEventListener(
                 </strong>
 
                 <p>
-                    Start:
+                    ${gettext("Start:")}
                     ${escapeHtml(
                         ride.start_name
                     )}
                 </p>
 
                 <p>
-                    Destination:
+                    ${gettext("Destination:")}
                     ${escapeHtml(
                         ride.destination_name
                     )}
                 </p>
 
                 <p>
-                    Departure:
+                    ${gettext("Departure:")}
                     ${escapeHtml(
                         formattedDeparture
                     )}
                 </p>
 
                 <p>
-                    Remaining seats:
+                    ${gettext("Remaining seats:")}
                     ${escapeHtml(
                         ride.remaining_seats
                     )}
@@ -163,7 +163,7 @@ document.addEventListener(
                 <a href="${escapeHtml(
                     ride.detail_url
                 )}">
-                    View ride
+                    ${gettext("View ride")}
                 </a>
             `;
         }
@@ -215,14 +215,14 @@ document.addEventListener(
             );
 
             const startPopup = createMarkerPopup(
-                "Starting point",
+                gettext("Starting point"),
                 ride,
                 formattedDeparture
             );
 
             const destinationPopup = (
                 createMarkerPopup(
-                    "Destination",
+                    gettext("Destination"),
                     ride,
                     formattedDeparture
                 )
@@ -314,23 +314,23 @@ document.addEventListener(
                     </strong>
 
                     <p>
-                        Distance:
-                        ${escapeHtml(
-                            distanceKilometres
-                        )}
-                        km
+                        ${escapeHtml(interpolate(
+                            gettext("Distance: %(km)s km"),
+                            { km: distanceKilometres },
+                            true
+                        ))}
                     </p>
 
                     <p>
-                        Estimated time:
-                        ${escapeHtml(
-                            durationMinutes
-                        )}
-                        minutes
+                        ${escapeHtml(interpolate(
+                            gettext("Estimated time: %(minutes)s minutes"),
+                            { minutes: durationMinutes },
+                            true
+                        ))}
                     </p>
 
                     <p>
-                        Remaining seats:
+                        ${gettext("Remaining seats:")}
                         ${escapeHtml(
                             ride.remaining_seats
                         )}
@@ -339,7 +339,7 @@ document.addEventListener(
                     <a href="${escapeHtml(
                         ride.detail_url
                     )}">
-                        View ride
+                        ${gettext("View ride")}
                     </a>
                 `;
 
@@ -392,19 +392,17 @@ document.addEventListener(
                 fallbackLine.bindPopup(
                     `
                         <strong>
-                            Route unavailable
+                            ${gettext("Route unavailable")}
                         </strong>
 
                         <p>
-                            A direct line is shown because
-                            the road routing service could
-                            not return a route.
+                            ${gettext("A direct line is shown because the road routing service could not return a route.")}
                         </p>
 
                         <a href="${escapeHtml(
                             ride.detail_url
                         )}">
-                            View ride
+                            ${gettext("View ride")}
                         </a>
                     `
                 );

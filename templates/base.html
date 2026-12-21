@@ -1,17 +1,18 @@
-{% load static %}
+{% load static i18n %}
 
 {% url "account_login" as login_url %}
 {% url "account_signup" as signup_url %}
 {% url "account_logout" as logout_url %}
 
 <!DOCTYPE html>
-<html lang="en">
+{% get_current_language as CURRENT_LANGUAGE %}
+<html lang="{{ CURRENT_LANGUAGE }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
     <meta
         name="description"
-        content="TwoHobby is a social platform where people connect through shared hobbies, chat in real time, discover nearby users, and build meaningful connections."
+        content="{% translate 'TwoHobby is a social platform where people connect through shared hobbies, chat in real time, discover nearby users, and build meaningful connections.' %}"
     >
 
     <title>
@@ -48,6 +49,9 @@
 
     {% block extra_css %}
     {% endblock %}
+
+    {# Translations for scripts: gettext(), interpolate() #}
+    <script src="{% url 'javascript-catalog' %}"></script>
 </head>
 
 <body id="app-body">
@@ -64,8 +68,12 @@
                     id="toggle-filter-btn"
                     class="filter-btn"
                 >
-                    Filter
+                    {% translate "Filter" %}
                 </button>
+            {% endblock %}
+
+            {% block language_switcher %}
+                {% include "includes/language_switcher.html" %}
             {% endblock %}
 
             {% block theme_button %}
@@ -112,7 +120,7 @@
                 {% endif %}"
             >
                 <span>📍</span>
-                <div>Nearby</div>
+                <div>{% translate "Nearby" %}</div>
             </a>
 
             <a
@@ -123,7 +131,7 @@
                 {% endif %}"
             >
                 <span>💞</span>
-                <div>Likes</div>
+                <div>{% translate "Likes" %}</div>
             </a>
 
             <a
@@ -134,7 +142,7 @@
                 {% endif %}"
             >
                 <span>🏠</span>
-                <div>Community</div>
+                <div>{% translate "Community" %}</div>
             </a>
 
             <a
@@ -145,7 +153,7 @@
                 {% endif %}"
             >
                 <span>💬</span>
-                <div>Chats</div>
+                <div>{% translate "Chats" %}</div>
             </a>
 
             <a
@@ -167,7 +175,7 @@
                 {% endif %}"
             >
                 <span>👤</span>
-                <div>Profile</div>
+                <div>{% translate "Profile" %}</div>
             </a>
         </nav>
     {% endblock %}
@@ -203,11 +211,19 @@
                         <p id="global-call-status"></p>
 
                         <div class="call-actions">
-                            <button id="global-accept-call">
+                            <button
+                                id="global-accept-call"
+                                type="button"
+                                aria-label="{% translate 'Answer' %}"
+                            >
                                 📞
                             </button>
 
-                            <button id="global-decline-call">
+                            <button
+                                id="global-decline-call"
+                                type="button"
+                                aria-label="{% translate 'Decline' %}"
+                            >
                                 ✕
                             </button>
                         </div>

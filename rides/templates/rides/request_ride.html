@@ -1,8 +1,9 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block content %}
 <div class="container">
-    <h1>Request This Ride</h1>
+    <h1>{% translate "Request This Ride" %}</h1>
 
     <h2>
         {{ ride.start_name }}
@@ -10,9 +11,9 @@
         {{ ride.destination_name }}
     </h2>
 
-    <p>Driver: {{ ride.driver }}</p>
-    <p>Departure: {{ ride.departure_time }}</p>
-    <p>Remaining Seats: {{ ride.remaining_seats }}</p>
+    <p>{% blocktranslate trimmed with driver=ride.driver %}Driver: {{ driver }}{% endblocktranslate %}</p>
+    <p>{% blocktranslate trimmed with departure_time=ride.departure_time %}Departure: {{ departure_time }}{% endblocktranslate %}</p>
+    <p>{% blocktranslate trimmed with remaining_seats=ride.remaining_seats %}Remaining Seats: {{ remaining_seats }}{% endblocktranslate %}</p>
 
     <form method="POST">
         {% csrf_token %}
@@ -28,12 +29,12 @@
         {{ form.as_p }}
 
         <button type="submit">
-            Send Request
+            {% translate "Send Request" %}
         </button>
     </form>
 
     <a href="{% url 'rides:ride_detail' ride.pk %}">
-        Back to Ride
+        {% translate "Back to Ride" %}
     </a>
 </div>
 {% endblock %}

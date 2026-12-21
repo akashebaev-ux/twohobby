@@ -1,24 +1,24 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 
 {% block content %}
 <section class="error-page">
     <div class="error-card">
         <img
             src="{% static 'images/broken-heart.webp' %}"
-            alt="Broken heart"
+            alt="{% translate 'Broken heart' %}"
             class="error-heart"
         >
 
         <h1>404</h1>
-        <h2>Page Not Found</h2>
+        <h2>{% translate "Page Not Found" %}</h2>
 
         <p>
-            Oops! This page seems to be broken or no longer exists.
+            {% translate "Oops! This page seems to be broken or no longer exists." %}
         </p>
 
         <a href="{% url 'landing' %}" class="error-btn">
-            Go Home
+            {% translate "Go Home" %}
         </a>
     </div>
 </section>

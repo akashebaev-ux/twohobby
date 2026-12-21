@@ -1,5 +1,5 @@
 /* jshint esversion: 11 */
-/* global roomId, currentUser */
+/* global roomId, currentUser, gettext, interpolate */
 
 
 const protocol =
@@ -41,7 +41,7 @@ window.chatSocket.onmessage = function(e) {
         );
         image.loading = "lazy";
         image.className = "chat-image";
-        image.alt = "Chat image";
+        image.alt = gettext("Chat image");
         image.addEventListener("load", scrollToBottom);
 
         appendMessage(messageClass, image);
@@ -94,7 +94,7 @@ function sendMessage() {
     const image = imageInput.files[0];
 
     if (image && image.size > 2 * 1024 * 1024) {
-        alert("Image must be smaller than 2MB.");
+        alert(gettext("Image must be smaller than 2MB."));
         return;
     }
 

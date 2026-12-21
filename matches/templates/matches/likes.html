@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 {% load custom_filters %}
 {% block filter_button %}{% endblock %}
-{% block title %}Likes{% endblock %}
+{% block title %}{% translate "Likes" %}{% endblock %}
 
 {% block content %}
 
@@ -23,7 +23,7 @@
                         src="{% static 'images/default.webp' %}"
                         loading="lazy"
                         class="liked-avatar-img"
-                        alt="Default profile picture"
+                        alt="{% translate 'Default profile picture' %}"
                     >
                 {% endif %}
             </div>
@@ -31,7 +31,7 @@
     </div>
 
     <div class="likes-header">
-        <h2>Likes</h2>
+        <h2>{% translate "Likes" %}</h2>
     </div>
 
 
@@ -42,7 +42,7 @@
             {{ form.body }}
 
             <button type="submit" class="filter-btn">
-                Post
+                {% translate "Post" %}
             </button>
         </form>
 
@@ -62,7 +62,7 @@
                     <img src="{% static 'images/default.webp' %}"
                         loading="lazy"
                         class="like-post-avatar"
-                        alt="Default profile picture"
+                        alt="{% translate 'Default profile picture' %}"
                     >
                 {% endif %}
 
@@ -76,7 +76,7 @@
                     </span>
 
                     <span class="like-post-time">
-                        {{ post.created_on|timesince }} ago
+                        {% blocktranslate trimmed with created_on=post.created_on|timesince %}{{ created_on }} ago{% endblocktranslate %}
                     </span>
                 </div>
 
@@ -130,22 +130,21 @@
                                 <div class="delete-modal-content">
                                     <div class="delete-icon">🗑</div>
 
-                                    <h2>Delete this post?</h2>
+                                    <h2>{% translate "Delete this post?" %}</h2>
 
                                     <p>
-                                        This action cannot be undone.
-                                        The post will be permanently removed.
+                                        {% blocktranslate trimmed %}This action cannot be undone. The post will be permanently removed.{% endblocktranslate %}
                                     </p>
 
                                     <div class="delete-actions">
                                         <button type="button"
                                                 class="cancel-btn"
                                                 onclick="closeDeleteModal(this)">
-                                            Cancel
+                                            {% translate "Cancel" %}
                                         </button>
                                         <button type="submit"
                                                 class="confirm-btn">
-                                            Delete
+                                            {% translate "Delete" %}
                                         </button>
                                     </div>
                                 </div>
@@ -160,7 +159,7 @@
                 </div>
 
                 <div class="like-post-meta">
-                    {{ post.comments.count }} replies · {{ post.liked_by.count }} likes
+                    {% blocktranslate trimmed with count=post.comments.count count2=post.liked_by.count %}{{ count }} replies · {{ count2 }} likes{% endblocktranslate %}
                 </div>
                 
                 <div class="comments-section">
@@ -184,7 +183,7 @@
                         <input
                             type="text"
                             name="body"
-                            placeholder="Reply..."
+                            placeholder="{% translate 'Reply...' %}"
                             maxlength="300"
                             required
                             id="comment_body_post_{{ post.id }}"
@@ -192,7 +191,7 @@
 
                         <button type="submit"
                                 name="comment_submit">
-                            Reply
+                            {% translate "Reply" %}
                         </button>
                     </form>
 
@@ -202,7 +201,7 @@
 
         </div>
     {% empty %}
-        <p>No posts yet.</p>
+        <p>{% translate "No posts yet." %}</p>
     {% endfor %}
 
 </div>

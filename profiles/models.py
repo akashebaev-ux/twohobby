@@ -4,17 +4,18 @@
 from cloudinary.models import CloudinaryField
 from django.contrib.auth.models import User
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 GENDER_CHOICES = (
-    ("male", "Male"),
-    ("female", "Female"),
-    ("other", "Other"),
+    ("male", _("Male")),
+    ("female", _("Female")),
+    ("other", _("Other")),
 )
 
 LOOKING_FOR_CHOICES = (
-    ("male", "Male"),
-    ("female", "Female"),
-    ("everyone", "Everyone"),
+    ("male", _("Male")),
+    ("female", _("Female")),
+    ("everyone", _("Everyone")),
 )
 
 

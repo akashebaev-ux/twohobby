@@ -1,5 +1,5 @@
 /* jshint esversion: 11 */
-/* global L */
+/* global L, gettext, interpolate */
 
 document.addEventListener("DOMContentLoaded", () => {
     const mapElement = document.getElementById("client-ride-map");
@@ -78,15 +78,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 ${escapeHtml(ride.destination_name)}
             </strong>
             <p>
-                Departure:
+                ${gettext("Departure:")}
                 ${escapeHtml(
                     Number.isNaN(departure.getTime())
                         ? ride.departure_time
                         : departure.toLocaleString()
                 )}
             </p>
-            <p>Remaining seats: ${escapeHtml(ride.remaining_seats)}</p>
-            <a href="${escapeHtml(ride.detail_url)}">View ride</a>
+            <p>${gettext("Remaining seats:")} ${escapeHtml(ride.remaining_seats)}</p>
+            <a href="${escapeHtml(ride.detail_url)}">${gettext("View ride")}</a>
         `;
 
         L.marker(start, { icon: markerIcon("pickup") })

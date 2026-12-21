@@ -1,14 +1,15 @@
 from django.conf import settings
 from django.db import models
 from django.db.models import Sum
+from django.utils.translation import gettext_lazy as _
 
 
 TRIP_SINGLE = "single"
 TRIP_RECURRING = "recurring"
 
 TRIP_TYPE_CHOICES = [
-    (TRIP_SINGLE, "Single trip"),
-    (TRIP_RECURRING, "Recurring trip"),
+    (TRIP_SINGLE, _("Single trip")),
+    (TRIP_RECURRING, _("Recurring trip")),
 ]
 
 
@@ -19,10 +20,10 @@ class Ride(models.Model):
     STATUS_COMPLETED = "completed"
 
     STATUS_CHOICES = [
-        (STATUS_PLANNED, "Planned"),
-        (STATUS_FULL, "Full"),
-        (STATUS_CANCELLED, "Cancelled"),
-        (STATUS_COMPLETED, "Completed"),
+        (STATUS_PLANNED, _("Planned")),
+        (STATUS_FULL, _("Full")),
+        (STATUS_CANCELLED, _("Cancelled")),
+        (STATUS_COMPLETED, _("Completed")),
     ]
 
     # Exposed on the class so templates can
@@ -158,10 +159,10 @@ class RideRequest(models.Model):
     STATUS_CANCELLED = "cancelled"
 
     STATUS_CHOICES = [
-        (STATUS_PENDING, "Pending"),
-        (STATUS_ACCEPTED, "Accepted"),
-        (STATUS_REJECTED, "Rejected"),
-        (STATUS_CANCELLED, "Cancelled"),
+        (STATUS_PENDING, _("Pending")),
+        (STATUS_ACCEPTED, _("Accepted")),
+        (STATUS_REJECTED, _("Rejected")),
+        (STATUS_CANCELLED, _("Cancelled")),
     ]
 
     TRIP_SINGLE = TRIP_SINGLE

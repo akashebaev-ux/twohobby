@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 
 {% block title %}
-Ride Tracking
+{% translate "Ride Tracking" %}
 {% endblock %}
 
 {% block extra_css %}
@@ -29,7 +29,7 @@ Ride Tracking
     <section class="tracking-status-card">
 
         <div class="tracking-status-text">
-            <h1>Meet at the pick-up point</h1>
+            <h1>{% translate "Meet at the pick-up point" %}</h1>
 
             <p>
                 {{ ride_request.pickup_point }}
@@ -42,7 +42,7 @@ Ride Tracking
             {% if not estimated_minutes %}hidden{% endif %}
         >
             <strong id="tracking-eta-minutes">{{ estimated_minutes|default:"" }}</strong>
-            <span>min</span>
+            <span>{% translate "min" %}</span>
         </div>
 
     </section>
@@ -107,13 +107,11 @@ Ride Tracking
             </p>
 
             <p>
-                Seats requested:
-                {{ ride_request.seats_requested }}
+                {% blocktranslate trimmed with seats_requested=ride_request.seats_requested %}Seats requested: {{ seats_requested }}{% endblocktranslate %}
             </p>
 
             <p>
-                Agreed price:
-                {{ ride_request.offered_price }} ₸
+                {% blocktranslate trimmed with offered_price=ride_request.offered_price %}Agreed price: {{ offered_price }} ₸{% endblocktranslate %}
             </p>
 
         </div>
@@ -124,14 +122,14 @@ Ride Tracking
                 href="{% url 'start_chat' ride.driver.pk %}"
                 class="tracking-message-btn"
             >
-                Message driver
+                {% translate "Message driver" %}
             </a>
 
             <button
                 type="button"
                 class="tracking-icon-btn"
-                aria-label="Call driver"
-                title="Call driver"
+                aria-label="{% translate 'Call driver' %}"
+                title="{% translate 'Call driver' %}"
             >
                 📞
             </button>
@@ -139,8 +137,8 @@ Ride Tracking
             <button
                 type="button"
                 class="tracking-icon-btn tracking-icon-btn-dark"
-                aria-label="Ride safety"
-                title="Ride safety"
+                aria-label="{% translate 'Ride safety' %}"
+                title="{% translate 'Ride safety' %}"
             >
                 🛡️
             </button>
