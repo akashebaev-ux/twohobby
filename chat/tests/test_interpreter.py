@@ -56,6 +56,39 @@ class InterpreterTests(TransactionTestCase):
         await listener.receive_json_from()  # call_accept
         return speaker, listener, call_id
 
+    async def audio_for_worker(self, worker):
+        """The next audio the worker receives, skipping "wake" messages."""
+
+        while True:
+            message = await worker.receive_output()
+
+            if message.get("bytes") is not None:
+                return message["bytes"]
+
+            self.assertEqual(json.loads(message["text"])["type"], "wake")
+
+    async def drain_wakes(self, worker):
+        while not await worker.receive_nothing():
+            message = await worker.receive_from()
+            self.assertEqual(json.loads(message)["type"], "wake")
+
+    async def test_call_wakes_the_translator(self):
+        """The models load while the phone rings."""
+
+        worker, _ = await self.connect_worker()
+        caller = await self.connect(self.a)
+
+        await caller.send_json_to({"type": "call_invite"})
+        self.assertEqual(
+            (await caller.receive_json_from())["type"], "call_ringing"
+        )
+        self.assertEqual(
+            json.loads(await worker.receive_from()), {"type": "wake"}
+        )
+
+        await caller.disconnect()
+        await worker.disconnect()
+
     async def test_worker_needs_the_token(self):
         worker, connected = await self.connect_worker("wrong")
         self.assertFalse(connected)
@@ -88,6 +121,7 @@ class InterpreterTests(TransactionTestCase):
             self.assertEqual(status["status"], "same")
             self.assertFalse(stream["enabled"])
 
+        await self.drain_wakes(worker)
         await speaker.send_to(bytes_data=b"\x01\x00" * 50)
         self.assertTrue(await worker.receive_nothing())
 
@@ -132,7 +166,7 @@ class InterpreterTests(TransactionTestCase):
         pcm = struct.pack("<4h", 1, -1, 2, -2)
         await speaker.send_to(bytes_data=pcm)
 
-        message = await worker.receive_from()
+        message = await self.audio_for_worker(worker)
         (size,) = struct.unpack(">I", message[:4])
         header = json.loads(message[4:4 + size])
         self.assertEqual(message[4 + size:], pcm)
@@ -144,7 +178,7 @@ class InterpreterTests(TransactionTestCase):
 
         # And the other way round.
         await listener.send_to(bytes_data=pcm)
-        back = await worker.receive_from()
+        back = await self.audio_for_worker(worker)
         (size,) = struct.unpack(">I", back[:4])
         back_header = json.loads(back[4:4 + size])
         self.assertEqual(back_header["source"], "ru")
@@ -187,6 +221,7 @@ class InterpreterTests(TransactionTestCase):
             {"type": "call_end", "call_id": call_id, "reason": "hangup"}
         )
         await speaker.receive_json_from()  # call_end
+        await self.drain_wakes(worker)
 
         await speaker.send_to(bytes_data=b"\x00\x01" * 100)
         self.assertTrue(await worker.receive_nothing())

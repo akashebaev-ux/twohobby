@@ -31,8 +31,8 @@ map-tiles/
 !maps/almaty.pmtiles
 !maps/almaty-roads.json.gz
 # Speech engine (runs on the Mac)
-speech/.venv/
-speech/models/
+speech/.venv
+speech/models
 speech/test-audio/
 speech/models-download.log
 speech/worker.env

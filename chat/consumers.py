@@ -185,6 +185,7 @@ class ChatConsumer(AsyncWebsocketConsumer):
             "call_id": self.call_id,
             "ring_seconds": calls.RING_SECONDS,
         })
+        await self.wake_translator()
 
         await self.channel_layer.group_send(
             f"user_{result['receiver_id']}",
@@ -457,6 +458,8 @@ class ChatConsumer(AsyncWebsocketConsumer):
         if state == "on":
             # This person's speech, translated for the other person.
             self.stream_to = {self.other_id: self.other_language}
+            if self.translate_state != "on":
+                await self.wake_translator()
         else:
             self.stream_to = {}
 
@@ -476,6 +479,17 @@ class ChatConsumer(AsyncWebsocketConsumer):
             "call_id": self.call_id,
             "enabled": bool(self.stream_to),
         })
+
+    async def wake_translator(self):
+        """
+        Our translator loads its models only for calls: start now, while
+        the phone rings, so they are ready for the first words.
+        """
+
+        if interpreter.worker_online():
+            await self.channel_layer.group_send(
+                interpreter.WORKERS_GROUP, {"type": "interpreter.wake"}
+            )
 
     async def forward_speech(self, pcm):
         """Pass this person's microphone audio to the translator."""
@@ -758,6 +772,9 @@ class InterpreterConsumer(AsyncWebsocketConsumer):
             return
 
         await self.channel_layer.group_send(f"chat_{room}", event)
+
+    async def interpreter_wake(self, event):
+        await self.send(text_data=json.dumps({"type": "wake"}))
 
     async def interpreter_audio(self, event):
         """Audio to translate: a JSON header, then the raw samples."""

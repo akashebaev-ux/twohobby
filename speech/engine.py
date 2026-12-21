@@ -53,7 +53,12 @@ class SpeechEngine:
     def __init__(self, models_dir=MODELS_DIR):
         self.models_dir = models_dir
         self.whisper_path = os.path.join(models_dir, "whisper-large-v3-turbo")
-        self.madlad_path = os.path.join(models_dir, "madlad400-3b-mt")
+        # A copy already stored in bfloat16 loads twice as fast
+        # (see speech/README.md); the original is used if it is missing.
+        madlad = os.path.join(models_dir, "madlad400-3b-mt")
+        self.madlad_path = (
+            madlad + "-bf16" if os.path.isdir(madlad + "-bf16") else madlad
+        )
         self._voices = {}
         self._translator = None
         self._lock = threading.Lock()

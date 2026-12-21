@@ -8,20 +8,30 @@ Settings come from speech/worker.env (not in git):
     TWOHOBBY_INTERPRETER_URL=wss://<site>/ws/interpreter/
     TWOHOBBY_INTERPRETER_TOKEN=<the same value as INTERPRETER_TOKEN on Heroku>
 
-During a call, the site sends the microphone audio of a person whose
-listener has turned translation on. This program cuts it into phrases
+During a call between people who chose different languages, the site
+sends each person's microphone audio. This program cuts it into phrases
 (a pause ends a phrase), then for each phrase: speech -> text ->
 translation -> speech, and sends the result back. Nothing is saved.
+
+The models (about 8 GB of memory) are not kept loaded. When someone
+presses Call, the site sends "wake" and the models load in a separate
+process while the phone rings (about 15 seconds). Speech that arrives
+before they are ready waits and is translated as soon as they are.
+A few quiet minutes after the call, the process ends and the memory is
+freed. speech/install_translator.sh starts this program at login.
 """
 
 import asyncio
 import base64
+import concurrent.futures
 import io
 import json
 import logging
+import multiprocessing
 import os
 import struct
 import sys
+import threading
 import time
 import wave
 
@@ -30,7 +40,8 @@ import websockets
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from engine import SAMPLE_RATE, SpeechEngine, resample  # noqa: E402
+# Only light helpers here: the models load in the engine process.
+from engine import SAMPLE_RATE, resample  # noqa: E402
 
 log = logging.getLogger("translator")
 
@@ -46,9 +57,11 @@ MIN_SPEECH_SECONDS = 0.4
 # and never quieter than MIN_SPEECH_LEVEL (samples from -1 to 1).
 SPEECH_OVER_NOISE = 3.0
 MIN_SPEECH_LEVEL = 0.01
-# A phrase that waited longer than this is dropped, so that a delay
-# never builds up.
+# A phrase that waited longer than this (counted from when the models
+# were ready) is dropped, so that a delay never builds up.
 MAX_WAIT_SECONDS = 8.0
+# The models are unloaded after this long without a call.
+IDLE_UNLOAD_SECONDS = 180
 # Translated speech is sent at this rate (smaller than the voice's own).
 OUTPUT_RATE = 16000
 PING_SECONDS = 20
@@ -96,6 +109,77 @@ def to_wav_base64(samples, rate):
         out.writeframes(pcm.tobytes())
 
     return base64.b64encode(buffer.getvalue()).decode("ascii")
+
+
+# The engine process
+
+_engine = None
+
+WARM_UP_SAMPLES = {
+    "en": "Hello, how are you today? Let's meet tomorrow.",
+    "ru": "Здравствуйте, как у вас дела? Давайте встретимся завтра.",
+    "kk": "Сәлеметсіз бе, қалыңыз қалай? Ертең кездесейік.",
+    "sv": "Hej, hur mår du i dag? Vi ses i morgon.",
+}
+
+
+def exit_with_parent(parent):
+    """End the engine process (and free its memory) if we are stopped."""
+
+    while os.getppid() == parent:
+        time.sleep(2)
+
+    os._exit(0)
+
+
+def load_engine(parent):
+    """
+    Load the models and run every step once on real speech, so the
+    first phrase of a call is as fast as the rest.
+    """
+
+    global _engine
+
+    threading.Thread(
+        target=exit_with_parent, args=(parent,), daemon=True
+    ).start()
+
+    started = time.monotonic()
+    timings = {}
+
+    from engine import SpeechEngine
+
+    _engine = SpeechEngine()
+    _engine.translate("Hello.", "ru", source="en")
+    timings["translation"] = time.monotonic() - started
+    _engine.transcribe(np.zeros(SAMPLE_RATE, dtype=np.float32), "en")
+    timings["speech"] = time.monotonic() - started - timings["translation"]
+
+    # One real phrase through speech recognition, and one sentence into
+    # each language, is enough for full speed.
+    speech, rate = _engine.speak(WARM_UP_SAMPLES["en"], "en")
+    _engine.transcribe(
+        resample(speech.astype(np.float32) / 32768.0, rate, SAMPLE_RATE),
+        "en",
+    )
+
+    for language, text in WARM_UP_SAMPLES.items():
+        _engine.speak(text, language)
+        _engine.translate(
+            WARM_UP_SAMPLES["en"] if language != "en"
+            else WARM_UP_SAMPLES["ru"],
+            language,
+        )
+
+    timings["warm up"] = (
+        time.monotonic() - started
+        - timings["translation"] - timings["speech"]
+    )
+    return timings
+
+
+def interpret(audio, source, target):
+    return _engine.interpret(audio, source, target)
 
 
 class Stream:
@@ -159,40 +243,75 @@ class Translator:
     def __init__(self, url, token):
         self.url = url
         self.token = token
-        self.engine = SpeechEngine()
         self.streams = {}
         self.jobs = asyncio.Queue()
+        # The engine process, while the models are loaded.
+        self.pool = None
+        self.ready = None
+        self.ready_at = 0.0
+        self.busy = False
+        self.last_call = 0.0
 
-    def warm_up(self):
-        """
-        Run every step once on real speech, so the first phrase of the
-        first call is as fast as the rest.
-        """
+    def wake(self):
+        """Start loading the models, unless they are loaded already."""
 
-        log.info("Loading models (first start takes a minute)…")
-        samples = {
-            "en": "Hello, how are you today? Let's meet tomorrow.",
-            "ru": "Здравствуйте, как у вас дела? Давайте встретимся завтра.",
-            "kk": "Сәлеметсіз бе, қалыңыз қалай? Ертең кездесейік.",
-            "sv": "Hej, hur mår du i dag? Vi ses i morgon.",
-        }
+        self.last_call = time.monotonic()
 
-        for language, text in samples.items():
-            speech, rate = self.engine.speak(text, language)
-            audio = resample(
-                speech.astype(np.float32) / 32768.0, rate, SAMPLE_RATE
+        if self.pool is not None:
+            return
+
+        log.info("A call: loading the models…")
+        self.pool = concurrent.futures.ProcessPoolExecutor(
+            max_workers=1,
+            mp_context=multiprocessing.get_context("spawn"),
+        )
+        started = time.monotonic()
+        loop = asyncio.get_running_loop()
+        self.ready = loop.run_in_executor(self.pool, load_engine, os.getpid())
+
+        def loaded(future):
+            if future.cancelled() or future.exception():
+                log.error("Could not load the models: %s", future.exception())
+                return
+
+            self.ready_at = time.monotonic()
+            log.info(
+                "Models ready in %.0fs (%s)",
+                self.ready_at - started,
+                ", ".join(
+                    "%s %.0fs" % item for item in future.result().items()
+                ),
             )
-            self.engine.transcribe(audio, language)
 
-            for target in samples:
-                if target != language:
-                    self.engine.translate(text, target, source=language)
+        self.ready.add_done_callback(loaded)
 
-        log.info("Models ready")
+    async def sleep_when_idle(self):
+        """Free the memory a few minutes after the last call."""
+
+        while True:
+            await asyncio.sleep(15)
+
+            idle = time.monotonic() - self.last_call
+
+            if (
+                self.pool is not None
+                and not self.busy
+                and self.jobs.empty()
+                and not self.streams
+                and idle > IDLE_UNLOAD_SECONDS
+            ):
+                self.unload("no call for %ds" % idle)
+
+    def unload(self, reason):
+        pool, self.pool, self.ready = self.pool, None, None
+
+        if pool is not None:
+            log.info("Unloading the models (%s)", reason)
+            pool.shutdown(wait=False, cancel_futures=True)
 
     async def run(self):
-        await asyncio.to_thread(self.warm_up)
         delay = 2
+        asyncio.get_running_loop().create_task(self.sleep_when_idle())
 
         while True:
             try:
@@ -227,8 +346,21 @@ class Translator:
 
     async def receive(self, socket):
         async for message in socket:
-            if not isinstance(message, bytes) or len(message) < 4:
+            if isinstance(message, str):
+                try:
+                    kind = json.loads(message).get("type")
+                except (ValueError, AttributeError):
+                    continue
+
+                if kind == "wake":
+                    self.wake()
                 continue
+
+            if len(message) < 4:
+                continue
+
+            # Audio means a call, even if its "wake" was missed.
+            self.wake()
 
             (size,) = struct.unpack(">I", message[:4])
             header = json.loads(message[4:4 + size])
@@ -268,7 +400,17 @@ class Translator:
         while True:
             header, audio, queued = await self.jobs.get()
 
-            waited = time.monotonic() - queued
+            self.wake()
+            ready = self.ready
+
+            try:
+                # Speech from the first seconds waits for the models.
+                await ready
+            except Exception:  # noqa: BLE001 - logged in wake()
+                self.unload("loading failed")
+                continue
+
+            waited = time.monotonic() - max(queued, self.ready_at)
 
             if waited > MAX_WAIT_SECONDS:
                 log.info("Dropped a phrase that waited %.1fs", waited)
@@ -276,16 +418,25 @@ class Translator:
 
             started = time.perf_counter()
 
+            self.busy = True
+
             try:
-                result = await asyncio.to_thread(
-                    self.engine.interpret,
+                result = await asyncio.get_running_loop().run_in_executor(
+                    self.pool,
+                    interpret,
                     audio,
                     header.get("source"),
                     header["target"],
                 )
+            except concurrent.futures.process.BrokenProcessPool:
+                log.error("The engine process stopped; it will restart")
+                self.unload("engine stopped")
+                continue
             except Exception:  # noqa: BLE001 - one bad phrase must not stop us
                 log.exception("Could not translate a phrase")
                 continue
+            finally:
+                self.busy = False
 
             if not result or not result["translation"]:
                 continue

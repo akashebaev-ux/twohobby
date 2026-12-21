@@ -11,8 +11,10 @@ from chat.models import CallLog, ChatRoom
 from config.asgi import application
 
 
-def answered_call(caller, receiver, seconds, limit=300, ended=True):
-    now = timezone.now()
+def answered_call(
+    caller, receiver, seconds, limit=300, ended=True, now=None
+):
+    now = now or timezone.now()
     answered = now - timedelta(seconds=seconds)
     return CallLog.objects.create(
         caller=caller,
@@ -39,9 +41,13 @@ class CallAllowanceTests(TestCase):
         self.assertEqual(calls.remaining_seconds(self.b), 150)
 
     def test_call_never_counts_beyond_its_limit(self):
-        answered_call(self.a, self.b, 1000, limit=120, ended=False)
+        # Midday, so the call started today whenever the test runs.
+        noon = timezone.localtime().replace(hour=12, minute=0)
+        answered_call(
+            self.a, self.b, 1000, limit=120, ended=False, now=noon
+        )
 
-        self.assertEqual(calls.used_seconds(self.a), 120)
+        self.assertEqual(calls.used_seconds(self.a, now=noon), 120)
 
     def test_unanswered_calls_are_free(self):
         CallLog.objects.create(caller=self.a, receiver=self.b)

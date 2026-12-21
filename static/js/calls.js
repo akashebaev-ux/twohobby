@@ -263,6 +263,7 @@ roomId, currentUser, gettext, interpolate */
         remoteAudio.srcObject = stream;
         remoteAudio.muted = false;
         remoteAudio.volume = 1;
+        startEchoSuppressor();
 
         const playing = remoteAudio.play();
 
@@ -329,6 +330,7 @@ roomId, currentUser, gettext, interpolate */
                 call.state = "connected";
                 setStatus(gettext("Connected"));
                 announceLanguage();
+                startEchoSuppressor();
                 break;
             case "disconnected":
                 setStatus(gettext("Reconnecting…"));
@@ -367,7 +369,139 @@ roomId, currentUser, gettext, interpolate */
         }
     }
 
+    // Echo suppressor. The browser's echo cancelling removes our own
+    // speaker from our microphone, but not sound from other devices in
+    // the room, and on many phones it is weak. So while the other
+    // person is talking (and we are not clearly talking over them),
+    // our microphone is sent much quieter: their voice can't come back
+    // to them as an echo or build up into a whistle. Like a phone
+    // call, talking over them still gets through.
+    const ECHO = {
+        quietGain: 0.12,     // about -18 dB while they talk
+        theyTalk: 0.008,     // their voice level that counts as talking
+        holdMs: 300,         // keep quiet this long after they stop
+        overThem: 0.7,       // we talk over them: this loud next to them...
+        weTalk: 0.04,        // ...and at least this loud
+        everyMs: 40,
+    };
+    let suppressor = null;
+
+    function levelOf(analyser, buffer) {
+        analyser.getFloatTimeDomainData(buffer);
+        let sum = 0;
+
+        for (let i = 0; i < buffer.length; i += 1) {
+            sum += buffer[i] * buffer[i];
+        }
+
+        return Math.sqrt(sum / buffer.length);
+    }
+
+    function startEchoSuppressor() {
+        const context = audioCtx;
+        const theirs = remoteAudio.srcObject;
+
+        if (suppressor || !peer || !localStream || !theirs || !context
+            || context.state !== "running"
+            || !theirs.getAudioTracks().length) {
+            return;
+        }
+
+        const sender = peer.getSenders().find(function (item) {
+            return item.track && item.track.kind === "audio";
+        });
+
+        if (!sender || !sender.replaceTrack
+            || !context.createMediaStreamDestination) {
+            return;
+        }
+
+        const mine = context.createMediaStreamSource(localStream);
+        const them = context.createMediaStreamSource(theirs);
+        const gain = context.createGain();
+        const out = context.createMediaStreamDestination();
+        const myMeter = context.createAnalyser();
+        const theirMeter = context.createAnalyser();
+        const buffer = new Float32Array(512);
+
+        myMeter.fftSize = 512;
+        theirMeter.fftSize = 512;
+        mine.connect(gain);
+        gain.connect(out);
+        mine.connect(myMeter);
+        them.connect(theirMeter);
+
+        const state = {
+            sender: sender,
+            original: sender.track,
+            track: out.stream.getAudioTracks()[0],
+            nodes: [mine, them, gain, out, myMeter, theirMeter],
+            timer: null,
+            lastHeard: 0,
+        };
+        suppressor = state;
+
+        state.timer = window.setInterval(function () {
+            // While translating, their voice is muted: nothing to echo.
+            const their = remoteAudio.muted ? 0 : levelOf(theirMeter, buffer);
+            const my = levelOf(myMeter, buffer);
+            const now = performance.now();
+
+            if (their > ECHO.theyTalk) {
+                state.lastHeard = now;
+            }
+
+            const theyTalk = now - state.lastHeard < ECHO.holdMs;
+            const weTalkOver = my > ECHO.weTalk && my > their * ECHO.overThem;
+            const target = theyTalk && !weTalkOver ? ECHO.quietGain : 1;
+
+            // Quiet down fast, come back a little slower.
+            gain.gain.setTargetAtTime(
+                target, context.currentTime, target < 1 ? 0.01 : 0.06
+            );
+        }, ECHO.everyMs);
+
+        sender.replaceTrack(state.track).catch(function () {
+            stopEchoSuppressor();
+        });
+    }
+
+    function stopEchoSuppressor() {
+        const state = suppressor;
+
+        if (!state) {
+            return;
+        }
+
+        suppressor = null;
+        window.clearInterval(state.timer);
+
+        // Back to the plain microphone, so the call is never silent.
+        if (peer && state.original
+            && state.original.readyState === "live") {
+            state.sender.replaceTrack(state.original).catch(function () {
+                // The call is ending.
+            });
+        }
+
+        state.nodes.forEach(function (node) {
+            node.disconnect();
+        });
+        state.track.stop();
+    }
+
+    function onAudioStateChange() {
+        if (audioCtx.state === "running") {
+            startEchoSuppressor();
+        } else {
+            // A suspended context sends silence: use the plain microphone.
+            stopEchoSuppressor();
+        }
+    }
+
     function closePeer() {
+        stopEchoSuppressor();
+
         if (peer) {
             peer.ontrack = null;
             peer.onicecandidate = null;
@@ -545,6 +679,7 @@ roomId, currentUser, gettext, interpolate */
 
         if (!audioCtx) {
             audioCtx = new Context();
+            audioCtx.onstatechange = onAudioStateChange;
         }
 
         if (audioCtx.state === "suspended") {
