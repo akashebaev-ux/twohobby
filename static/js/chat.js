@@ -17,7 +17,7 @@ window.chatSocket.onopen = function() {
         sessionStorage.removeItem("acceptIncomingCall");
 
         if (window.TwoHobbyCalls) {
-            window.TwoHobbyCalls.accept(callId);
+            window.TwoHobbyCalls.answerAfterOpening(callId);
         }
     }
 };

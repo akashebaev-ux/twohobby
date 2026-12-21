@@ -132,7 +132,17 @@ roomId, currentUser, gettext, interpolate */
     // Microphone and connection
 
     async function getMicrophone() {
-        if (!localStream) {
+        if (localStream) {
+            return localStream;
+        }
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            const error = new Error("getUserMedia unavailable");
+            error.name = "Unsupported";
+            throw error;
+        }
+
+        try {
             localStream = await navigator.mediaDevices.getUserMedia({
                 audio: {
                     echoCancellation: true,
@@ -141,9 +151,80 @@ roomId, currentUser, gettext, interpolate */
                 },
                 video: false,
             });
+        } catch (error) {
+            // A refusal is final; anything else may be the audio
+            // options, so try once more with the plainest request.
+            if (error.name === "NotAllowedError"
+                || error.name === "SecurityError") {
+                throw error;
+            }
+
+            localStream = await navigator.mediaDevices.getUserMedia({
+                audio: true,
+            });
         }
 
         return localStream;
+    }
+
+    // What to tell the person when the microphone can't be used.
+    function microphoneHelp(error) {
+        const name = error && error.name;
+        const agent = navigator.userAgent;
+        const iphone = /iPhone|iPad|iPod/.test(agent);
+        const browser = /CriOS/.test(agent) ? "Chrome" : "Safari";
+
+        if (name === "Unsupported") {
+            return gettext(
+                "This browser can't use the microphone. Open TwoHobby "
+                + "in Safari or Chrome."
+            );
+        }
+
+        if (name === "NotAllowedError" || name === "SecurityError") {
+            if (iphone) {
+                return interpolate(
+                    gettext(
+                        "The microphone is blocked. On your iPhone open "
+                        + "Settings → %(browser)s → turn on Microphone. "
+                        + "Then reload this page and allow the "
+                        + "microphone when asked."
+                    ),
+                    { browser },
+                    true
+                );
+            }
+
+            return gettext(
+                "The microphone is blocked for this site. Allow it in "
+                + "the browser's site settings (the icon next to the "
+                + "address), then reload the page."
+            );
+        }
+
+        if (name === "NotFoundError" || name === "OverconstrainedError") {
+            return gettext("No microphone was found on this device.");
+        }
+
+        if (name === "NotReadableError" || name === "AbortError") {
+            return gettext(
+                "Another app is using the microphone (for example a "
+                + "phone or WhatsApp call). Close it and try again."
+            );
+        }
+
+        return gettext("Couldn't start the microphone. Please try again.");
+    }
+
+    // Keep a microphone problem on screen until the person closes it.
+    function showMicrophoneProblem(error) {
+        send({
+            type: "mic_error",
+            detail: String((error && error.name) || error).slice(0, 60),
+        });
+        cleanup(microphoneHelp(error));
+        window.clearTimeout(hideTimer);
+        callPanel.classList.remove("hidden");
     }
 
     // Phones (iPhones above all) only play sound after a tap on this
@@ -336,7 +417,7 @@ roomId, currentUser, gettext, interpolate */
             // the user's permission on phones.
             await getMicrophone();
         } catch (error) {
-            cleanup(gettext("Allow microphone access to make calls."));
+            showMicrophoneProblem(error);
             return;
         }
 
@@ -370,7 +451,7 @@ roomId, currentUser, gettext, interpolate */
                 call_id: call.id,
                 reason: "no_microphone",
             });
-            cleanup(gettext("Allow microphone access to answer calls."));
+            showMicrophoneProblem(error);
             return;
         }
 
@@ -523,9 +604,32 @@ roomId, currentUser, gettext, interpolate */
         }
     });
 
+    // Answered from the popup on another page. On phones the
+    // microphone and the sound need a tap on this page, so show the
+    // call with its Answer button instead of answering straight away.
+    function answerAfterOpening(callId) {
+        const touchScreen = window.matchMedia
+            && window.matchMedia("(pointer: coarse)").matches;
+
+        if (!touchScreen) {
+            accept(callId);
+            return;
+        }
+
+        if (call) {
+            return;
+        }
+
+        call = { id: Number(callId), role: "callee", state: "incoming" };
+        showPanel();
+        updateButtons();
+        setStatus(gettext("Tap the green button to answer"));
+    }
+
     window.TwoHobbyCalls = {
         roomId: String(roomId),
         handleMessage,
         accept,
+        answerAfterOpening,
     };
 }());

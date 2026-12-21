@@ -98,6 +98,18 @@ class ChatConsumer(AsyncWebsocketConsumer):
             await self.answer_call(data.get("call_id"))
             return
 
+        if kind == "mic_error":
+            call_log.info(
+                "microphone failed for user %s in room %s: %s (%s)",
+                self.scope["user"].id,
+                self.room_id,
+                str(data.get("detail", ""))[:60],
+                dict(self.scope.get("headers", [])).get(
+                    b"user-agent", b""
+                ).decode("latin-1")[:160],
+            )
+            return
+
         if kind == "call_end":
             await self.finish_call(
                 data.get("call_id"),
