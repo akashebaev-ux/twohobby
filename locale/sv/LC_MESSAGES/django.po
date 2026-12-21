@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TwoHobby\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 05:48+0000\n"
+"POT-Creation-Date: 2026-12-21 12:53+0000\n"
 "PO-Revision-Date: 2026-12-21 12:00+0500\n"
 "Last-Translator: TwoHobby\n"
 "Language-Team: sv\n"
@@ -65,6 +65,9 @@ msgstr "✅ Avblockera"
 msgid "🚫 Block"
 msgstr "🚫 Blockera"
 
+msgid "Report"
+msgstr "Anmäl"
+
 msgid "Ready to call"
 msgstr "Redo att ringa"
 
@@ -89,17 +92,133 @@ msgstr "Skriv ett meddelande..."
 msgid "Send"
 msgstr "Skicka"
 
+msgid "I am 18 years old or older"
+msgstr "Jag är 18 år eller äldre"
+
+msgid "You must be at least 18 to use TwoHobby."
+msgstr "Du måste vara minst 18 år för att använda TwoHobby."
+
+#, python-brace-format
+msgid "I have read and agree to the {terms} and the {rules}."
+msgstr "Jag har läst och godkänner {terms} och {rules}."
+
+msgid "Terms of Service"
+msgstr "användarvillkoren"
+
+msgid "Community Rules"
+msgstr "gemenskapsreglerna"
+
+msgid "Please agree to the Terms of Service."
+msgstr "Godkänn användarvillkoren."
+
+#, python-brace-format
+msgid ""
+"I have read the {policy} and agree to TwoHobby processing my personal data "
+"as it describes, including storing it with the providers outside Kazakhstan "
+"listed there."
+msgstr ""
+"Jag har läst {policy} och samtycker till att TwoHobby behandlar mina "
+"personuppgifter enligt den, inklusive lagring hos de leverantörer utanför "
+"Kazakstan som anges där."
+
+msgid "Privacy Policy"
+msgstr "integritetspolicyn"
+
+msgid "Please agree to the processing of your personal data."
+msgstr "Samtyck till behandlingen av dina personuppgifter."
+
+msgid "Updated terms"
+msgstr "Uppdaterade villkor"
+
+msgid "Our terms"
+msgstr "Våra villkor"
+
+msgid ""
+"Before you continue, please read and accept the TwoHobby Terms of Service "
+"and Privacy Policy."
+msgstr ""
+"Innan du fortsätter, läs och godkänn TwoHobbys användarvillkor och "
+"integritetspolicy."
+
+msgid "Continue"
+msgstr "Fortsätt"
+
+msgid "Log out"
+msgstr "Logga ut"
+
+msgid "Delete account"
+msgstr "Radera konto"
+
+msgid "Terms and Privacy"
+msgstr "Villkor och integritet"
+
+msgid ""
+"Draft preview, visible only to staff. Set LEGAL_PUBLISHED=1 when the company"
+" details are filled in."
+msgstr ""
+"Utkast, syns bara för administratörer. Sätt LEGAL_PUBLISHED=1 när "
+"företagsuppgifterna är ifyllda."
+
+msgid "to be added"
+msgstr "läggs till"
+
 msgid "Share something with liked people..."
 msgstr "Dela något med dem du gillar..."
 
 msgid "Reply..."
 msgstr "Svara..."
 
+msgid "Also block this person"
+msgstr "Blockera även den här personen"
+
+msgid "What happened?"
+msgstr "Vad hände?"
+
+msgid "Details (optional)"
+msgstr "Detaljer (valfritt)"
+
+msgid ""
+"Tell us what happened. We may read the conversation you report from to check"
+" it."
+msgstr ""
+"Berätta vad som hände. Vi kan läsa konversationen du anmäler från för att "
+"kontrollera det."
+
 msgid "Like"
 msgstr "Gilla"
 
 msgid "Pass"
 msgstr "Hoppa över"
+
+msgid "Harassment or threats"
+msgstr "Trakasserier eller hot"
+
+msgid "Scam, fraud or spam"
+msgstr "Bedrägeri eller spam"
+
+msgid "Fake profile or impersonation"
+msgstr "Falsk profil eller utger sig för att vara någon annan"
+
+msgid "Inappropriate photos or messages"
+msgstr "Olämpliga foton eller meddelanden"
+
+msgid "Under 18"
+msgstr "Under 18 år"
+
+msgid "Unsafe behaviour on a ride"
+msgstr "Farligt beteende under en resa"
+
+msgid "Something else"
+msgstr "Något annat"
+
+msgid "Open"
+msgstr "Öppen"
+
+msgid "Action taken"
+msgstr "Åtgärd vidtagen"
+
+msgid "No action needed"
+msgstr "Ingen åtgärd behövs"
 
 msgid "Likes"
 msgstr "Gillningar"
@@ -129,6 +248,32 @@ msgstr "Svara"
 
 msgid "No posts yet."
 msgstr "Inga inlägg än."
+
+#, python-format
+msgid "Report %(name)s"
+msgstr "Anmäl %(name)s"
+
+msgid ""
+"Reports are confidential: the person is not told who reported them. We "
+"review every report and may warn, suspend or remove accounts that break our "
+"rules."
+msgstr ""
+"Anmälningar är konfidentiella: personen får inte veta vem som anmälde hen. "
+"Vi går igenom varje anmälan och kan varna, stänga av eller ta bort konton "
+"som bryter mot reglerna."
+
+msgid "If you are in danger right now, call 112."
+msgstr "Om du är i fara just nu, ring 112."
+
+msgid "Send report"
+msgstr "Skicka anmälan"
+
+msgid ""
+"Thank you. We have received your report and blocked this person for you."
+msgstr "Tack. Vi har tagit emot din anmälan och blockerat personen åt dig."
+
+msgid "Thank you. We have received your report."
+msgstr "Tack. Vi har tagit emot din anmälan."
 
 msgid "Display name"
 msgstr "Visningsnamn"
@@ -228,9 +373,6 @@ msgstr "Logga ut"
 msgid "Browse Profiles"
 msgstr "Bläddra bland profiler"
 
-msgid "Delete account"
-msgstr "Radera konto"
-
 msgid "Profile Detail"
 msgstr "Profil"
 
@@ -246,6 +388,12 @@ msgstr "I närheten"
 #, python-format
 msgid "%(distance)s km away"
 msgstr "%(distance)s km bort"
+
+#, python-format
+msgid "%(drivers)s driver"
+msgid_plural "%(drivers)s drivers"
+msgstr[0] "%(drivers)s förare"
+msgstr[1] "%(drivers)s förare"
 
 msgid "Your account has been permanently deleted."
 msgstr "Ditt konto har raderats permanent."
@@ -460,12 +608,6 @@ msgstr "Hitta förare"
 
 msgid "Available drivers"
 msgstr "Tillgängliga förare"
-
-#, python-format
-msgid "%(drivers)s driver"
-msgid_plural "%(drivers)s drivers"
-msgstr[0] "%(drivers)s förare"
-msgstr[1] "%(drivers)s förare"
 
 msgid "Find your route"
 msgstr "Hitta din rutt"
@@ -1324,9 +1466,6 @@ msgstr "Registrera dig"
 msgid "Log Out"
 msgstr "Logga ut"
 
-msgid "Log out"
-msgstr "Logga ut"
-
 msgid "Are you sure you want to log out?"
 msgstr "Är du säker på att du vill logga ut?"
 
@@ -1581,9 +1720,6 @@ msgstr ""
 msgid "Enter the code displayed on your device."
 msgstr ""
 
-msgid "Continue"
-msgstr ""
-
 msgid "Confirm Device"
 msgstr ""
 
@@ -1622,11 +1758,39 @@ msgstr ""
 msgid "Stay Signed In"
 msgstr ""
 
+msgid "Cookies"
+msgstr "Cookies"
+
+msgid ""
+"TwoHobby only uses cookies that keep you signed in, protect your account and"
+" remember your language. No advertising or tracking."
+msgstr ""
+"TwoHobby använder bara cookies som håller dig inloggad, skyddar ditt konto "
+"och kommer ihåg ditt språk. Ingen reklam eller spårning."
+
+msgid "Learn more"
+msgstr "Läs mer"
+
+msgid "OK"
+msgstr "OK"
+
 msgid "Language"
 msgstr "Språk"
 
 msgid "Change"
 msgstr "Byt"
+
+msgid "Legal"
+msgstr "Juridisk information"
+
+msgid "Terms"
+msgstr "Villkor"
+
+msgid "Privacy"
+msgstr "Integritet"
+
+msgid "Contact us"
+msgstr "Kontakta oss"
 
 msgid "Meet people nearby who share your interests"
 msgstr "Träffa personer i närheten som delar dina intressen"

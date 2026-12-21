@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block filter_button %}{% endblock %}
+{% block bottom_nav %}{% endblock %}
+{% block title %}{% translate "Updated terms" %}{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-card">
+
+        <h1>{% translate "Our terms" %}</h1>
+
+        <p>
+            {% blocktranslate trimmed %}
+                Before you continue, please read and accept the TwoHobby Terms of Service and Privacy Policy.
+            {% endblocktranslate %}
+        </p>
+
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
+
+            {% include "legal/consent_fields.html" with fields=form %}
+
+            <button type="submit" class="filter-btn auth-btn">
+                {% translate "Continue" %}
+            </button>
+        </form>
+
+        <form method="post" action="{% url 'account_logout' %}" class="legal-decline">
+            {% csrf_token %}
+            <button type="submit" class="link-btn">{% translate "Log out" %}</button>
+            ·
+            <a href="{% url 'delete_profile_confirm' %}">{% translate "Delete account" %}</a>
+        </form>
+
+    </div>
+</div>
+{% endblock %}

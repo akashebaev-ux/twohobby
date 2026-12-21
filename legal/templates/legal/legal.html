@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block filter_button %}{% endblock %}
+{% block title %}{% translate "Terms and Privacy" %}{% endblock %}
+
+{% block content %}
+<article class="legal-page">
+
+    {% if is_draft %}
+        <p class="legal-draft">
+            {% blocktranslate trimmed %}
+                Draft preview, visible only to staff. Set LEGAL_PUBLISHED=1 when the company details are filled in.
+            {% endblocktranslate %}
+        </p>
+    {% endif %}
+
+    {% include text_template %}
+
+</article>
+{% endblock %}

@@ -101,6 +101,8 @@
         {% endif %}
     {% endif %}
 
+    {% include "includes/cookie_notice.html" %}
+
     <!-- Main Content -->
     {% block page_wrapper %}
         <main class="content">
@@ -198,6 +200,11 @@
 
 <script
     src="{% static 'js/messages.js' %}"
+    defer
+></script>
+
+<script
+    src="{% static 'js/cookie-notice.js' %}"
     defer
 ></script>
 

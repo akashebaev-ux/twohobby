@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TwoHobby\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 05:48+0000\n"
+"POT-Creation-Date: 2026-12-21 12:53+0000\n"
 "PO-Revision-Date: 2026-12-21 12:00+0500\n"
 "Last-Translator: TwoHobby\n"
 "Language-Team: ru\n"
@@ -65,6 +65,9 @@ msgstr "✅ Разблокировать"
 msgid "🚫 Block"
 msgstr "🚫 Заблокировать"
 
+msgid "Report"
+msgstr "Пожаловаться"
+
 msgid "Ready to call"
 msgstr "Готов к звонку"
 
@@ -89,17 +92,133 @@ msgstr "Введите сообщение..."
 msgid "Send"
 msgstr "Отправить"
 
+msgid "I am 18 years old or older"
+msgstr "Мне 18 лет или больше"
+
+msgid "You must be at least 18 to use TwoHobby."
+msgstr "Пользоваться TwoHobby можно только с 18 лет."
+
+#, python-brace-format
+msgid "I have read and agree to the {terms} and the {rules}."
+msgstr "Я прочитал(а) и принимаю {terms} и {rules}."
+
+msgid "Terms of Service"
+msgstr "Пользовательское соглашение"
+
+msgid "Community Rules"
+msgstr "Правила сообщества"
+
+msgid "Please agree to the Terms of Service."
+msgstr "Примите Пользовательское соглашение."
+
+#, python-brace-format
+msgid ""
+"I have read the {policy} and agree to TwoHobby processing my personal data "
+"as it describes, including storing it with the providers outside Kazakhstan "
+"listed there."
+msgstr ""
+"Я прочитал(а) {policy} и даю согласие на сбор и обработку моих персональных "
+"данных TwoHobby, как в ней описано, в том числе на их хранение у указанных "
+"там поставщиков за пределами Казахстана."
+
+msgid "Privacy Policy"
+msgstr "Политику конфиденциальности"
+
+msgid "Please agree to the processing of your personal data."
+msgstr "Дайте согласие на обработку персональных данных."
+
+msgid "Updated terms"
+msgstr "Обновлённые условия"
+
+msgid "Our terms"
+msgstr "Наши условия"
+
+msgid ""
+"Before you continue, please read and accept the TwoHobby Terms of Service "
+"and Privacy Policy."
+msgstr ""
+"Прежде чем продолжить, прочитайте и примите Пользовательское соглашение и "
+"Политику конфиденциальности TwoHobby."
+
+msgid "Continue"
+msgstr "Продолжить"
+
+msgid "Log out"
+msgstr "Выйти"
+
+msgid "Delete account"
+msgstr "Удалить аккаунт"
+
+msgid "Terms and Privacy"
+msgstr "Условия и конфиденциальность"
+
+msgid ""
+"Draft preview, visible only to staff. Set LEGAL_PUBLISHED=1 when the company"
+" details are filled in."
+msgstr ""
+"Черновик, виден только администраторам. Установите LEGAL_PUBLISHED=1, когда "
+"данные компании будут заполнены."
+
+msgid "to be added"
+msgstr "будет добавлено"
+
 msgid "Share something with liked people..."
 msgstr "Поделитесь чем-нибудь с теми, кто вам понравился..."
 
 msgid "Reply..."
 msgstr "Ответить..."
 
+msgid "Also block this person"
+msgstr "Также заблокировать этого человека"
+
+msgid "What happened?"
+msgstr "Что случилось?"
+
+msgid "Details (optional)"
+msgstr "Подробности (необязательно)"
+
+msgid ""
+"Tell us what happened. We may read the conversation you report from to check"
+" it."
+msgstr ""
+"Расскажите, что произошло. Мы можем прочитать переписку, из которой вы "
+"жалуетесь, чтобы проверить жалобу."
+
 msgid "Like"
 msgstr "Нравится"
 
 msgid "Pass"
 msgstr "Пропустить"
+
+msgid "Harassment or threats"
+msgstr "Преследование или угрозы"
+
+msgid "Scam, fraud or spam"
+msgstr "Мошенничество или спам"
+
+msgid "Fake profile or impersonation"
+msgstr "Фейковый профиль или выдаёт себя за другого"
+
+msgid "Inappropriate photos or messages"
+msgstr "Неприемлемые фото или сообщения"
+
+msgid "Under 18"
+msgstr "Младше 18 лет"
+
+msgid "Unsafe behaviour on a ride"
+msgstr "Опасное поведение в поездке"
+
+msgid "Something else"
+msgstr "Другое"
+
+msgid "Open"
+msgstr "Открыта"
+
+msgid "Action taken"
+msgstr "Меры приняты"
+
+msgid "No action needed"
+msgstr "Меры не нужны"
 
 msgid "Likes"
 msgstr "Симпатии"
@@ -129,6 +248,33 @@ msgstr "Ответить"
 
 msgid "No posts yet."
 msgstr "Публикаций пока нет."
+
+#, python-format
+msgid "Report %(name)s"
+msgstr "Пожаловаться на %(name)s"
+
+msgid ""
+"Reports are confidential: the person is not told who reported them. We "
+"review every report and may warn, suspend or remove accounts that break our "
+"rules."
+msgstr ""
+"Жалобы конфиденциальны: человеку не сообщают, кто на него пожаловался. Мы "
+"рассматриваем каждую жалобу и можем предупредить, приостановить или удалить "
+"аккаунт, нарушающий правила."
+
+msgid "If you are in danger right now, call 112."
+msgstr "Если вам угрожает опасность прямо сейчас, звоните 112."
+
+msgid "Send report"
+msgstr "Отправить жалобу"
+
+msgid ""
+"Thank you. We have received your report and blocked this person for you."
+msgstr ""
+"Спасибо. Мы получили вашу жалобу и заблокировали этого человека для вас."
+
+msgid "Thank you. We have received your report."
+msgstr "Спасибо. Мы получили вашу жалобу."
 
 msgid "Display name"
 msgstr "Отображаемое имя"
@@ -228,9 +374,6 @@ msgstr "Выйти"
 msgid "Browse Profiles"
 msgstr "Смотреть профили"
 
-msgid "Delete account"
-msgstr "Удалить аккаунт"
-
 msgid "Profile Detail"
 msgstr "Профиль"
 
@@ -246,6 +389,14 @@ msgstr "Рядом"
 #, python-format
 msgid "%(distance)s km away"
 msgstr "%(distance)s км от вас"
+
+#, python-format
+msgid "%(drivers)s driver"
+msgid_plural "%(drivers)s drivers"
+msgstr[0] "%(drivers)s водитель"
+msgstr[1] "%(drivers)s водителя"
+msgstr[2] "%(drivers)s водителей"
+msgstr[3] "%(drivers)s водителя"
 
 msgid "Your account has been permanently deleted."
 msgstr "Ваш аккаунт удалён навсегда."
@@ -459,14 +610,6 @@ msgstr "Найти водителей"
 
 msgid "Available drivers"
 msgstr "Доступные водители"
-
-#, python-format
-msgid "%(drivers)s driver"
-msgid_plural "%(drivers)s drivers"
-msgstr[0] "%(drivers)s водитель"
-msgstr[1] "%(drivers)s водителя"
-msgstr[2] "%(drivers)s водителей"
-msgstr[3] "%(drivers)s водителя"
 
 msgid "Find your route"
 msgstr "Найдите свой маршрут"
@@ -1333,9 +1476,6 @@ msgstr "Зарегистрироваться"
 msgid "Log Out"
 msgstr "Выйти"
 
-msgid "Log out"
-msgstr "Выйти"
-
 msgid "Are you sure you want to log out?"
 msgstr "Вы уверены, что хотите выйти?"
 
@@ -1590,9 +1730,6 @@ msgstr ""
 msgid "Enter the code displayed on your device."
 msgstr ""
 
-msgid "Continue"
-msgstr ""
-
 msgid "Confirm Device"
 msgstr ""
 
@@ -1631,11 +1768,39 @@ msgstr ""
 msgid "Stay Signed In"
 msgstr ""
 
+msgid "Cookies"
+msgstr "Файлы cookie"
+
+msgid ""
+"TwoHobby only uses cookies that keep you signed in, protect your account and"
+" remember your language. No advertising or tracking."
+msgstr ""
+"TwoHobby использует только cookie, которые сохраняют вход, защищают аккаунт "
+"и запоминают язык. Никакой рекламы и слежки."
+
+msgid "Learn more"
+msgstr "Подробнее"
+
+msgid "OK"
+msgstr "Понятно"
+
 msgid "Language"
 msgstr "Язык"
 
 msgid "Change"
 msgstr "Сменить"
+
+msgid "Legal"
+msgstr "Правовая информация"
+
+msgid "Terms"
+msgstr "Условия"
+
+msgid "Privacy"
+msgstr "Конфиденциальность"
+
+msgid "Contact us"
+msgstr "Связаться с нами"
 
 msgid "Meet people nearby who share your interests"
 msgstr "Знакомьтесь с людьми рядом, у которых те же интересы"

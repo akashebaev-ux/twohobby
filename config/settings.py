@@ -60,6 +60,7 @@ INSTALLED_APPS = [
     "allauth.socialaccount",
     'profiles.apps.ProfilesConfig',
     'rides',
+    'legal',
 ]
 
 
@@ -83,6 +84,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     "allauth.account.middleware.AccountMiddleware",
+    "legal.middleware.ConsentMiddleware",
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -98,6 +100,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'rides.basemap.ride_map',
+                'legal.context_processors.legal',
             ],
         },
     },
@@ -151,6 +154,8 @@ AUTH_PASSWORD_VALIDATORS = [
 
 ACCOUNT_EMAIL_VERIFICATION = "none"
 ACCOUNT_LOGIN_ON_SIGNUP = True
+# Age, terms and privacy checkboxes on the sign-up form.
+ACCOUNT_SIGNUP_FORM_CLASS = "legal.forms.SignupConsentForm"
 
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 
@@ -306,3 +311,25 @@ WEBRTC_ICE_SERVERS = json.loads(
         '[{"urls": "stun:stun.l.google.com:19302"}]',
     )
 )
+
+
+# Terms, privacy policy and the operator's details shown in them.
+# The legal page and the terms checkboxes stay hidden until
+# LEGAL_PUBLISHED=1; staff can preview the page at /legal/ before that.
+# Raise LEGAL_VERSION whenever the text changes in a way users must
+# accept again: everyone is then asked once more on their next visit.
+LEGAL_PUBLISHED = os.environ.get("LEGAL_PUBLISHED") == "1"
+LEGAL_VERSION = os.environ.get("LEGAL_VERSION", "1")
+LEGAL = {
+    "effective_date": os.environ.get("LEGAL_EFFECTIVE_DATE", ""),
+    "operator": os.environ.get("LEGAL_OPERATOR", ""),
+    "bin": os.environ.get("LEGAL_BIN", ""),
+    "address": os.environ.get("LEGAL_ADDRESS", ""),
+    "support_email": os.environ.get("LEGAL_SUPPORT_EMAIL", ""),
+    "privacy_email": os.environ.get("LEGAL_PRIVACY_EMAIL", ""),
+    "complaints_email": os.environ.get("LEGAL_COMPLAINTS_EMAIL", ""),
+    "copyright_email": os.environ.get("LEGAL_COPYRIGHT_EMAIL", ""),
+}
+
+# Where new reports are emailed (the sending Gmail address by default).
+REPORTS_EMAIL = os.environ.get("REPORTS_EMAIL", EMAIL_HOST_USER or "")

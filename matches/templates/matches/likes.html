@@ -156,6 +156,14 @@
                     class="post-action-btn">
                         ➤
                     </a>
+                    {% if post.author != request.user %}
+                        <a href="{% url 'report_user' post.author.id %}?post={{ post.id }}"
+                        class="post-action-btn"
+                        title="{% translate 'Report' %}"
+                        aria-label="{% translate 'Report' %}">
+                            ⚠️
+                        </a>
+                    {% endif %}
                 </div>
 
                 <div class="like-post-meta">

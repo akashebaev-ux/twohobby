@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TwoHobby\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 05:48+0000\n"
+"POT-Creation-Date: 2026-12-21 12:53+0000\n"
 "PO-Revision-Date: 2026-12-21 12:00+0500\n"
 "Last-Translator: TwoHobby\n"
 "Language-Team: kk\n"
@@ -65,6 +65,9 @@ msgstr "✅ Бұғаттан шығару"
 msgid "🚫 Block"
 msgstr "🚫 Бұғаттау"
 
+msgid "Report"
+msgstr "Шағым жіберу"
+
 msgid "Ready to call"
 msgstr "Қоңырауға дайын"
 
@@ -89,17 +92,133 @@ msgstr "Хабарлама жазыңыз..."
 msgid "Send"
 msgstr "Жіберу"
 
+msgid "I am 18 years old or older"
+msgstr "Маған 18 жас немесе одан көп"
+
+msgid "You must be at least 18 to use TwoHobby."
+msgstr "TwoHobby-ді тек 18 жастан бастап пайдалануға болады."
+
+#, python-brace-format
+msgid "I have read and agree to the {terms} and the {rules}."
+msgstr "Мен {terms} және {rules} оқып шықтым және қабылдаймын."
+
+msgid "Terms of Service"
+msgstr "Пайдаланушы келісімін"
+
+msgid "Community Rules"
+msgstr "Қауымдастық ережелерін"
+
+msgid "Please agree to the Terms of Service."
+msgstr "Пайдаланушы келісімін қабылдаңыз."
+
+#, python-brace-format
+msgid ""
+"I have read the {policy} and agree to TwoHobby processing my personal data "
+"as it describes, including storing it with the providers outside Kazakhstan "
+"listed there."
+msgstr ""
+"Мен {policy} оқып шықтым және TwoHobby-дің менің дербес деректерімді онда "
+"сипатталғандай жинауына және өңдеуіне, соның ішінде оларды сонда көрсетілген"
+" Қазақстаннан тыс жеткізушілерде сақтауына келісім беремін."
+
+msgid "Privacy Policy"
+msgstr "Құпиялылық саясатын"
+
+msgid "Please agree to the processing of your personal data."
+msgstr "Дербес деректерді өңдеуге келісім беріңіз."
+
+msgid "Updated terms"
+msgstr "Жаңартылған шарттар"
+
+msgid "Our terms"
+msgstr "Біздің шарттар"
+
+msgid ""
+"Before you continue, please read and accept the TwoHobby Terms of Service "
+"and Privacy Policy."
+msgstr ""
+"Жалғастырмас бұрын TwoHobby Пайдаланушы келісімін және Құпиялылық саясатын "
+"оқып, қабылдаңыз."
+
+msgid "Continue"
+msgstr "Жалғастыру"
+
+msgid "Log out"
+msgstr "Шығу"
+
+msgid "Delete account"
+msgstr "Аккаунтты жою"
+
+msgid "Terms and Privacy"
+msgstr "Шарттар және құпиялылық"
+
+msgid ""
+"Draft preview, visible only to staff. Set LEGAL_PUBLISHED=1 when the company"
+" details are filled in."
+msgstr ""
+"Жоба нұсқасы, тек әкімшілерге көрінеді. Компания деректері толтырылғанда "
+"LEGAL_PUBLISHED=1 орнатыңыз."
+
+msgid "to be added"
+msgstr "кейін қосылады"
+
 msgid "Share something with liked people..."
 msgstr "Ұнаған адамдармен бір нәрсемен бөлісіңіз..."
 
 msgid "Reply..."
 msgstr "Жауап жазу..."
 
+msgid "Also block this person"
+msgstr "Бұл адамды бұғаттау да"
+
+msgid "What happened?"
+msgstr "Не болды?"
+
+msgid "Details (optional)"
+msgstr "Толығырақ (міндетті емес)"
+
+msgid ""
+"Tell us what happened. We may read the conversation you report from to check"
+" it."
+msgstr ""
+"Не болғанын айтыңыз. Шағымды тексеру үшін ол жіберілген хат алмасуды оқуымыз"
+" мүмкін."
+
 msgid "Like"
 msgstr "Ұнайды"
 
 msgid "Pass"
 msgstr "Өткізу"
+
+msgid "Harassment or threats"
+msgstr "Қудалау немесе қорқыту"
+
+msgid "Scam, fraud or spam"
+msgstr "Алаяқтық немесе спам"
+
+msgid "Fake profile or impersonation"
+msgstr "Жалған профиль немесе басқа адам болып көріну"
+
+msgid "Inappropriate photos or messages"
+msgstr "Орынсыз фото немесе хабарламалар"
+
+msgid "Under 18"
+msgstr "18 жасқа толмаған"
+
+msgid "Unsafe behaviour on a ride"
+msgstr "Сапардағы қауіпті мінез-құлық"
+
+msgid "Something else"
+msgstr "Басқа"
+
+msgid "Open"
+msgstr "Ашық"
+
+msgid "Action taken"
+msgstr "Шара қолданылды"
+
+msgid "No action needed"
+msgstr "Шара қажет емес"
 
 msgid "Likes"
 msgstr "Ұнатулар"
@@ -129,6 +248,32 @@ msgstr "Жауап беру"
 
 msgid "No posts yet."
 msgstr "Әзірге жазба жоқ."
+
+#, python-format
+msgid "Report %(name)s"
+msgstr "%(name)s туралы шағым"
+
+msgid ""
+"Reports are confidential: the person is not told who reported them. We "
+"review every report and may warn, suspend or remove accounts that break our "
+"rules."
+msgstr ""
+"Шағымдар құпия: адамға оған кім шағымданғаны айтылмайды. Әр шағымды қарап, "
+"ережені бұзған аккаунтқа ескерту беруіміз, оны тоқтата тұруымыз немесе "
+"жоюымыз мүмкін."
+
+msgid "If you are in danger right now, call 112."
+msgstr "Қазір қауіп төніп тұрса, 112 нөміріне қоңырау шалыңыз."
+
+msgid "Send report"
+msgstr "Шағымды жіберу"
+
+msgid ""
+"Thank you. We have received your report and blocked this person for you."
+msgstr "Рақмет. Шағымыңызды алдық және бұл адамды сіз үшін бұғаттадық."
+
+msgid "Thank you. We have received your report."
+msgstr "Рақмет. Шағымыңызды алдық."
 
 msgid "Display name"
 msgstr "Көрсетілетін аты"
@@ -229,9 +374,6 @@ msgstr "Шығу"
 msgid "Browse Profiles"
 msgstr "Профильдерді қарау"
 
-msgid "Delete account"
-msgstr "Аккаунтты жою"
-
 msgid "Profile Detail"
 msgstr "Профиль"
 
@@ -247,6 +389,12 @@ msgstr "Жақын маңда"
 #, python-format
 msgid "%(distance)s km away"
 msgstr "%(distance)s км қашықтықта"
+
+#, python-format
+msgid "%(drivers)s driver"
+msgid_plural "%(drivers)s drivers"
+msgstr[0] "%(drivers)s жүргізуші"
+msgstr[1] "%(drivers)s жүргізуші"
 
 msgid "Your account has been permanently deleted."
 msgstr "Аккаунтыңыз біржола жойылды."
@@ -461,12 +609,6 @@ msgstr "Жүргізушілерді табу"
 
 msgid "Available drivers"
 msgstr "Қолжетімді жүргізушілер"
-
-#, python-format
-msgid "%(drivers)s driver"
-msgid_plural "%(drivers)s drivers"
-msgstr[0] "%(drivers)s жүргізуші"
-msgstr[1] "%(drivers)s жүргізуші"
 
 msgid "Find your route"
 msgstr "Маршрутыңызды табыңыз"
@@ -1373,9 +1515,6 @@ msgstr "Тіркелу"
 msgid "Log Out"
 msgstr "Шығу"
 
-msgid "Log out"
-msgstr "Шығу"
-
 msgid "Are you sure you want to log out?"
 msgstr "Шыққыңыз келетініне сенімдісіз бе?"
 
@@ -1643,9 +1782,6 @@ msgstr ""
 msgid "Enter the code displayed on your device."
 msgstr ""
 
-msgid "Continue"
-msgstr ""
-
 msgid "Confirm Device"
 msgstr ""
 
@@ -1684,11 +1820,39 @@ msgstr ""
 msgid "Stay Signed In"
 msgstr ""
 
+msgid "Cookies"
+msgstr "Cookie файлдары"
+
+msgid ""
+"TwoHobby only uses cookies that keep you signed in, protect your account and"
+" remember your language. No advertising or tracking."
+msgstr ""
+"TwoHobby тек аккаунтқа кіруді сақтайтын, аккаунтты қорғайтын және тілді есте"
+" сақтайтын cookie файлдарын пайдаланады. Жарнама да, бақылау да жоқ."
+
+msgid "Learn more"
+msgstr "Толығырақ"
+
+msgid "OK"
+msgstr "Түсінікті"
+
 msgid "Language"
 msgstr "Тіл"
 
 msgid "Change"
 msgstr "Өзгерту"
+
+msgid "Legal"
+msgstr "Құқықтық ақпарат"
+
+msgid "Terms"
+msgstr "Шарттар"
+
+msgid "Privacy"
+msgstr "Құпиялылық"
+
+msgid "Contact us"
+msgstr "Бізбен байланыс"
 
 msgid "Meet people nearby who share your interests"
 msgstr "Қызығушылықтарыңыз ортақ жақын маңдағы адамдармен танысыңыз"

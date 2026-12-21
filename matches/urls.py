@@ -33,6 +33,11 @@ urlpatterns = [
         name="block_user"
     ),
     path(
+        "report/<int:user_id>/",
+        views.report_user,
+        name="report_user"
+    ),
+    path(
         "unblock/<int:user_id>/",
         views.unblock_user,
         name="unblock_user"

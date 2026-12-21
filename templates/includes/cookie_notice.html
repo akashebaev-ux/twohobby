@@ -1,0 +1,15 @@
+{% load i18n %}
+<div id="cookie-notice" class="cookie-notice" role="region"
+    aria-label="{% translate 'Cookies' %}" hidden>
+    <p>
+        {% blocktranslate trimmed %}
+            TwoHobby only uses cookies that keep you signed in, protect your account and remember your language. No advertising or tracking.
+        {% endblocktranslate %}
+        {% if LEGAL_PUBLISHED %}
+            <a href="{% url 'legal' %}#cookies">{% translate "Learn more" %}</a>
+        {% endif %}
+    </p>
+    <button type="button" id="cookie-notice-ok" class="cookie-notice-btn">
+        {% translate "OK" %}
+    </button>
+</div>

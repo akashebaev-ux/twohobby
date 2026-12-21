@@ -55,6 +55,13 @@
             {% translate "Back to Nearby" %}
 
         </a>
+
+        {% if profile.user != request.user %}
+            <a href="{% url 'report_user' profile.user.id %}"
+                class="report-link">
+                {% translate "Report" %}
+            </a>
+        {% endif %}
     </div>
 
 </div>

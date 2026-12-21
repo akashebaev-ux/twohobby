@@ -1,13 +1,22 @@
 """Views for swiping, likes, posts, comments, sharing, and blocking."""
 
+import logging
+
+from django.conf import settings
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
+from django.core.mail import send_mail
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.utils.translation import gettext as _
 
 from chat.models import ChatMessage, ChatRoom
 
-from .forms import LikeCommentForm, LikePostForm
-from .models import BlockedUser, LikePost, Swipe
+from .forms import LikeCommentForm, LikePostForm, ReportForm
+from .models import BlockedUser, LikePost, Report, Swipe
+
+logger = logging.getLogger(__name__)
 
 
 @login_required
@@ -236,3 +245,114 @@ def unblock_user(request, user_id):
     ).delete()
 
     return redirect("room", room_id=request.GET.get("room"))
+
+
+def _report_context(request, reported):
+    """
+    The chat room or post a report was made from, if it really involves
+    both users; anything else in the query string is ignored.
+    """
+
+    room = None
+    post = None
+
+    room_id = request.GET.get("room") or request.POST.get("room")
+    post_id = request.GET.get("post") or request.POST.get("post")
+
+    if room_id and str(room_id).isdigit():
+        room = ChatRoom.objects.filter(
+            id=room_id, users=request.user
+        ).filter(users=reported).first()
+
+    if post_id and str(post_id).isdigit():
+        post = LikePost.objects.filter(
+            id=post_id, author=reported
+        ).first()
+
+    return room, post
+
+
+def _notify_staff(request, report):
+    """Email the team about a new report (best effort)."""
+
+    recipient = settings.REPORTS_EMAIL
+
+    if not recipient:
+        return
+
+    link = request.build_absolute_uri(
+        reverse("admin:matches_report_change", args=[report.id])
+    )
+
+    try:
+        send_mail(
+            f"TwoHobby report: {report.reported_username} "
+            f"({report.reason})",
+            f"{report.details or '(no details)'}\n\nReview: {link}",
+            None,
+            [recipient],
+            fail_silently=False,
+        )
+    except Exception:  # noqa: BLE001 - the report is saved regardless
+        logger.exception("Could not email report %s", report.id)
+
+
+@login_required
+def report_user(request, user_id):
+    """
+    Report another user, optionally from a chat (``?room=``) or a
+    community post (``?post=``), and optionally block them too.
+    """
+
+    reported = get_object_or_404(User, id=user_id)
+
+    if reported == request.user:
+        return redirect("profile_list")
+
+    room, post = _report_context(request, reported)
+
+    if request.method == "POST":
+        form = ReportForm(request.POST)
+
+        if form.is_valid():
+            report = form.save(commit=False)
+            report.reporter = request.user
+            report.reported_user = reported
+            report.reported_username = reported.username
+            report.room = room
+            report.post = post
+            report.save()
+
+            Report.purge_old()
+            _notify_staff(request, report)
+
+            if form.cleaned_data["also_block"]:
+                BlockedUser.objects.get_or_create(
+                    blocker=request.user,
+                    blocked=reported,
+                )
+                messages.success(request, _(
+                    "Thank you. We have received your report and "
+                    "blocked this person for you."
+                ))
+            else:
+                messages.success(request, _(
+                    "Thank you. We have received your report."
+                ))
+
+            if room:
+                return redirect("chat_list")
+
+            if post:
+                return redirect("likes")
+
+            return redirect("profile_list")
+    else:
+        form = ReportForm()
+
+    return render(request, "matches/report.html", {
+        "form": form,
+        "reported": reported,
+        "room": room,
+        "post": post,
+    })

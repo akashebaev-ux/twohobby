@@ -39,6 +39,12 @@
                         {% translate "🚫 Block" %}
                     </a>
                 {% endif %}
+                <a href="{% url 'report_user' other_user.id %}?room={{ room.id }}"
+                class="chat-block-btn chat-report-btn"
+                title="{% translate 'Report' %}"
+                aria-label="{% translate 'Report' %}">
+                    ⚠️
+                </a>
 
             {% endif %}
         </div>

@@ -27,7 +27,7 @@
                 {% csrf_token %}
 
                 {% for field in form %}
-
+                    {% if field.widget_type != "checkbox" %}
                     <div class="form-group">
 
                         {{ field.label_tag }}
@@ -45,7 +45,22 @@
                         {% endfor %}
 
                     </div>
+                    {% endif %}
+                {% endfor %}
 
+                {# Age, terms and privacy checkboxes go last. #}
+                {% for field in form %}
+                    {% if field.widget_type == "checkbox" %}
+                    <div class="form-group">
+                        <label class="consent-check">
+                            {{ field }}
+                            <span>{{ field.label }}</span>
+                        </label>
+                        {% for error in field.errors %}
+                            <p class="form-error">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
                 {% endfor %}
 
                 {{ redirect_field }}

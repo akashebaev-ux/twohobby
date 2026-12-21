@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block filter_button %}{% endblock %}
+{% block title %}{% translate "Report" %}{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-card report-card">
+
+        <h1>
+            {% blocktranslate trimmed with name=reported.profile.display_name|default:reported.username %}
+                Report {{ name }}
+            {% endblocktranslate %}
+        </h1>
+
+        <p>
+            {% blocktranslate trimmed %}
+                Reports are confidential: the person is not told who reported them.
+                We review every report and may warn, suspend or remove accounts that break our rules.
+            {% endblocktranslate %}
+        </p>
+
+        <form method="post" class="auth-form report-form">
+            {% csrf_token %}
+
+            {% if room %}<input type="hidden" name="room" value="{{ room.id }}">{% endif %}
+            {% if post %}<input type="hidden" name="post" value="{{ post.id }}">{% endif %}
+
+            <fieldset class="form-group report-reasons">
+                <legend>{{ form.reason.label }}</legend>
+                {% for choice in form.reason %}
+                    <label class="report-reason">
+                        {{ choice.tag }}
+                        <span>{{ choice.choice_label }}</span>
+                    </label>
+                {% endfor %}
+                {% for error in form.reason.errors %}
+                    <p class="form-error">{{ error }}</p>
+                {% endfor %}
+            </fieldset>
+
+            <div class="form-group">
+                {{ form.details.label_tag }}
+                {{ form.details }}
+                {% for error in form.details.errors %}
+                    <p class="form-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <label class="consent-check">
+                {{ form.also_block }}
+                <span>{{ form.also_block.label }}</span>
+            </label>
+
+            <p class="report-emergency">
+                {% blocktranslate trimmed %}
+                    If you are in danger right now, call 112.
+                {% endblocktranslate %}
+            </p>
+
+            <button type="submit" class="filter-btn auth-btn">
+                {% translate "Send report" %}
+            </button>
+        </form>
+
+    </div>
+</div>
+{% endblock %}

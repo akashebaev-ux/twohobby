@@ -1,0 +1,12 @@
+{% load i18n %}
+{% if LEGAL_PUBLISHED %}
+<nav class="legal-links" aria-label="{% translate 'Legal' %}">
+    <a href="{% url 'legal' %}#terms">{% translate "Terms" %}</a>
+    ·
+    <a href="{% url 'legal' %}#privacy">{% translate "Privacy" %}</a>
+    {% if SUPPORT_EMAIL %}
+        ·
+        <a href="mailto:{{ SUPPORT_EMAIL }}">{% translate "Contact us" %}</a>
+    {% endif %}
+</nav>
+{% endif %}

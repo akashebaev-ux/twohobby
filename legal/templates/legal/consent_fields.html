@@ -1,0 +1,11 @@
+{% for field in fields %}
+    <div class="form-group">
+        <label class="consent-check">
+            {{ field }}
+            <span>{{ field.label }}</span>
+        </label>
+        {% for error in field.errors %}
+            <p class="form-error">{{ error }}</p>
+        {% endfor %}
+    </div>
+{% endfor %}

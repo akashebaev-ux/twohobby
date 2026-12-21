@@ -15,6 +15,7 @@ from django.utils.translation import gettext as _
 
 from matches.models import BlockedUser, Swipe
 
+from .cleanup import collect_user_photos, delete_photos
 from .forms import ProfileForm
 from .models import Profile
 
@@ -311,9 +312,11 @@ def delete_profile(request):
     """
 
     user = request.user
+    photos = collect_user_photos(user)
 
     logout(request)
     user.delete()
+    delete_photos(photos)
 
     messages.success(
         request,
