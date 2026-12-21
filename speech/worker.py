@@ -37,13 +37,18 @@ log = logging.getLogger("translator")
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # A phrase ends after this much quiet...
-PAUSE_SECONDS = 0.7
+PAUSE_SECONDS = 0.5
 # ...or when it gets this long.
-MAX_PHRASE_SECONDS = 12.0
+MAX_PHRASE_SECONDS = 8.0
 # Shorter sounds (a cough, a click) are ignored.
-MIN_SPEECH_SECONDS = 0.5
-# Loudness that counts as speech (samples from -1 to 1).
-SPEECH_LEVEL = 0.01
+MIN_SPEECH_SECONDS = 0.4
+# Speech is this many times louder than the room's background noise,
+# and never quieter than MIN_SPEECH_LEVEL (samples from -1 to 1).
+SPEECH_OVER_NOISE = 3.0
+MIN_SPEECH_LEVEL = 0.01
+# A phrase that waited longer than this is dropped, so that a delay
+# never builds up.
+MAX_WAIT_SECONDS = 8.0
 # Translated speech is sent at this rate (smaller than the voice's own).
 OUTPUT_RATE = 16000
 PING_SECONDS = 20
@@ -103,6 +108,8 @@ class Stream:
         self.speech_samples = 0
         self.last_audio = time.monotonic()
         self.last_speech = 0.0
+        # Background noise level, learnt from the quieter moments.
+        self.noise = MIN_SPEECH_LEVEL / SPEECH_OVER_NOISE
 
     def add(self, audio):
         level = float(np.sqrt(np.mean(audio ** 2))) if len(audio) else 0.0
@@ -112,9 +119,15 @@ class Stream:
         self.samples += len(audio)
         self.last_audio = now
 
-        if level >= SPEECH_LEVEL:
+        threshold = max(MIN_SPEECH_LEVEL, self.noise * SPEECH_OVER_NOISE)
+
+        if level >= threshold:
             self.speech_samples += len(audio)
             self.last_speech = now
+            # Creep up slowly, in case the "speech" is a steady noise.
+            self.noise += (level - self.noise) * 0.02
+        else:
+            self.noise += (level - self.noise) * 0.2
 
     def phrase_ready(self, now):
         if not self.speech_samples:
@@ -151,15 +164,29 @@ class Translator:
         self.jobs = asyncio.Queue()
 
     def warm_up(self):
-        """Load every model now, so the first phrase is not slow."""
+        """
+        Run every step once on real speech, so the first phrase of the
+        first call is as fast as the rest.
+        """
 
         log.info("Loading models (first start takes a minute)…")
-        silence = np.zeros(SAMPLE_RATE, dtype=np.float32)
-        self.engine.transcribe(silence, "en")
-        self.engine.translate("Hello.", "ru", source="en")
+        samples = {
+            "en": "Hello, how are you today? Let's meet tomorrow.",
+            "ru": "Здравствуйте, как у вас дела? Давайте встретимся завтра.",
+            "kk": "Сәлеметсіз бе, қалыңыз қалай? Ертең кездесейік.",
+            "sv": "Hej, hur mår du i dag? Vi ses i morgon.",
+        }
 
-        for language in ("en", "ru", "kk", "sv"):
-            self.engine.speak("OK", language)
+        for language, text in samples.items():
+            speech, rate = self.engine.speak(text, language)
+            audio = resample(
+                speech.astype(np.float32) / 32768.0, rate, SAMPLE_RATE
+            )
+            self.engine.transcribe(audio, language)
+
+            for target in samples:
+                if target != language:
+                    self.engine.translate(text, target, source=language)
 
         log.info("Models ready")
 
@@ -229,7 +256,9 @@ class Translator:
                     audio, speech = stream.take()
 
                     if speech >= MIN_SPEECH_SECONDS:
-                        await self.jobs.put((dict(stream.header), audio))
+                        await self.jobs.put(
+                            (dict(stream.header), audio, time.monotonic())
+                        )
 
                 # Forget streams of calls that have stopped sending.
                 if now - stream.last_audio > 120:
@@ -237,7 +266,14 @@ class Translator:
 
     async def translate(self, socket):
         while True:
-            header, audio = await self.jobs.get()
+            header, audio, queued = await self.jobs.get()
+
+            waited = time.monotonic() - queued
+
+            if waited > MAX_WAIT_SECONDS:
+                log.info("Dropped a phrase that waited %.1fs", waited)
+                continue
+
             started = time.perf_counter()
 
             try:
@@ -254,8 +290,6 @@ class Translator:
             if not result or not result["translation"]:
                 continue
 
-            same_language = result["language"] == header["target"]
-
             await socket.send(json.dumps({
                 "type": "result",
                 "room": header["room"],
@@ -266,17 +300,23 @@ class Translator:
                 "translation": result["translation"],
                 "language": result["language"],
                 "target": header["target"],
-                # Already in the listener's language: subtitles only.
-                "audio": "" if same_language else to_wav_base64(
+                # The listener hears only this, never the original voice.
+                "audio": to_wav_base64(
                     result["audio"], result["sample_rate"]
                 ),
             }))
 
+            timings = result["timings"]
             log.info(
-                "%s→%s in %.1fs: %r → %r",
+                "%s→%s in %.1fs (hear %.1f, translate %.1f, voice %.1f, "
+                "waited %.1f): %r → %r",
                 result["language"],
                 header["target"],
                 time.perf_counter() - started,
+                timings["stt"],
+                timings["translate"],
+                timings["tts"],
+                waited,
                 result["text"][:60],
                 result["translation"][:60],
             )

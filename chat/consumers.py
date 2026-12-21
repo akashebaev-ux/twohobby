@@ -52,11 +52,15 @@ class ChatConsumer(AsyncWebsocketConsumer):
         self.room_group_name = f"chat_{self.room_id}"
         # The call this browser tab placed or answered, if any.
         self.call_id = None
-        # Live translation: the language this person chose (a hint for
-        # recognising their speech), and the people who want to hear
-        # this person translated: {user id: language}.
+        # Live translation. Each person's language is the one they
+        # chose on the site; when the two differ, each hears the other
+        # translated. stream_to: {listener id: language} this person's
+        # speech is translated for.
         self.my_language = None
+        self.other_language = None
+        self.other_id = None
         self.stream_to = {}
+        self.translate_state = None
 
         user = self.scope["user"]
 
@@ -101,8 +105,8 @@ class ChatConsumer(AsyncWebsocketConsumer):
         data = json.loads(text_data)
         kind = data.get("type")
 
-        if kind == "translate":
-            await self.set_translation(data)
+        if kind == "call_language":
+            await self.announce_language(data)
             return
 
         if kind == "call_invite":
@@ -227,7 +231,7 @@ class ChatConsumer(AsyncWebsocketConsumer):
 
         if call_id and call_id == self.call_id:
             self.call_id = None
-            self.stream_to = {}
+            self.reset_translation()
 
         if not ended:
             return
@@ -375,49 +379,102 @@ class ChatConsumer(AsyncWebsocketConsumer):
 
     # Live translation
 
-    async def set_translation(self, data):
+    def reset_translation(self):
+        self.other_language = None
+        self.other_id = None
+        self.stream_to = {}
+        self.translate_state = None
+
+    async def announce_language(self, data):
         """
-        This person turns translation on (hearing the other person in
-        ``language``) or off. The other person's page is asked to start
-        or stop sending its microphone audio.
+        Sent by the page when the call connects: this person's language
+        (the one chosen on the site). The other side learns it too.
         """
 
-        call_id = data.get("call_id")
-
-        if not self.call_id or call_id != self.call_id:
-            return
-
-        enabled = bool(data.get("enabled"))
         language = interpreter.language_or_none(data.get("language"))
 
-        if enabled and not language:
+        if not self.call_id or data.get("call_id") != self.call_id:
             return
 
-        if language:
-            self.my_language = language
-
-        if enabled and not interpreter.worker_online():
-            await self.send_json({
-                "type": "translate_status",
-                "call_id": call_id,
-                "status": "offline",
-            })
+        if not language:
             return
+
+        self.my_language = language
 
         await self.channel_layer.group_send(
             self.room_group_name,
             {
-                "type": "translate_request",
-                "call_id": call_id,
-                "listener": self.scope["user"].id,
-                "language": language if enabled else None,
+                "type": "call_language",
+                "call_id": self.call_id,
+                "user": self.scope["user"].id,
+                "language": language,
             },
         )
+        await self.update_translation()
 
+    async def call_language(self, event):
+        """The other person's language for this call."""
+
+        if (
+            event["call_id"] != self.call_id
+            or event["user"] == self.scope["user"].id
+        ):
+            return
+
+        first_time = self.other_language is None
+        self.other_id = event["user"]
+        self.other_language = event["language"]
+        await self.update_translation()
+
+        # Make sure they know ours too (they may have connected later).
+        if first_time and self.my_language:
+            await self.channel_layer.group_send(
+                self.room_group_name,
+                {
+                    "type": "call_language",
+                    "call_id": self.call_id,
+                    "user": self.scope["user"].id,
+                    "language": self.my_language,
+                },
+            )
+
+    async def update_translation(self):
+        """
+        Once both languages are known: translate both ways if they
+        differ and our translator is running, otherwise a plain call.
+        """
+
+        if not self.my_language or not self.other_language:
+            return
+
+        if self.my_language == self.other_language:
+            state = "same"
+        elif interpreter.worker_online():
+            state = "on"
+        else:
+            state = "offline"
+
+        if state == "on":
+            # This person's speech, translated for the other person.
+            self.stream_to = {self.other_id: self.other_language}
+        else:
+            self.stream_to = {}
+
+        if state == self.translate_state:
+            return
+
+        self.translate_state = state
         await self.send_json({
             "type": "translate_status",
-            "call_id": call_id,
-            "status": "on" if enabled else "off",
+            "call_id": self.call_id,
+            "status": state,
+            "language": self.my_language,
+            "other_language": self.other_language,
+        })
+        await self.send_json({
+            "type": "translate_stream",
+            "call_id": self.call_id,
+            "enabled": bool(self.stream_to),
         })
 
     async def forward_speech(self, pcm):
@@ -446,25 +503,6 @@ class ChatConsumer(AsyncWebsocketConsumer):
                     "pcm": pcm,
                 },
             )
-
-    async def translate_request(self, event):
-        """The other person wants to hear this person translated."""
-
-        me = self.scope["user"].id
-
-        if event["call_id"] != self.call_id or event["listener"] == me:
-            return
-
-        if event["language"]:
-            self.stream_to[event["listener"]] = event["language"]
-        else:
-            self.stream_to.pop(event["listener"], None)
-
-        await self.send_json({
-            "type": "translate_stream",
-            "call_id": self.call_id,
-            "enabled": bool(self.stream_to),
-        })
 
     async def interpreter_result(self, event):
         """
@@ -519,7 +557,7 @@ class ChatConsumer(AsyncWebsocketConsumer):
 
         if event["call_id"] == self.call_id:
             self.call_id = None
-            self.stream_to = {}
+            self.reset_translation()
 
         await self.send_json({
             "type": "call_end",

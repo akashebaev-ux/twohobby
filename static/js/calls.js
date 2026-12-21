@@ -29,9 +29,6 @@ roomId, currentUser, gettext, interpolate */
     const timerText = document.getElementById("call-timer");
     const remoteAudio = document.getElementById("remote-audio");
     const unmuteBtn = document.getElementById("call-unmute");
-    const translateBox = document.getElementById("call-translate");
-    const translateBtn = document.getElementById("translate-toggle");
-    const translateLanguage = document.getElementById("translate-language");
     const translateNote = document.getElementById("translate-note");
     const subtitles = document.getElementById("call-subtitles");
     const translationAudio = document.getElementById("translation-audio");
@@ -331,7 +328,7 @@ roomId, currentUser, gettext, interpolate */
             case "connected":
                 call.state = "connected";
                 setStatus(gettext("Connected"));
-                showTranslateControls(true);
+                announceLanguage();
                 break;
             case "disconnected":
                 setStatus(gettext("Reconnecting…"));
@@ -493,15 +490,26 @@ roomId, currentUser, gettext, interpolate */
 
     // Live translation
     //
-    // Each person picks their language and turns 🌐 Translate on to
-    // hear the other person in it. The other person's page then sends
-    // its microphone (16 kHz) to the server, which passes it to our
-    // translating computer; translated phrases come back as subtitles
-    // and speech. The original voice is turned down meanwhile.
+    // Each person's language is the one they chose on the site. When
+    // the two differ, the server turns translation on both ways: this
+    // page sends its microphone (16 kHz) to be translated for the other
+    // person, and plays the translations of what they say. Their own
+    // voice is muted, so only the translation is heard.
 
     const TRANSLATE_RATE = 16000;
     const SEND_SAMPLES = 4000; // a quarter of a second
     const SILENCE_LEVEL = 0.004;
+    // After a translation finishes playing, the microphone waits this
+    // long before sending again, so the loudspeaker's sound is never
+    // translated back (that loop is what whistles).
+    const PLAYBACK_TAIL_MS = 400;
+
+    const LANGUAGE_NAMES = {
+        en: "English",
+        ru: "Русский",
+        kk: "Қазақша",
+        sv: "Svenska",
+    };
 
     let audioCtx = null;
     let micSource = null;
@@ -512,16 +520,19 @@ roomId, currentUser, gettext, interpolate */
     let streaming = false;
     let translationQueue = [];
     let translationPlaying = false;
+    let quietUntil = 0;
 
-    if (translateLanguage) {
-        try {
-            const saved = localStorage.getItem("callLanguage");
+    function pageLanguage() {
+        return (document.documentElement.lang || "en").slice(0, 2);
+    }
 
-            if (saved) {
-                translateLanguage.value = saved;
-            }
-        } catch (error) {
-            // No storage: keep the page language.
+    function announceLanguage() {
+        if (call && call.id) {
+            send({
+                type: "call_language",
+                call_id: call.id,
+                language: pageLanguage(),
+            });
         }
     }
 
@@ -545,12 +556,6 @@ roomId, currentUser, gettext, interpolate */
         return audioCtx;
     }
 
-    function showTranslateControls(show) {
-        if (translateBox) {
-            translateBox.hidden = !show;
-        }
-    }
-
     function setTranslateNote(text) {
         if (!translateNote) {
             return;
@@ -560,65 +565,9 @@ roomId, currentUser, gettext, interpolate */
         translateNote.hidden = !text;
     }
 
-    function renderTranslateButton() {
-        if (!translateBtn) {
-            return;
-        }
-
-        translateBtn.setAttribute("aria-pressed", String(translating));
-        translateBtn.classList.toggle("is-on", translating);
-    }
-
-    // Turn the other person's own voice down while hearing them
-    // translated. iPhones ignore volume, so there it is muted.
-    function lowerOriginalVoice(lower) {
-        remoteAudio.volume = lower ? 0.2 : 1;
-
-        if (lower && remoteAudio.volume > 0.5) {
-            remoteAudio.muted = true;
-        } else if (!lower) {
-            remoteAudio.muted = false;
-        }
-    }
-
-    function requestTranslation() {
-        if (!call || !call.id) {
-            return;
-        }
-
-        send({
-            type: "translate",
-            call_id: call.id,
-            enabled: translating,
-            language: translateLanguage.value,
-        });
-    }
-
-    if (translateBtn) {
-        translateBtn.addEventListener("click", function () {
-            if (!call || !call.id) {
-                return;
-            }
-
-            primeAudio();
-            translating = !translating;
-            renderTranslateButton();
-            lowerOriginalVoice(translating);
-            setTranslateNote(translating ? gettext("Starting translation…") : "");
-            requestTranslation();
-        });
-    }
-
-    if (translateLanguage) {
-        translateLanguage.addEventListener("change", function () {
-            try {
-                localStorage.setItem("callLanguage", translateLanguage.value);
-            } catch (error) {
-                // Not remembered; still used for this call.
-            }
-
-            requestTranslation();
-        });
+    // Only the translation is heard while translating.
+    function muteOriginalVoice(mute) {
+        remoteAudio.muted = mute;
     }
 
     function addSubtitle(kind, text) {
@@ -648,6 +597,7 @@ roomId, currentUser, gettext, interpolate */
         }
 
         translationPlaying = true;
+        quietUntil = Infinity;
         translationAudio.src = "data:audio/wav;base64," + next;
 
         const playing = translationAudio.play();
@@ -656,6 +606,7 @@ roomId, currentUser, gettext, interpolate */
             playing.catch(function () {
                 // Blocked until a tap: keep it for the Tap to hear button.
                 translationPlaying = false;
+                quietUntil = 0;
                 translationQueue.unshift(next);
                 showUnmute(true);
             });
@@ -663,14 +614,14 @@ roomId, currentUser, gettext, interpolate */
     }
 
     if (translationAudio) {
-        translationAudio.addEventListener("ended", function () {
+        const finished = function () {
             translationPlaying = false;
+            quietUntil = Date.now() + PLAYBACK_TAIL_MS;
             playNextTranslation();
-        });
-        translationAudio.addEventListener("error", function () {
-            translationPlaying = false;
-            playNextTranslation();
-        });
+        };
+
+        translationAudio.addEventListener("ended", finished);
+        translationAudio.addEventListener("error", finished);
     }
 
     // Microphone to the translator: 16 kHz, 16-bit, a quarter second
@@ -706,6 +657,11 @@ roomId, currentUser, gettext, interpolate */
         });
         pcmParts = [];
         pcmLength = 0;
+
+        // Our loudspeaker is playing a translation: don't send it back.
+        if (translationPlaying || Date.now() < quietUntil) {
+            return;
+        }
 
         for (let i = 0; i < samples.length; i += 1) {
             energy += samples[i] * samples[i];
@@ -790,10 +746,9 @@ roomId, currentUser, gettext, interpolate */
             subtitles.textContent = "";
         }
 
-        renderTranslateButton();
-        lowerOriginalVoice(false);
+        quietUntil = 0;
+        muteOriginalVoice(false);
         setTranslateNote("");
-        showTranslateControls(false);
     }
 
     function handleTranslationMessage(data) {
@@ -803,16 +758,22 @@ roomId, currentUser, gettext, interpolate */
 
         switch (data.type) {
         case "translate_status":
-            if (data.status === "offline") {
-                translating = false;
-                renderTranslateButton();
-                lowerOriginalVoice(false);
-                setTranslateNote(gettext(
-                    "The translator is offline right now. Please try later."
+            translating = data.status === "on";
+            muteOriginalVoice(translating);
+
+            if (data.status === "on") {
+                setTranslateNote(interpolate(
+                    gettext("🌐 Translation: %(other)s → %(mine)s"),
+                    {
+                        other: LANGUAGE_NAMES[data.other_language]
+                            || data.other_language,
+                        mine: LANGUAGE_NAMES[data.language] || data.language,
+                    },
+                    true
                 ));
-            } else if (data.status === "on") {
+            } else if (data.status === "offline") {
                 setTranslateNote(gettext(
-                    "Translation is on. Each sentence arrives a few seconds after it is spoken."
+                    "The translator is offline right now, so you hear the original voice."
                 ));
             } else {
                 setTranslateNote("");

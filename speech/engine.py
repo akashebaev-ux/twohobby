@@ -76,11 +76,23 @@ class SpeechEngine:
             audio,
             path_or_hf_repo=self.whisper_path,
             language=language,
+            # One pass only: retrying at higher temperatures is slow.
+            temperature=0.0,
             condition_on_previous_text=False,
             verbose=None,
         )
         detected = result.get("language") or language
-        return result.get("text", "").strip(), detected
+
+        # Noise is often "heard" as a short stock phrase; drop text the
+        # model itself thinks is not speech.
+        segments = [
+            segment for segment in result.get("segments", [])
+            if segment.get("no_speech_prob", 0) < 0.6
+        ]
+        text = " ".join(
+            segment.get("text", "").strip() for segment in segments
+        ).strip()
+        return text, detected
 
     # Translation
 
@@ -112,8 +124,9 @@ class SpeechEngine:
         with torch.inference_mode():
             output = model.generate(
                 **inputs,
-                max_new_tokens=200,
-                num_beams=2,
+                max_new_tokens=160,
+                # Greedy: as good for short phrases and much faster.
+                num_beams=1,
             )
 
         return tokenizer.decode(output[0], skip_special_tokens=True).strip()
@@ -151,7 +164,9 @@ class SpeechEngine:
 
             for name in VOICES[language]:
                 found = glob.glob(
-                    os.path.join(self.models_dir, "piper", "**", f"{name}.onnx"),
+                    os.path.join(
+                        self.models_dir, "piper", "**", f"{name}.onnx"
+                    ),
                     recursive=True,
                 )
 

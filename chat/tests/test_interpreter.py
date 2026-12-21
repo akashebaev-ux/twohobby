@@ -61,40 +61,74 @@ class InterpreterTests(TransactionTestCase):
         self.assertFalse(connected)
         self.assertFalse(interpreter.worker_online())
 
+    async def announce(self, communicator, call_id, language):
+        await communicator.send_json_to({
+            "type": "call_language", "call_id": call_id,
+            "language": language,
+        })
+
+    async def status_of(self, communicator):
+        """The translate_status and translate_stream a page receives."""
+
+        status = await communicator.receive_json_from()
+        stream = await communicator.receive_json_from()
+        self.assertEqual(status["type"], "translate_status")
+        self.assertEqual(stream["type"], "translate_stream")
+        return status, stream
+
+    async def test_same_language_is_a_plain_call(self):
+        worker, _ = await self.connect_worker()
+        speaker, listener, call_id = await self.start_call()
+
+        await self.announce(speaker, call_id, "ru")
+        await self.announce(listener, call_id, "ru")
+
+        for page in (speaker, listener):
+            status, stream = await self.status_of(page)
+            self.assertEqual(status["status"], "same")
+            self.assertFalse(stream["enabled"])
+
+        await speaker.send_to(bytes_data=b"\x01\x00" * 50)
+        self.assertTrue(await worker.receive_nothing())
+
+        for communicator in (speaker, listener, worker):
+            await communicator.disconnect()
+
     async def test_translator_offline(self):
         speaker, listener, call_id = await self.start_call()
 
-        await listener.send_json_to({
-            "type": "translate", "call_id": call_id,
-            "enabled": True, "language": "ru",
-        })
-        status = await listener.receive_json_from()
-        self.assertEqual(status["status"], "offline")
-        self.assertTrue(await speaker.receive_nothing())
+        await self.announce(speaker, call_id, "en")
+        await self.announce(listener, call_id, "ru")
+
+        for page in (speaker, listener):
+            status, stream = await self.status_of(page)
+            self.assertEqual(status["status"], "offline")
+            self.assertFalse(stream["enabled"])
 
         await speaker.disconnect()
         await listener.disconnect()
 
-    async def test_phrase_is_translated_for_the_listener(self):
+    async def test_different_languages_translate_both_ways(self):
         worker, connected = await self.connect_worker()
         self.assertTrue(connected)
-        self.assertTrue(interpreter.worker_online())
 
         speaker, listener, call_id = await self.start_call()
 
-        # The listener wants to hear the speaker in Russian.
-        await listener.send_json_to({
-            "type": "translate", "call_id": call_id,
-            "enabled": True, "language": "ru",
-        })
-        self.assertEqual(
-            (await listener.receive_json_from())["status"], "on"
-        )
-        stream = await speaker.receive_json_from()
-        self.assertEqual(stream["type"], "translate_stream")
-        self.assertTrue(stream["enabled"])
+        # Each page says its language when the call connects; no button.
+        await self.announce(speaker, call_id, "en")
+        await self.announce(listener, call_id, "ru")
 
-        # The speaker's page sends microphone audio.
+        for page, mine, theirs in (
+            (speaker, "en", "ru"), (listener, "ru", "en"),
+        ):
+            status, stream = await self.status_of(page)
+            self.assertEqual(status["status"], "on")
+            self.assertEqual(status["language"], mine)
+            self.assertEqual(status["other_language"], theirs)
+            self.assertTrue(stream["enabled"])
+
+        # The speaker's microphone goes to the translator, with the
+        # speaker's own language as the hint.
         pcm = struct.pack("<4h", 1, -1, 2, -2)
         await speaker.send_to(bytes_data=pcm)
 
@@ -104,11 +138,18 @@ class InterpreterTests(TransactionTestCase):
         self.assertEqual(message[4 + size:], pcm)
         self.assertEqual(header["listener"], self.b.id)
         self.assertEqual(header["speaker"], self.a.id)
+        self.assertEqual(header["source"], "en")
         self.assertEqual(header["target"], "ru")
-        self.assertIsNone(header["source"])
         self.assertEqual(header["call_id"], call_id)
 
-        # The translator answers.
+        # And the other way round.
+        await listener.send_to(bytes_data=pcm)
+        back = await worker.receive_from()
+        (size,) = struct.unpack(">I", back[:4])
+        back_header = json.loads(back[4:4 + size])
+        self.assertEqual(back_header["source"], "ru")
+        self.assertEqual(back_header["target"], "en")
+
         await worker.send_to(text_data=json.dumps({
             "type": "result",
             **header,
@@ -128,16 +169,6 @@ class InterpreterTests(TransactionTestCase):
         self.assertEqual(echo["text"], "Hello")
         self.assertNotIn("audio", echo)
 
-        # Turning it off stops the speaker's audio.
-        await listener.send_json_to({
-            "type": "translate", "call_id": call_id,
-            "enabled": False, "language": "ru",
-        })
-        await listener.receive_json_from()
-        self.assertFalse((await speaker.receive_json_from())["enabled"])
-        await speaker.send_to(bytes_data=pcm)
-        self.assertTrue(await worker.receive_nothing())
-
         for communicator in (speaker, listener, worker):
             await communicator.disconnect()
 
@@ -147,12 +178,10 @@ class InterpreterTests(TransactionTestCase):
         worker, _ = await self.connect_worker()
         speaker, listener, call_id = await self.start_call()
 
-        await listener.send_json_to({
-            "type": "translate", "call_id": call_id,
-            "enabled": True, "language": "kk",
-        })
-        await listener.receive_json_from()
-        await speaker.receive_json_from()
+        await self.announce(speaker, call_id, "kk")
+        await self.announce(listener, call_id, "en")
+        await self.status_of(speaker)
+        await self.status_of(listener)
 
         await listener.send_json_to(
             {"type": "call_end", "call_id": call_id, "reason": "hangup"}
@@ -165,14 +194,11 @@ class InterpreterTests(TransactionTestCase):
         for communicator in (speaker, listener, worker):
             await communicator.disconnect()
 
-    async def test_cannot_translate_someone_elses_call(self):
+    async def test_cannot_join_someone_elses_call(self):
         worker, _ = await self.connect_worker()
         speaker, listener, call_id = await self.start_call()
 
-        await listener.send_json_to({
-            "type": "translate", "call_id": call_id + 1,
-            "enabled": True, "language": "ru",
-        })
+        await self.announce(listener, call_id + 1, "ru")
         self.assertTrue(await listener.receive_nothing())
         self.assertTrue(await speaker.receive_nothing())
 
