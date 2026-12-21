@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TwoHobby\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 12:53+0000\n"
+"POT-Creation-Date: 2026-12-21 14:53+0000\n"
 "PO-Revision-Date: 2026-12-21 12:00+0500\n"
 "Last-Translator: TwoHobby\n"
 "Language-Team: sv\n"
@@ -59,17 +59,23 @@ msgstr "Inga chattar än."
 msgid "Private conversation"
 msgstr "Privat konversation"
 
-msgid "✅ Unblock"
-msgstr "✅ Avblockera"
+msgid "Call"
+msgstr "Ring"
 
-msgid "🚫 Block"
-msgstr "🚫 Blockera"
+msgid "Unblock"
+msgstr "Avblockera"
+
+msgid "Block"
+msgstr "Blockera"
 
 msgid "Report"
 msgstr "Anmäl"
 
 msgid "Ready to call"
 msgstr "Redo att ringa"
+
+msgid "Tap to hear the call"
+msgstr "Tryck för att höra samtalet"
 
 msgid "Hang up"
 msgstr "Lägg på"

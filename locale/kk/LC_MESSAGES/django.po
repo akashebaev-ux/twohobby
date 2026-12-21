@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TwoHobby\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 12:53+0000\n"
+"POT-Creation-Date: 2026-12-21 14:53+0000\n"
 "PO-Revision-Date: 2026-12-21 12:00+0500\n"
 "Last-Translator: TwoHobby\n"
 "Language-Team: kk\n"
@@ -59,17 +59,23 @@ msgstr "Әзірге чат жоқ."
 msgid "Private conversation"
 msgstr "Жеке әңгіме"
 
-msgid "✅ Unblock"
-msgstr "✅ Бұғаттан шығару"
+msgid "Call"
+msgstr "Қоңырау шалу"
 
-msgid "🚫 Block"
-msgstr "🚫 Бұғаттау"
+msgid "Unblock"
+msgstr "Бұғаттан шығару"
+
+msgid "Block"
+msgstr "Бұғаттау"
 
 msgid "Report"
 msgstr "Шағым жіберу"
 
 msgid "Ready to call"
 msgstr "Қоңырауға дайын"
+
+msgid "Tap to hear the call"
+msgstr "Қоңырауды есту үшін басыңыз"
 
 msgid "Hang up"
 msgstr "Тұтқаны қою"

@@ -2,6 +2,7 @@
 
 
 import json
+import logging
 
 from asgiref.sync import sync_to_async
 from channels.generic.websocket import AsyncWebsocketConsumer
@@ -12,6 +13,9 @@ from django.utils.translation import gettext as _
 
 from . import calls
 from .models import CallLog, ChatMessage, ChatRoom
+
+# Why calls end, for diagnosing call problems in the logs.
+call_log = logging.getLogger("twohobby.calls")
 
 SIGNAL_TYPES = ("webrtc_offer", "webrtc_answer", "ice_candidate")
 
@@ -199,6 +203,11 @@ class ChatConsumer(AsyncWebsocketConsumer):
 
         if not ended:
             return
+
+        call_log.info(
+            "call %s ended by user %s: %s",
+            ended["call_id"], self.scope["user"].id, reason,
+        )
 
         event = {
             "type": "call_end",
@@ -448,6 +457,11 @@ class CallConsumer(AsyncWebsocketConsumer):
 
         if not declined:
             return
+
+        call_log.info(
+            "call %s declined from popup by user %s",
+            declined["call_id"], self.scope["user"].id,
+        )
 
         event = {
             "type": "call_end",

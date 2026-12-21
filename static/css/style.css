@@ -34,8 +34,9 @@ body {
 /* Landing page */
 .landing-page {
     min-height: 100dvh;
-    height: 100dvh;
-    overflow: hidden;
+    box-sizing: border-box;
+    padding: 24px 0;
+    overflow-x: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -47,11 +48,13 @@ body {
 .landing-content {
     width: 100%;
     max-width: 430px;
+    box-sizing: border-box;
+    padding: 0 20px;
     text-align: center;
 }
 
 .landing-title {
-    font-size: 4rem;
+    font-size: clamp(2.6rem, 15vw, 4rem);
     margin: 0 0 10px;
     color: #ff1f35;
     text-shadow:
@@ -113,7 +116,24 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     padding: 16px;
+}
+
+.top-bar > * {
+    flex: 0 0 auto;
+}
+
+/* The logo gives way on narrow phones instead of overlapping. */
+.top-bar .app-logo {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: clamp(1.35rem, 6.5vw, 2rem);
 }
 
 .filter-btn {
@@ -141,24 +161,42 @@ body {
     margin: 0;
 }
 
-.language-select {
-    appearance: none;
-    -webkit-appearance: none;
-    max-width: 112px;
-    padding: 8px 26px 8px 12px;
+/* A short code ("🌐 EN") on show; the real select sits invisibly on
+   top of it, so a tap opens the phone's own list of languages. */
+.language-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    padding: 7px 24px 7px 10px;
     border: 1px solid #e2d3e0;
     border-radius: 20px;
     background:
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23A30088'/%3E%3C/svg%3E")
-        no-repeat right 10px center,
+        no-repeat right 9px center,
         white;
     color: #A30088;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.language-select {
+    appearance: none;
+    -webkit-appearance: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    font-size: 16px;
     cursor: pointer;
 }
 
-.language-select:focus-visible {
+.language-pill:focus-within {
     outline: 2px solid #A30088;
     outline-offset: 2px;
 }
@@ -169,7 +207,7 @@ body {
     margin-top: 22px;
 }
 
-.dark-mode .language-select {
+.dark-mode .language-pill {
     background-color: #1f1f1f;
     border-color: #444;
     color: #f3d6ee;
@@ -3641,4 +3679,91 @@ a.filter-btn {
 
 .dark-mode .legal-page .legal-meta {
     color: #aaa;
+}
+
+.call-unmute-btn {
+    display: block;
+    margin: 16px auto 0;
+    border: 0;
+    border-radius: 999px;
+    padding: 14px 24px;
+    background: #2ecc71;
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    animation: call-unmute-pulse 1.2s ease-in-out infinite;
+}
+
+.call-unmute-btn[hidden] {
+    display: none;
+}
+
+@keyframes call-unmute-pulse {
+    50% { transform: scale(1.06); }
+}
+
+.report-form textarea {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Chat header: the name gives way, the buttons keep their size. */
+.chat-header > * {
+    flex: 0 0 auto;
+}
+
+.chat-header .chat-header-title {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.chat-header-title h1,
+.chat-header-title p {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chat-block-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.chat-header .chat-block-btn {
+    margin-left: 0;
+}
+
+@media screen and (max-width: 480px) {
+    .chat-header {
+        gap: 10px;
+        padding: 12px 10px;
+    }
+
+    /* Icons only: the words don't fit next to the name. */
+    .chat-block-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    .chat-block-btn {
+        font-size: 1.25rem;
+    }
+}
+
+@media screen and (max-width: 360px) {
+    .language-globe {
+        display: none;
+    }
+
+    .language-pill {
+        padding-left: 9px;
+    }
 }

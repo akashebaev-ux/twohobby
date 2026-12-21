@@ -12,7 +12,7 @@
 
         <div class="chat-header">
             <a href="{% url 'chat_list' %}" class="back-btn">‹</a>
-            <div>
+            <div class="chat-header-title">
                 <h1>
                     {{ other_user.profile.display_name|default:other_user.username }}
                 </h1>
@@ -20,7 +20,8 @@
 
             </div>
 
-                <button id="open-call-ui" class="chat-call-btn">
+                <button id="open-call-ui" class="chat-call-btn" type="button"
+                    aria-label="{% translate 'Call' %}">
                     📞
                 </button>
                 <button id="theme-toggle" class="theme-toggle-btn" type="button">
@@ -30,13 +31,19 @@
 
                 {% if is_blocked %}
                     <a href="{% url 'unblock_user' other_user.id %}?room={{ room.id }}"
-                    class="chat-block-btn">
-                        {% translate "✅ Unblock" %}
+                    class="chat-block-btn"
+                    title="{% translate 'Unblock' %}"
+                    aria-label="{% translate 'Unblock' %}">
+                        <span aria-hidden="true">✅</span>
+                        <span class="chat-block-label">{% translate "Unblock" %}</span>
                     </a>
                 {% else %}
                     <a href="{% url 'block_user' other_user.id %}"
-                    class="chat-block-btn">
-                        {% translate "🚫 Block" %}
+                    class="chat-block-btn"
+                    title="{% translate 'Block' %}"
+                    aria-label="{% translate 'Block' %}">
+                        <span aria-hidden="true">🚫</span>
+                        <span class="chat-block-label">{% translate "Block" %}</span>
                     </a>
                 {% endif %}
                 <a href="{% url 'report_user' other_user.id %}?room={{ room.id }}"
@@ -65,6 +72,10 @@
             <p id="call-timer" class="call-timer" hidden></p>
 
             <audio id="remote-audio" autoplay playsinline></audio>
+
+            <button id="call-unmute" class="call-unmute-btn" type="button" hidden>
+                🔊 {% translate "Tap to hear the call" %}
+            </button>
 
             <div class="call-buttons">
                 <button

@@ -28,6 +28,7 @@ roomId, currentUser, gettext, interpolate */
     const statusText = document.getElementById("call-status");
     const timerText = document.getElementById("call-timer");
     const remoteAudio = document.getElementById("remote-audio");
+    const unmuteBtn = document.getElementById("call-unmute");
 
     if (!callPanel || !openCallBtn) {
         return;
@@ -145,22 +146,57 @@ roomId, currentUser, gettext, interpolate */
         return localStream;
     }
 
+    // Phones (iPhones above all) only play sound after a tap on this
+    // page. A call answered from the popup on another page arrives
+    // here without one, so the sound can be blocked: then a big
+    // "Tap to hear" button stays on screen until it plays.
+    function primeAudio() {
+        // Called inside a tap: lets this audio element play later.
+        const priming = remoteAudio.play();
+
+        if (priming && priming.catch) {
+            priming.catch(function () {
+                // Nothing to play yet; the tap still counts.
+            });
+        }
+    }
+
+    function showUnmute(show) {
+        if (unmuteBtn) {
+            unmuteBtn.hidden = !show;
+        }
+    }
+
     function playRemote(stream) {
         remoteAudio.srcObject = stream;
+        remoteAudio.muted = false;
         remoteAudio.volume = 1;
 
         const playing = remoteAudio.play();
 
         if (playing && playing.catch) {
-            // Some phones block sound until the page is tapped.
-            playing.catch(function () {
-                setStatus(gettext("Tap anywhere to hear the call"));
-                document.addEventListener("click", function () {
-                    remoteAudio.play();
-                    setStatus(gettext("Connected"));
-                }, { once: true });
+            playing.then(function () {
+                showUnmute(false);
+            }).catch(function () {
+                showUnmute(true);
             });
         }
+    }
+
+    if (unmuteBtn) {
+        unmuteBtn.addEventListener("click", function () {
+            const playing = remoteAudio.play();
+
+            if (playing && playing.then) {
+                playing.then(function () {
+                    showUnmute(false);
+                }).catch(function () {
+                    showUnmute(true);
+                });
+            } else {
+                showUnmute(false);
+            }
+        });
     }
 
     function createPeer() {
@@ -261,6 +297,7 @@ roomId, currentUser, gettext, interpolate */
         }
 
         remoteAudio.srcObject = null;
+        showUnmute(false);
         call = null;
         updateButtons();
         setStatus(message);
@@ -288,6 +325,7 @@ roomId, currentUser, gettext, interpolate */
             return;
         }
 
+        primeAudio();
         call = { id: null, role: "caller", state: "placing" };
         showPanel();
         updateButtons();
@@ -318,6 +356,7 @@ roomId, currentUser, gettext, interpolate */
             return;
         }
 
+        primeAudio();
         call = { id: Number(callId), role: "callee", state: "answering" };
         showPanel();
         updateButtons();

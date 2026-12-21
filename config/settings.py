@@ -333,3 +333,19 @@ LEGAL = {
 
 # Where new reports are emailed (the sending Gmail address by default).
 REPORTS_EMAIL = os.environ.get("REPORTS_EMAIL", EMAIL_HOST_USER or "")
+
+# Print call events (why each call ended) to the Heroku logs.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {
+        "console": {"class": "logging.StreamHandler"},
+    },
+    "loggers": {
+        "twohobby.calls": {
+            "handlers": ["console"],
+            "level": "INFO",
+            "propagate": False,
+        },
+    },
+}
