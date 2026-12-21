@@ -334,6 +334,10 @@ LEGAL = {
 # Where new reports are emailed (the sending Gmail address by default).
 REPORTS_EMAIL = os.environ.get("REPORTS_EMAIL", EMAIL_HOST_USER or "")
 
+# Secret shared with our own translating computer (speech/worker.py).
+# Live call translation is off while this is empty.
+INTERPRETER_TOKEN = os.environ.get("INTERPRETER_TOKEN", "")
+
 # Print call events (why each call ended) to the Heroku logs.
 LOGGING = {
     "version": 1,

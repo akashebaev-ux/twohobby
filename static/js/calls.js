@@ -29,6 +29,12 @@ roomId, currentUser, gettext, interpolate */
     const timerText = document.getElementById("call-timer");
     const remoteAudio = document.getElementById("remote-audio");
     const unmuteBtn = document.getElementById("call-unmute");
+    const translateBox = document.getElementById("call-translate");
+    const translateBtn = document.getElementById("translate-toggle");
+    const translateLanguage = document.getElementById("translate-language");
+    const translateNote = document.getElementById("translate-note");
+    const subtitles = document.getElementById("call-subtitles");
+    const translationAudio = document.getElementById("translation-audio");
 
     if (!callPanel || !openCallBtn) {
         return;
@@ -232,14 +238,22 @@ roomId, currentUser, gettext, interpolate */
     // here without one, so the sound can be blocked: then a big
     // "Tap to hear" button stays on screen until it plays.
     function primeAudio() {
-        // Called inside a tap: lets this audio element play later.
-        const priming = remoteAudio.play();
+        // Called inside a tap: lets these audio elements play later.
+        [remoteAudio, translationAudio].forEach(function (element) {
+            if (!element) {
+                return;
+            }
 
-        if (priming && priming.catch) {
-            priming.catch(function () {
-                // Nothing to play yet; the tap still counts.
-            });
-        }
+            const priming = element.play();
+
+            if (priming && priming.catch) {
+                priming.catch(function () {
+                    // Nothing to play yet; the tap still counts.
+                });
+            }
+        });
+
+        ensureAudioContext();
     }
 
     function showUnmute(show) {
@@ -266,6 +280,8 @@ roomId, currentUser, gettext, interpolate */
 
     if (unmuteBtn) {
         unmuteBtn.addEventListener("click", function () {
+            ensureAudioContext();
+            playNextTranslation();
             const playing = remoteAudio.play();
 
             if (playing && playing.then) {
@@ -315,6 +331,7 @@ roomId, currentUser, gettext, interpolate */
             case "connected":
                 call.state = "connected";
                 setStatus(gettext("Connected"));
+                showTranslateControls(true);
                 break;
             case "disconnected":
                 setStatus(gettext("Reconnecting…"));
@@ -379,6 +396,7 @@ roomId, currentUser, gettext, interpolate */
 
         remoteAudio.srcObject = null;
         showUnmute(false);
+        resetTranslation();
         call = null;
         updateButtons();
         setStatus(message);
@@ -472,6 +490,365 @@ roomId, currentUser, gettext, interpolate */
         hangUp(call && call.state === "incoming" ? "declined" : "hangup");
     });
 
+
+    // Live translation
+    //
+    // Each person picks their language and turns 🌐 Translate on to
+    // hear the other person in it. The other person's page then sends
+    // its microphone (16 kHz) to the server, which passes it to our
+    // translating computer; translated phrases come back as subtitles
+    // and speech. The original voice is turned down meanwhile.
+
+    const TRANSLATE_RATE = 16000;
+    const SEND_SAMPLES = 4000; // a quarter of a second
+    const SILENCE_LEVEL = 0.004;
+
+    let audioCtx = null;
+    let micSource = null;
+    let micProcessor = null;
+    let pcmParts = [];
+    let pcmLength = 0;
+    let translating = false;
+    let streaming = false;
+    let translationQueue = [];
+    let translationPlaying = false;
+
+    if (translateLanguage) {
+        try {
+            const saved = localStorage.getItem("callLanguage");
+
+            if (saved) {
+                translateLanguage.value = saved;
+            }
+        } catch (error) {
+            // No storage: keep the page language.
+        }
+    }
+
+    function ensureAudioContext() {
+        const Context = window.AudioContext || window.webkitAudioContext;
+
+        if (!Context) {
+            return null;
+        }
+
+        if (!audioCtx) {
+            audioCtx = new Context();
+        }
+
+        if (audioCtx.state === "suspended") {
+            audioCtx.resume().catch(function () {
+                // Resumed by the next tap instead.
+            });
+        }
+
+        return audioCtx;
+    }
+
+    function showTranslateControls(show) {
+        if (translateBox) {
+            translateBox.hidden = !show;
+        }
+    }
+
+    function setTranslateNote(text) {
+        if (!translateNote) {
+            return;
+        }
+
+        translateNote.textContent = text || "";
+        translateNote.hidden = !text;
+    }
+
+    function renderTranslateButton() {
+        if (!translateBtn) {
+            return;
+        }
+
+        translateBtn.setAttribute("aria-pressed", String(translating));
+        translateBtn.classList.toggle("is-on", translating);
+    }
+
+    // Turn the other person's own voice down while hearing them
+    // translated. iPhones ignore volume, so there it is muted.
+    function lowerOriginalVoice(lower) {
+        remoteAudio.volume = lower ? 0.2 : 1;
+
+        if (lower && remoteAudio.volume > 0.5) {
+            remoteAudio.muted = true;
+        } else if (!lower) {
+            remoteAudio.muted = false;
+        }
+    }
+
+    function requestTranslation() {
+        if (!call || !call.id) {
+            return;
+        }
+
+        send({
+            type: "translate",
+            call_id: call.id,
+            enabled: translating,
+            language: translateLanguage.value,
+        });
+    }
+
+    if (translateBtn) {
+        translateBtn.addEventListener("click", function () {
+            if (!call || !call.id) {
+                return;
+            }
+
+            primeAudio();
+            translating = !translating;
+            renderTranslateButton();
+            lowerOriginalVoice(translating);
+            setTranslateNote(translating ? gettext("Starting translation…") : "");
+            requestTranslation();
+        });
+    }
+
+    if (translateLanguage) {
+        translateLanguage.addEventListener("change", function () {
+            try {
+                localStorage.setItem("callLanguage", translateLanguage.value);
+            } catch (error) {
+                // Not remembered; still used for this call.
+            }
+
+            requestTranslation();
+        });
+    }
+
+    function addSubtitle(kind, text) {
+        if (!subtitles || !text) {
+            return;
+        }
+
+        const line = document.createElement("p");
+        line.className = "subtitle subtitle-" + kind;
+        line.textContent = text;
+        subtitles.appendChild(line);
+
+        while (subtitles.children.length > 4) {
+            subtitles.removeChild(subtitles.firstChild);
+        }
+    }
+
+    function playNextTranslation() {
+        if (!translationAudio || translationPlaying) {
+            return;
+        }
+
+        const next = translationQueue.shift();
+
+        if (!next) {
+            return;
+        }
+
+        translationPlaying = true;
+        translationAudio.src = "data:audio/wav;base64," + next;
+
+        const playing = translationAudio.play();
+
+        if (playing && playing.catch) {
+            playing.catch(function () {
+                // Blocked until a tap: keep it for the Tap to hear button.
+                translationPlaying = false;
+                translationQueue.unshift(next);
+                showUnmute(true);
+            });
+        }
+    }
+
+    if (translationAudio) {
+        translationAudio.addEventListener("ended", function () {
+            translationPlaying = false;
+            playNextTranslation();
+        });
+        translationAudio.addEventListener("error", function () {
+            translationPlaying = false;
+            playNextTranslation();
+        });
+    }
+
+    // Microphone to the translator: 16 kHz, 16-bit, a quarter second
+    // at a time; silent stretches are not sent.
+    function downsample(input, rate) {
+        const ratio = rate / TRANSLATE_RATE;
+        const length = Math.floor(input.length / ratio);
+        const output = new Float32Array(length);
+
+        for (let i = 0; i < length; i += 1) {
+            const start = Math.floor(i * ratio);
+            const end = Math.min(input.length, Math.floor((i + 1) * ratio));
+            let sum = 0;
+
+            for (let j = start; j < end; j += 1) {
+                sum += input[j];
+            }
+
+            output[i] = sum / Math.max(1, end - start);
+        }
+
+        return output;
+    }
+
+    function sendSpeech() {
+        const samples = new Float32Array(pcmLength);
+        let offset = 0;
+        let energy = 0;
+
+        pcmParts.forEach(function (part) {
+            samples.set(part, offset);
+            offset += part.length;
+        });
+        pcmParts = [];
+        pcmLength = 0;
+
+        for (let i = 0; i < samples.length; i += 1) {
+            energy += samples[i] * samples[i];
+        }
+
+        if (Math.sqrt(energy / Math.max(1, samples.length)) < SILENCE_LEVEL) {
+            return;
+        }
+
+        const pcm = new Int16Array(samples.length);
+
+        for (let i = 0; i < samples.length; i += 1) {
+            const value = Math.max(-1, Math.min(1, samples[i]));
+            pcm[i] = value < 0 ? value * 0x8000 : value * 0x7fff;
+        }
+
+        const socket = window.chatSocket;
+
+        if (socket && socket.readyState === WebSocket.OPEN) {
+            socket.send(pcm.buffer);
+        }
+    }
+
+    function startStreaming() {
+        const context = ensureAudioContext();
+
+        if (streaming || !localStream || !context) {
+            return;
+        }
+
+        micSource = context.createMediaStreamSource(localStream);
+        micProcessor = context.createScriptProcessor(4096, 1, 1);
+        micProcessor.onaudioprocess = function (event) {
+            const part = downsample(
+                event.inputBuffer.getChannelData(0),
+                context.sampleRate
+            );
+
+            pcmParts.push(part);
+            pcmLength += part.length;
+
+            if (pcmLength >= SEND_SAMPLES) {
+                sendSpeech();
+            }
+        };
+
+        micSource.connect(micProcessor);
+        // Must be connected to run; it outputs silence.
+        micProcessor.connect(context.destination);
+        streaming = true;
+    }
+
+    function stopStreaming() {
+        if (micProcessor) {
+            micProcessor.onaudioprocess = null;
+            micProcessor.disconnect();
+        }
+
+        if (micSource) {
+            micSource.disconnect();
+        }
+
+        micProcessor = null;
+        micSource = null;
+        pcmParts = [];
+        pcmLength = 0;
+        streaming = false;
+    }
+
+    function resetTranslation() {
+        stopStreaming();
+        translating = false;
+        translationQueue = [];
+        translationPlaying = false;
+
+        if (translationAudio) {
+            translationAudio.pause();
+            translationAudio.removeAttribute("src");
+        }
+
+        if (subtitles) {
+            subtitles.textContent = "";
+        }
+
+        renderTranslateButton();
+        lowerOriginalVoice(false);
+        setTranslateNote("");
+        showTranslateControls(false);
+    }
+
+    function handleTranslationMessage(data) {
+        if (!call || data.call_id !== call.id) {
+            return;
+        }
+
+        switch (data.type) {
+        case "translate_status":
+            if (data.status === "offline") {
+                translating = false;
+                renderTranslateButton();
+                lowerOriginalVoice(false);
+                setTranslateNote(gettext(
+                    "The translator is offline right now. Please try later."
+                ));
+            } else if (data.status === "on") {
+                setTranslateNote(gettext(
+                    "Translation is on. Each sentence arrives a few seconds after it is spoken."
+                ));
+            } else {
+                setTranslateNote("");
+            }
+            break;
+
+        case "translate_stream":
+            if (data.enabled) {
+                startStreaming();
+            } else {
+                stopStreaming();
+            }
+            break;
+
+        case "translation":
+            addSubtitle("them", data.translation);
+
+            if (data.audio) {
+                translationQueue.push(data.audio);
+                playNextTranslation();
+            }
+            break;
+
+        case "translation_echo":
+            addSubtitle("me", interpolate(
+                gettext("You: %(text)s"),
+                { text: data.text },
+                true
+            ));
+            break;
+
+        default:
+            break;
+        }
+    }
+
     // Messages from the chat socket
 
     async function onAccepted(data) {
@@ -536,6 +913,13 @@ roomId, currentUser, gettext, interpolate */
         const fromMe = data.username === currentUser;
 
         switch (data.type) {
+        case "translate_status":
+        case "translate_stream":
+        case "translation":
+        case "translation_echo":
+            handleTranslationMessage(data);
+            return true;
+
         case "call_ringing":
             if (call && call.role === "caller" && !call.id) {
                 call.id = data.call_id;

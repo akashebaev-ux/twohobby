@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TwoHobby\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 15:11+0000\n"
+"POT-Creation-Date: 2026-12-21 16:30+0000\n"
 "PO-Revision-Date: 2026-12-21 12:00+0500\n"
 "Last-Translator: TwoHobby\n"
 "Language-Team: sv\n"
@@ -92,6 +92,21 @@ msgstr "Ingen anslutning. Ladda om sidan."
 
 msgid "Connecting…"
 msgstr "Ansluter…"
+
+msgid "Starting translation…"
+msgstr "Startar översättning…"
+
+msgid "The translator is offline right now. Please try later."
+msgstr "Översättaren är inte tillgänglig just nu. Försök senare."
+
+msgid ""
+"Translation is on. Each sentence arrives a few seconds after it is spoken."
+msgstr ""
+"Översättningen är på. Varje mening kommer några sekunder efter att den har "
+"sagts."
+
+msgid "You: %(text)s"
+msgstr "Du: %(text)s"
 
 msgid "Tap the green button to answer"
 msgstr "Tryck på den gröna knappen för att svara"

@@ -3,6 +3,7 @@
 
 import json
 import logging
+import struct
 
 from asgiref.sync import sync_to_async
 from channels.generic.websocket import AsyncWebsocketConsumer
@@ -11,7 +12,7 @@ from django.db import transaction
 from django.utils import timezone, translation
 from django.utils.translation import gettext as _
 
-from . import calls
+from . import calls, interpreter
 from .models import CallLog, ChatMessage, ChatRoom
 
 # Why calls end, for diagnosing call problems in the logs.
@@ -51,6 +52,11 @@ class ChatConsumer(AsyncWebsocketConsumer):
         self.room_group_name = f"chat_{self.room_id}"
         # The call this browser tab placed or answered, if any.
         self.call_id = None
+        # Live translation: the language this person chose (a hint for
+        # recognising their speech), and the people who want to hear
+        # this person translated: {user id: language}.
+        self.my_language = None
+        self.stream_to = {}
 
         user = self.scope["user"]
 
@@ -84,11 +90,20 @@ class ChatConsumer(AsyncWebsocketConsumer):
                 self.channel_name
             )
 
-    async def receive(self, text_data):
+    async def receive(self, text_data=None, bytes_data=None):
         """Receive and process WebSocket messages."""
+
+        if bytes_data is not None:
+            # Microphone audio for live translation.
+            await self.forward_speech(bytes_data)
+            return
 
         data = json.loads(text_data)
         kind = data.get("type")
+
+        if kind == "translate":
+            await self.set_translation(data)
+            return
 
         if kind == "call_invite":
             await self.place_call()
@@ -212,6 +227,7 @@ class ChatConsumer(AsyncWebsocketConsumer):
 
         if call_id and call_id == self.call_id:
             self.call_id = None
+            self.stream_to = {}
 
         if not ended:
             return
@@ -357,6 +373,126 @@ class ChatConsumer(AsyncWebsocketConsumer):
         )
         return {"call_id": call.id, "other_id": other_id}
 
+    # Live translation
+
+    async def set_translation(self, data):
+        """
+        This person turns translation on (hearing the other person in
+        ``language``) or off. The other person's page is asked to start
+        or stop sending its microphone audio.
+        """
+
+        call_id = data.get("call_id")
+
+        if not self.call_id or call_id != self.call_id:
+            return
+
+        enabled = bool(data.get("enabled"))
+        language = interpreter.language_or_none(data.get("language"))
+
+        if enabled and not language:
+            return
+
+        if language:
+            self.my_language = language
+
+        if enabled and not interpreter.worker_online():
+            await self.send_json({
+                "type": "translate_status",
+                "call_id": call_id,
+                "status": "offline",
+            })
+            return
+
+        await self.channel_layer.group_send(
+            self.room_group_name,
+            {
+                "type": "translate_request",
+                "call_id": call_id,
+                "listener": self.scope["user"].id,
+                "language": language if enabled else None,
+            },
+        )
+
+        await self.send_json({
+            "type": "translate_status",
+            "call_id": call_id,
+            "status": "on" if enabled else "off",
+        })
+
+    async def forward_speech(self, pcm):
+        """Pass this person's microphone audio to the translator."""
+
+        if (
+            not self.call_id
+            or not self.stream_to
+            or not pcm
+            or len(pcm) > interpreter.MAX_CHUNK_BYTES
+            or len(pcm) % 2
+        ):
+            return
+
+        for listener, language in self.stream_to.items():
+            await self.channel_layer.group_send(
+                interpreter.WORKERS_GROUP,
+                {
+                    "type": "interpreter.audio",
+                    "room": int(self.room_id),
+                    "call_id": self.call_id,
+                    "speaker": self.scope["user"].id,
+                    "listener": listener,
+                    "source": self.my_language,
+                    "target": language,
+                    "pcm": pcm,
+                },
+            )
+
+    async def translate_request(self, event):
+        """The other person wants to hear this person translated."""
+
+        me = self.scope["user"].id
+
+        if event["call_id"] != self.call_id or event["listener"] == me:
+            return
+
+        if event["language"]:
+            self.stream_to[event["listener"]] = event["language"]
+        else:
+            self.stream_to.pop(event["listener"], None)
+
+        await self.send_json({
+            "type": "translate_stream",
+            "call_id": self.call_id,
+            "enabled": bool(self.stream_to),
+        })
+
+    async def interpreter_result(self, event):
+        """
+        A translated phrase: the listener gets the translation and its
+        sound, the speaker sees what was understood.
+        """
+
+        if event["call_id"] != self.call_id:
+            return
+
+        me = self.scope["user"].id
+        phrase = {
+            "call_id": event["call_id"],
+            "text": event["text"],
+            "translation": event["translation"],
+            "language": event["language"],
+            "target": event["target"],
+        }
+
+        if me == event["listener"]:
+            await self.send_json({
+                "type": "translation",
+                **phrase,
+                "audio": event["audio"],
+            })
+        elif me == event["speaker"]:
+            await self.send_json({"type": "translation_echo", **phrase})
+
     # Events from the room group
 
     async def chat_message(self, event):
@@ -383,6 +519,7 @@ class ChatConsumer(AsyncWebsocketConsumer):
 
         if event["call_id"] == self.call_id:
             self.call_id = None
+            self.stream_to = {}
 
         await self.send_json({
             "type": "call_end",
@@ -520,3 +657,80 @@ class CallConsumer(AsyncWebsocketConsumer):
             "type": "call_cancelled",
             "call_id": event["call_id"],
         }))
+
+
+class InterpreterConsumer(AsyncWebsocketConsumer):
+    """
+    The connection from our own translating computer (speech/worker.py).
+    It receives call audio and sends back translated phrases.
+    """
+
+    async def connect(self):
+        headers = dict(self.scope.get("headers", []))
+        token = headers.get(b"x-interpreter-token", b"").decode("latin-1")
+
+        if not interpreter.token_is_valid(token):
+            await self.close()
+            return
+
+        self.joined = True
+        await self.channel_layer.group_add(
+            interpreter.WORKERS_GROUP, self.channel_name
+        )
+        await self.accept()
+        interpreter.worker_connected()
+        call_log.info("translator connected")
+
+    async def disconnect(self, close_code):
+        if getattr(self, "joined", False):
+            await self.channel_layer.group_discard(
+                interpreter.WORKERS_GROUP, self.channel_name
+            )
+            interpreter.worker_disconnected()
+            call_log.info("translator disconnected")
+
+    async def receive(self, text_data=None, bytes_data=None):
+        interpreter.worker_alive()
+
+        if not text_data:
+            return
+
+        try:
+            data = json.loads(text_data)
+        except ValueError:
+            return
+
+        if data.get("type") != "result":
+            return
+
+        try:
+            event = {
+                "type": "interpreter.result",
+                "call_id": int(data["call_id"]),
+                "speaker": int(data["speaker"]),
+                "listener": int(data["listener"]),
+                "text": str(data.get("text", ""))[:2000],
+                "translation": str(data.get("translation", ""))[:2000],
+                "language": str(data.get("language") or "")[:5],
+                "target": str(data.get("target") or "")[:5],
+                "audio": str(data.get("audio") or "")[:4_000_000],
+            }
+            room = int(data["room"])
+        except (KeyError, TypeError, ValueError):
+            return
+
+        await self.channel_layer.group_send(f"chat_{room}", event)
+
+    async def interpreter_audio(self, event):
+        """Audio to translate: a JSON header, then the raw samples."""
+
+        header = json.dumps({
+            key: event[key]
+            for key in (
+                "room", "call_id", "speaker", "listener", "source", "target",
+            )
+        }).encode()
+
+        await self.send(
+            bytes_data=struct.pack(">I", len(header)) + header + event["pcm"]
+        )

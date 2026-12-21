@@ -35,3 +35,4 @@ speech/.venv/
 speech/models/
 speech/test-audio/
 speech/models-download.log
+speech/worker.env

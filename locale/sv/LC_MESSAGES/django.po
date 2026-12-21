@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TwoHobby\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 14:53+0000\n"
+"POT-Creation-Date: 2026-12-21 16:30+0000\n"
 "PO-Revision-Date: 2026-12-21 12:00+0500\n"
 "Last-Translator: TwoHobby\n"
 "Language-Team: sv\n"
@@ -76,6 +76,12 @@ msgstr "Redo att ringa"
 
 msgid "Tap to hear the call"
 msgstr "Tryck för att höra samtalet"
+
+msgid "Translate"
+msgstr "Översätt"
+
+msgid "My language"
+msgstr "Mitt språk"
 
 msgid "Hang up"
 msgstr "Lägg på"

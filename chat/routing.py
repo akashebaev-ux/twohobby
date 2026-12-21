@@ -14,4 +14,8 @@ websocket_urlpatterns = [
         r"ws/calls/$",
         consumers.CallConsumer.as_asgi(),
     ),
+    re_path(
+        r"ws/interpreter/$",
+        consumers.InterpreterConsumer.as_asgi(),
+    ),
 ]

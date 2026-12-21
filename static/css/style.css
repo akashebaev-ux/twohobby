@@ -3767,3 +3767,80 @@ a.filter-btn {
         padding-left: 9px;
     }
 }
+
+/* Live translation in calls */
+
+.call-translate {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 10px;
+    margin-top: 16px;
+}
+
+.call-translate[hidden],
+.translate-note[hidden] {
+    display: none;
+}
+
+.translate-toggle {
+    border: 2px solid rgba(255, 255, 255, .6);
+    border-radius: 999px;
+    padding: 9px 16px;
+    background: transparent;
+    color: #fff;
+    font-size: .95rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.translate-toggle.is-on {
+    background: #2ecc71;
+    border-color: #2ecc71;
+}
+
+.translate-language-label {
+    font-size: .8rem;
+    opacity: .8;
+}
+
+.translate-language {
+    border: 1px solid rgba(255, 255, 255, .4);
+    border-radius: 999px;
+    padding: 7px 12px;
+    background: #333;
+    color: #fff;
+    font-size: 16px;
+}
+
+.translate-note {
+    margin: 10px auto 0;
+    max-width: 320px;
+    font-size: .82rem;
+    opacity: .85;
+}
+
+.call-subtitles {
+    margin: 12px auto 0;
+    max-width: 420px;
+    text-align: left;
+}
+
+.subtitle {
+    margin: 6px 0;
+    padding: 8px 12px;
+    border-radius: 14px;
+    font-size: .95rem;
+    line-height: 1.35;
+}
+
+.subtitle-them {
+    background: rgba(255, 255, 255, .14);
+}
+
+.subtitle-me {
+    background: rgba(255, 255, 255, .06);
+    font-size: .82rem;
+    opacity: .8;
+}
