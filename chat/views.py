@@ -2,12 +2,14 @@
 
 from asgiref.sync import async_to_sync
 from channels.layers import get_channel_layer
+from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.shortcuts import get_object_or_404, redirect, render
 
 from matches.models import BlockedUser
 
+from .calls import DAILY_CALL_SECONDS
 from .models import ChatMessage, ChatRoom
 
 
@@ -88,6 +90,10 @@ def room(request, room_id):
         "messages": messages,
         "other_user": other_user,
         "is_blocked": is_blocked,
+        "call_config": {
+            "ice_servers": settings.WEBRTC_ICE_SERVERS,
+            "daily_minutes": DAILY_CALL_SECONDS // 60,
+        },
     })
 
 

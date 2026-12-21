@@ -1,7 +1,5 @@
 /* jshint esversion: 11 */
-/* global roomId, currentUser,
-handleCallAccepted, handleWebRTCOffer,
-handleWebRTCAnswer, handleIceCandidate */
+/* global roomId, currentUser */
 
 
 const protocol =
@@ -12,20 +10,15 @@ window.chatSocket = new WebSocket(
 );
 
 window.chatSocket.onopen = function() {
+    // Answered from the incoming-call popup on another page.
+    const callId = sessionStorage.getItem("acceptIncomingCall");
 
-    if (sessionStorage.getItem("acceptIncomingCall") === "true") {
-
+    if (callId) {
         sessionStorage.removeItem("acceptIncomingCall");
 
-        document.getElementById("call-panel")
-            .classList.remove("hidden");
-
-        document.getElementById("call-status").innerText =
-            "Connecting...";
-
-        window.chatSocket.send(JSON.stringify({
-            type: "call_accept"
-        }));
+        if (window.TwoHobbyCalls) {
+            window.TwoHobbyCalls.accept(callId);
+        }
     }
 };
 
@@ -33,30 +26,7 @@ window.chatSocket.onopen = function() {
 window.chatSocket.onmessage = function(e) {
     const data = JSON.parse(e.data);
 
-    if (data.type === "call_limit") {
-        alert(data.message);
-        return;
-    }
-
-    if (
-        data.type === "incoming_call" &&
-        data.username &&
-        data.username !== currentUser
-    ) {
-        document.getElementById("call-panel")
-            .classList.remove("hidden");
-
-        document.getElementById("call-status").innerText =
-            `${data.username} is calling...`;
-
-        return;
-    }
-
-    if (
-        data.type === "call_accept" &&
-        data.username !== currentUser
-    ) {
-        handleCallAccepted();
+    if (window.TwoHobbyCalls && window.TwoHobbyCalls.handleMessage(data)) {
         return;
     }
 
@@ -76,32 +46,6 @@ window.chatSocket.onmessage = function(e) {
 
         appendMessage(messageClass, image);
         scrollToBottom();
-        return;
-    }
-
-    if (
-        data.username === currentUser &&
-        [
-            "webrtc_offer",
-            "webrtc_answer",
-            "ice_candidate"
-        ].includes(data.type)
-    ) {
-        return;
-    }
-
-    if (data.type === "webrtc_offer") {
-        handleWebRTCOffer(data.offer);
-        return;
-    }
-
-    if (data.type === "webrtc_answer") {
-        handleWebRTCAnswer(data.answer);
-        return;
-    }
-
-    if (data.type === "ice_candidate") {
-        handleIceCandidate(data.candidate);
         return;
     }
 

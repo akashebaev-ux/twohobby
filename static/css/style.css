@@ -2270,6 +2270,18 @@ a.filter-btn {
     justify-content: center;
 }
 
+.call-timer {
+    margin: 6px 0 0;
+    font-size: .85rem;
+    opacity: .75;
+    font-variant-numeric: tabular-nums;
+}
+
+.call-timer[hidden],
+.call-buttons button[hidden] {
+    display: none;
+}
+
 .call-buttons {
     display: flex;
     justify-content: center;

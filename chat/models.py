@@ -3,6 +3,7 @@
 from cloudinary.models import CloudinaryField
 from django.contrib.auth.models import User
 from django.db import models
+from django.utils import timezone
 
 
 class ChatRoom(models.Model):
@@ -77,9 +78,38 @@ class CallLog(models.Model):
         related_name="calls_received"
     )
 
+    room = models.ForeignKey(
+        ChatRoom,
+        on_delete=models.CASCADE,
+        related_name="calls",
+        null=True,
+        blank=True,
+    )
+
+    # When the call was placed, answered and ended.
     started_at = models.DateTimeField(auto_now_add=True)
+    answered_at = models.DateTimeField(null=True, blank=True)
+    ended_at = models.DateTimeField(null=True, blank=True)
+
+    # Longest the call may last, from the daily allowance left
+    # when it was answered.
+    limit_seconds = models.PositiveIntegerField(default=0)
 
     def __str__(self):
         """Return a readable representation of the call log."""
 
         return f"{self.caller} called {self.receiver}"
+
+    @property
+    def is_active(self):
+        return self.ended_at is None
+
+    def talk_seconds(self, now=None):
+        """Seconds of conversation, never more than the limit."""
+
+        if self.answered_at is None:
+            return 0
+
+        end = self.ended_at or now or timezone.now()
+        seconds = max(0, int((end - self.answered_at).total_seconds()))
+        return min(seconds, self.limit_seconds)

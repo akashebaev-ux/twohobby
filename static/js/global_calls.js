@@ -1,9 +1,18 @@
 /* jshint esversion: 11 */
 /* global currentUser */
 
-const globalCallPanel = document.getElementById("global-call-panel");
+/**
+ * Incoming call popup, shown on every page.
+ */
+(function () {
+    "use strict";
 
-if (globalCallPanel) {
+    const globalCallPanel = document.getElementById("global-call-panel");
+
+    if (!globalCallPanel) {
+        return;
+    }
+
     const callProtocol =
         window.location.protocol === "https:" ? "wss://" : "ws://";
 
@@ -11,42 +20,76 @@ if (globalCallPanel) {
         callProtocol + window.location.host + "/ws/calls/"
     );
 
-    window.addEventListener("beforeunload", function() {
+    // The call currently ringing in the popup.
+    let ringingCallId = null;
+
+    function hidePopup() {
+        ringingCallId = null;
+        globalCallPanel.classList.add("hidden");
+    }
+
+    window.addEventListener("beforeunload", function () {
         globalCallSocket.close();
     });
 
-    globalCallSocket.onmessage = function(e) {
+    document.getElementById("global-accept-call").onclick = function () {
+        const callId = ringingCallId;
+        const roomId = globalCallPanel.dataset.roomId;
+
+        if (!callId) {
+            return;
+        }
+
+        hidePopup();
+
+        // Already in that chat: answer right here.
+        if (
+            window.TwoHobbyCalls
+            && window.TwoHobbyCalls.roomId === String(roomId)
+        ) {
+            window.TwoHobbyCalls.accept(callId);
+            return;
+        }
+
+        sessionStorage.setItem("acceptIncomingCall", String(callId));
+        window.location.href = `/chat/${roomId}/`;
+    };
+
+    document.getElementById("global-decline-call").onclick = function () {
+        if (
+            ringingCallId
+            && globalCallSocket.readyState === WebSocket.OPEN
+        ) {
+            globalCallSocket.send(JSON.stringify({
+                type: "call_decline",
+                call_id: ringingCallId,
+            }));
+        }
+
+        hidePopup();
+    };
+
+    globalCallSocket.onmessage = function (e) {
         const data = JSON.parse(e.data);
 
-        console.log("Incoming global call data:", data);
-
         if (
-            data.type === "incoming_call" &&
-            data.username !== currentUser
+            data.type === "incoming_call"
+            && data.username !== currentUser
         ) {
-            const statusText =
-                document.getElementById("global-call-status");
-
-            globalCallPanel.classList.remove("hidden");
-
-            statusText.innerText =
+            ringingCallId = data.call_id;
+            globalCallPanel.dataset.roomId = data.room_id;
+            document.getElementById("global-call-status").textContent =
                 `${data.username} is calling you...`;
+            globalCallPanel.classList.remove("hidden");
+            return;
+        }
 
-            document.getElementById("global-accept-call").onclick =
-            function() {
-                sessionStorage.setItem(
-                    "acceptIncomingCall",
-                    "true"
-                );
-
-                window.location.href =
-                    `/chat/${data.room_id}/`;
-            };
-
-            document.getElementById("global-decline-call").onclick =
-            function() {
-                globalCallPanel.classList.add("hidden");
-            };
+        // Stopped ringing: cancelled, declined, or answered elsewhere.
+        if (
+            data.type === "call_cancelled"
+            && data.call_id === ringingCallId
+        ) {
+            hidePopup();
         }
     };
-}
+}());

@@ -1,188 +1,486 @@
 /* jshint esversion: 11 */
-/* global MediaStream, RTCPeerConnection,
-RTCSessionDescription, RTCIceCandidate, navigator */
+/* global RTCPeerConnection, RTCSessionDescription, RTCIceCandidate,
+roomId, currentUser */
 
-const openCallBtn = document.getElementById("open-call-ui");
-const callPanel = document.getElementById("call-panel");
-const declineCallBtn = document.getElementById("decline-call");
-const acceptBtn = document.getElementById("accept-call");
+/**
+ * Voice calls in a chat room (WebRTC, audio only).
+ *
+ * The server keeps track of each call (ringing, answered, ended)
+ * and of each person's 5 minutes of calls per day; this script
+ * runs one call at a time per page and talks to the other phone
+ * directly once connected.
+ */
+(function () {
+    "use strict";
 
-let peerConnection;
-let localStream;
-let remoteStream;
+    const configElement = document.getElementById("call-config");
+    const config = configElement
+        ? JSON.parse(configElement.textContent)
+        : {};
+    const iceServers = config.ice_servers || [
+        { urls: "stun:stun.l.google.com:19302" },
+    ];
 
-const rtcConfig = {
-    iceServers: [
-        {
-            urls: "stun:stun.l.google.com:19302"
+    const openCallBtn = document.getElementById("open-call-ui");
+    const callPanel = document.getElementById("call-panel");
+    const hangUpBtn = document.getElementById("decline-call");
+    const acceptBtn = document.getElementById("accept-call");
+    const statusText = document.getElementById("call-status");
+    const timerText = document.getElementById("call-timer");
+    const remoteAudio = document.getElementById("remote-audio");
+
+    if (!callPanel || !openCallBtn) {
+        return;
+    }
+
+    // The one call this page is part of: {id, role, state}.
+    let call = null;
+    let peer = null;
+    let localStream = null;
+    let pendingCandidates = [];
+    let ringTimer = null;
+    let limitTimer = null;
+    let tickTimer = null;
+    let hideTimer = null;
+
+    const END_MESSAGES = {
+        hangup: "Call ended",
+        declined: "Call declined",
+        no_answer: "No answer",
+        missed: "This call is no longer available",
+        time_limit: "Today's call time is used up",
+        failed: "Couldn't connect the call. Please try again.",
+        no_microphone: "The other person's microphone is off",
+    };
+
+    function send(payload) {
+        const socket = window.chatSocket;
+
+        if (socket && socket.readyState === WebSocket.OPEN) {
+            socket.send(JSON.stringify(payload));
+            return true;
         }
-    ]
-};
 
-openCallBtn.onclick = function() {
+        return false;
+    }
 
-    callPanel.classList.remove("hidden");
+    function setStatus(text) {
+        statusText.textContent = text;
+    }
 
-    document.getElementById("call-status").innerText =
-        "Calling...";
+    function showPanel() {
+        window.clearTimeout(hideTimer);
+        callPanel.classList.remove("hidden");
+    }
 
-    window.chatSocket.send(JSON.stringify({
-        type: "call_invite"
-    }));
-};
+    function hidePanelSoon() {
+        window.clearTimeout(hideTimer);
+        hideTimer = window.setTimeout(function () {
+            if (!call) {
+                callPanel.classList.add("hidden");
+            }
+        }, 2500);
+    }
 
-function endCallAfterOneMinute() {
-    setTimeout(() => {
-        if (peerConnection) {
-            peerConnection.close();
-            peerConnection = null;
+    function updateButtons() {
+        acceptBtn.hidden = !(call && call.state === "incoming");
+        hangUpBtn.setAttribute(
+            "aria-label",
+            call && call.state === "incoming" ? "Decline" : "Hang up"
+        );
+    }
+
+    // Time left
+
+    function formatTime(seconds) {
+        const minutes = Math.floor(seconds / 60);
+        return `${minutes}:${String(seconds % 60).padStart(2, "0")}`;
+    }
+
+    function startLimit(limitSeconds) {
+        const endsAt = Date.now() + limitSeconds * 1000;
+
+        function tick() {
+            const left = Math.max(0, Math.round((endsAt - Date.now()) / 1000));
+            timerText.textContent = `${formatTime(left)} left today`;
         }
+
+        stopLimit();
+        tick();
+        timerText.hidden = false;
+        tickTimer = window.setInterval(tick, 1000);
+        limitTimer = window.setTimeout(function () {
+            hangUp("time_limit");
+        }, limitSeconds * 1000);
+    }
+
+    function stopLimit() {
+        window.clearTimeout(limitTimer);
+        window.clearInterval(tickTimer);
+        limitTimer = null;
+        tickTimer = null;
+        timerText.hidden = true;
+    }
+
+    // Microphone and connection
+
+    async function getMicrophone() {
+        if (!localStream) {
+            localStream = await navigator.mediaDevices.getUserMedia({
+                audio: {
+                    echoCancellation: true,
+                    noiseSuppression: true,
+                    autoGainControl: true,
+                },
+                video: false,
+            });
+        }
+
+        return localStream;
+    }
+
+    function playRemote(stream) {
+        remoteAudio.srcObject = stream;
+        remoteAudio.volume = 1;
+
+        const playing = remoteAudio.play();
+
+        if (playing && playing.catch) {
+            // Some phones block sound until the page is tapped.
+            playing.catch(function () {
+                setStatus("Tap anywhere to hear the call");
+                document.addEventListener("click", function () {
+                    remoteAudio.play();
+                    setStatus("Connected");
+                }, { once: true });
+            });
+        }
+    }
+
+    function createPeer() {
+        // Never more than one connection: an old one would keep
+        // sending and playing audio (doubled voice, echo).
+        closePeer();
+
+        peer = new RTCPeerConnection({ iceServers });
+        pendingCandidates = [];
+
+        localStream.getTracks().forEach(function (track) {
+            peer.addTrack(track, localStream);
+        });
+
+        peer.ontrack = function (event) {
+            playRemote(event.streams[0]);
+        };
+
+        peer.onicecandidate = function (event) {
+            if (event.candidate && call) {
+                send({
+                    type: "ice_candidate",
+                    call_id: call.id,
+                    candidate: event.candidate,
+                });
+            }
+        };
+
+        peer.onconnectionstatechange = function () {
+            if (!call) {
+                return;
+            }
+
+            switch (peer.connectionState) {
+            case "connected":
+                call.state = "connected";
+                setStatus("Connected");
+                break;
+            case "disconnected":
+                setStatus("Reconnecting…");
+                break;
+            case "failed":
+                hangUp("failed");
+                break;
+            default:
+                break;
+            }
+        };
+
+        return peer;
+    }
+
+    // Connection details can arrive before the other side's
+    // offer/answer is in place; keep them until it is.
+    async function addCandidate(candidate) {
+        if (peer && peer.remoteDescription) {
+            try {
+                await peer.addIceCandidate(new RTCIceCandidate(candidate));
+            } catch (error) {
+                console.warn("Skipped a call connection candidate", error);
+            }
+        } else {
+            pendingCandidates.push(candidate);
+        }
+    }
+
+    async function flushCandidates() {
+        const queued = pendingCandidates;
+        pendingCandidates = [];
+
+        for (const candidate of queued) {
+            await addCandidate(candidate);
+        }
+    }
+
+    function closePeer() {
+        if (peer) {
+            peer.ontrack = null;
+            peer.onicecandidate = null;
+            peer.onconnectionstatechange = null;
+            peer.close();
+            peer = null;
+        }
+    }
+
+    function cleanup(message) {
+        window.clearTimeout(ringTimer);
+        ringTimer = null;
+        stopLimit();
+        closePeer();
+        pendingCandidates = [];
 
         if (localStream) {
-            localStream.getTracks().forEach(track => {
+            localStream.getTracks().forEach(function (track) {
                 track.stop();
             });
-
             localStream = null;
         }
 
-        document.getElementById("call-status").innerText =
-            "1 minute limit reached";
-
-        callPanel.classList.add("hidden");
-    }, 60000);
-}
-
-async function startWebRTCCall() {
-    if (!localStream) {
-        localStream = await navigator.mediaDevices.getUserMedia({
-            audio: {
-                echoCancellation: true,
-                noiseSuppression: true,
-                autoGainControl: false
-            },
-            video: false
-        });
+        remoteAudio.srcObject = null;
+        call = null;
+        updateButtons();
+        setStatus(message);
+        hidePanelSoon();
     }
 
-    remoteStream = new MediaStream();
+    function hangUp(reason) {
+        if (!call) {
+            callPanel.classList.add("hidden");
+            return;
+        }
 
-    document.getElementById("remote-audio").srcObject = remoteStream;
+        if (call.id) {
+            send({ type: "call_end", call_id: call.id, reason });
+        }
 
-    peerConnection = new RTCPeerConnection(rtcConfig);
+        cleanup(END_MESSAGES[reason] || END_MESSAGES.hangup);
+    }
 
-    localStream.getTracks().forEach(function(track) {
-        peerConnection.addTrack(track, localStream);
+    // Placing a call
+
+    openCallBtn.addEventListener("click", async function () {
+        if (call) {
+            showPanel();
+            return;
+        }
+
+        call = { id: null, role: "caller", state: "placing" };
+        showPanel();
+        updateButtons();
+        setStatus("Calling…");
+
+        try {
+            // Ask for the microphone first, while the tap counts as
+            // the user's permission on phones.
+            await getMicrophone();
+        } catch (error) {
+            cleanup("Allow microphone access to make calls.");
+            return;
+        }
+
+        if (!call) {
+            return;
+        }
+
+        if (!send({ type: "call_invite" })) {
+            cleanup("No connection. Please reload the page.");
+        }
     });
 
-    peerConnection.ontrack = function(event) {
-        const remoteAudio = document.getElementById("remote-audio");
+    // Answering (from the incoming call popup)
 
-        remoteAudio.srcObject = event.streams[0];
-        remoteAudio.volume = 0.05;
-        remoteAudio.setAttribute("controls", false);
-    };
-
-    peerConnection.onicecandidate = function(event) {
-        if (event.candidate) {
-            window.chatSocket.send(JSON.stringify({
-                type: "ice_candidate",
-                candidate: event.candidate
-            }));
+    async function accept(callId) {
+        if (call) {
+            return;
         }
-    };
-}
 
-async function handleWebRTCOffer(offer) {
-    await startWebRTCCall();
+        call = { id: Number(callId), role: "callee", state: "answering" };
+        showPanel();
+        updateButtons();
+        setStatus("Connecting…");
 
-    await peerConnection.setRemoteDescription(
-        new RTCSessionDescription(offer)
-    );
+        try {
+            await getMicrophone();
+        } catch (error) {
+            send({
+                type: "call_end",
+                call_id: call.id,
+                reason: "no_microphone",
+            });
+            cleanup("Allow microphone access to answer calls.");
+            return;
+        }
 
-    const answer = await peerConnection.createAnswer();
+        if (call && !send({ type: "call_accept", call_id: call.id })) {
+            cleanup("No connection. Please reload the page.");
+        }
+    }
 
-    await peerConnection.setLocalDescription(answer);
+    acceptBtn.addEventListener("click", function () {
+        if (call && call.state === "incoming") {
+            const id = call.id;
+            call = null;
+            accept(id);
+        }
+    });
 
-    window.chatSocket.send(JSON.stringify({
-        type: "webrtc_answer",
-        answer: answer
-    }));
-    
-    endCallAfterOneMinute();
+    hangUpBtn.addEventListener("click", function () {
+        hangUp(call && call.state === "incoming" ? "declined" : "hangup");
+    });
 
-    document.getElementById("call-status").innerText = "Call connected";
-}
+    // Messages from the chat socket
 
-async function handleWebRTCAnswer(answer) {
-    await peerConnection.setRemoteDescription(
-        new RTCSessionDescription(answer)
-    );
+    async function onAccepted(data) {
+        if (!call || data.call_id !== call.id) {
+            return;
+        }
 
-    document.getElementById("call-status").innerText = "Call connected";
-}
+        window.clearTimeout(ringTimer);
+        startLimit(data.limit_seconds);
 
-async function handleIceCandidate(candidate) {
-    if (peerConnection) {
-        await peerConnection.addIceCandidate(
-            new RTCIceCandidate(candidate)
+        if (call.role === "callee") {
+            // Our own answer went through; wait for the offer.
+            call.state = "connecting";
+            return;
+        }
+
+        call.state = "connecting";
+        setStatus("Connecting…");
+
+        createPeer();
+        const offer = await peer.createOffer();
+        await peer.setLocalDescription(offer);
+        send({ type: "webrtc_offer", call_id: call.id, offer });
+    }
+
+    async function onOffer(data) {
+        if (!call || call.role !== "callee" || data.call_id !== call.id) {
+            return;
+        }
+
+        const queued = pendingCandidates;
+        createPeer();
+        pendingCandidates = queued;
+
+        await peer.setRemoteDescription(
+            new RTCSessionDescription(data.offer)
         );
-    }
-}
+        await flushCandidates();
 
-acceptBtn.onclick = function() {
-
-    window.chatSocket.send(JSON.stringify({
-        type: "call_accept"
-    }));
-
-    callPanel.classList.remove("hidden");
-
-    document.getElementById("call-status").innerText =
-        "Connecting...";
-};
-
-declineCallBtn.onclick = function() {
-
-    document.getElementById("call-status").innerText = "Call ended";
-
-    if (peerConnection) {
-        peerConnection.close();
-        peerConnection = null;
+        const answer = await peer.createAnswer();
+        await peer.setLocalDescription(answer);
+        send({ type: "webrtc_answer", call_id: call.id, answer });
     }
 
-    if (localStream) {
-        localStream.getTracks().forEach(track => {
-            track.stop();
-        });
+    async function onAnswer(data) {
+        if (
+            !call
+            || call.role !== "caller"
+            || data.call_id !== call.id
+            || !peer
+        ) {
+            return;
+        }
 
-        localStream = null;
+        await peer.setRemoteDescription(
+            new RTCSessionDescription(data.answer)
+        );
+        await flushCandidates();
     }
 
-    callPanel.classList.add("hidden");
-};
+    function handleMessage(data) {
+        const fromMe = data.username === currentUser;
 
-async function handleCallAccepted() {
-    await startWebRTCCall();
+        switch (data.type) {
+        case "call_ringing":
+            if (call && call.role === "caller" && !call.id) {
+                call.id = data.call_id;
+                ringTimer = window.setTimeout(function () {
+                    hangUp("no_answer");
+                }, data.ring_seconds * 1000);
+            }
+            return true;
 
-    endCallAfterOneMinute();
+        case "call_limit":
+            if (call && call.role === "caller" && !call.id) {
+                cleanup(data.message);
+                // Keep the explanation on screen a bit longer.
+                window.clearTimeout(hideTimer);
+                hideTimer = window.setTimeout(function () {
+                    callPanel.classList.add("hidden");
+                }, 6000);
+            }
+            return true;
 
-    const offer = await peerConnection.createOffer();
+        case "call_accept":
+            onAccepted(data).catch(function (error) {
+                console.error(error);
+                hangUp("failed");
+            });
+            return true;
 
-    await peerConnection.setLocalDescription(offer);
+        case "call_end":
+            if (call && data.call_id === call.id) {
+                cleanup(END_MESSAGES[data.reason] || END_MESSAGES.hangup);
+            }
+            return true;
 
-    window.chatSocket.send(JSON.stringify({
-        type: "webrtc_offer",
-        offer: offer
-    }));
+        case "webrtc_offer":
+            if (!fromMe) {
+                onOffer(data).catch(function (error) {
+                    console.error(error);
+                    hangUp("failed");
+                });
+            }
+            return true;
 
-    document.getElementById("call-status").innerText =
-        "Calling...";
-}
+        case "webrtc_answer":
+            if (!fromMe) {
+                onAnswer(data).catch(function (error) {
+                    console.error(error);
+                    hangUp("failed");
+                });
+            }
+            return true;
 
+        case "ice_candidate":
+            if (!fromMe && call && data.call_id === call.id) {
+                addCandidate(data.candidate);
+            }
+            return true;
 
-window.handleCallAccepted = handleCallAccepted;
+        default:
+            return false;
+        }
+    }
 
-window.handleWebRTCOffer = handleWebRTCOffer;
-window.handleWebRTCAnswer = handleWebRTCAnswer;
-window.handleIceCandidate = handleIceCandidate;
+    window.addEventListener("pagehide", function () {
+        if (call && call.id) {
+            send({ type: "call_end", call_id: call.id, reason: "hangup" });
+        }
+    });
+
+    window.TwoHobbyCalls = {
+        roomId: String(roomId),
+        handleMessage,
+        accept,
+    };
+}());

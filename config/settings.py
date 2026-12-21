@@ -10,6 +10,7 @@ https://docs.djangoproject.com/en/6.0/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.0/ref/settings/
 """
+import json
 import os
 import sys
 from pathlib import Path
@@ -277,4 +278,17 @@ if "test" in sys.argv:
 GEOCODING_USER_AGENT = os.environ.get(
     "GEOCODING_USER_AGENT",
     "TwoHobby/1.0 (RideBody ride sharing)",
+)
+
+
+# Voice calls: servers that help two phones find each other.
+# Set WEBRTC_ICE_SERVERS to a JSON list to add a TURN relay, e.g.
+# [{"urls": "stun:stun.l.google.com:19302"},
+#  {"urls": "turn:turn.example.com:3478",
+#   "username": "...", "credential": "..."}]
+WEBRTC_ICE_SERVERS = json.loads(
+    os.environ.get(
+        "WEBRTC_ICE_SERVERS",
+        '[{"urls": "stun:stun.l.google.com:19302"}]',
+    )
 )

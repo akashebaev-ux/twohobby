@@ -52,25 +52,33 @@
                 {{ other_user.profile.display_name|default:other_user.username }}
             </h2>
 
-            <p id="call-status">
-                Ready to call 
+            <p id="call-status" aria-live="polite">
+                Ready to call
             </p>
-            <audio 
-                id="remote-audio" 
-                autoplay
-                style="display: none;"
-            ></audio>
+
+            <p id="call-timer" class="call-timer" hidden></p>
+
+            <audio id="remote-audio" autoplay playsinline></audio>
 
             <div class="call-buttons">
-                <button id="decline-call" class="decline-btn">
+                <button
+                    id="decline-call"
+                    class="decline-btn"
+                    type="button"
+                    aria-label="Hang up"
+                >
                     ☎
                 </button>
 
-                <button id="accept-call" class="accept-btn">
+                <button
+                    id="accept-call"
+                    class="accept-btn"
+                    type="button"
+                    aria-label="Answer"
+                    hidden
+                >
                     📞
                 </button>
-
-
             </div>
         </div>
 
@@ -141,6 +149,8 @@
 <script>
     const roomId = "{{ room.id }}";
 </script>
+
+{{ call_config|json_script:"call-config" }}
 
 <script src="{% static 'js/chat.js' %}"></script>
 <script src="{% static 'js/calls.js' %}"></script>
