@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TwoHobby\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 16:45+0000\n"
+"POT-Creation-Date: 2026-12-23 16:20+0000\n"
 "PO-Revision-Date: 2026-12-21 12:00+0500\n"
 "Last-Translator: TwoHobby\n"
 "Language-Team: sv\n"
@@ -18,15 +18,15 @@ msgid "There is nobody to call in this chat."
 msgstr "Det finns ingen att ringa i den här chatten."
 
 msgid ""
-"You have used your 5 minutes of calls for today. Calls are available again "
-"after midnight."
+"You have used all your calls for today. Calls are available again after "
+"midnight."
 msgstr ""
-"Du har använt dina 5 minuter samtal för i dag. Samtal blir tillgängliga igen "
+"Du har använt alla dina samtal för i dag. Samtal blir tillgängliga igen "
 "efter midnatt."
 
 #, python-format
-msgid "%(name)s has no call time left today."
-msgstr "%(name)s har ingen samtalstid kvar i dag."
+msgid "%(name)s has no calls left today."
+msgstr "%(name)s har inga samtal kvar i dag."
 
 #, python-format
 msgid "%(name)s is on another call."
@@ -395,12 +395,6 @@ msgstr "I närheten"
 msgid "%(distance)s km away"
 msgstr "%(distance)s km bort"
 
-#, python-format
-msgid "%(drivers)s driver"
-msgid_plural "%(drivers)s drivers"
-msgstr[0] "%(drivers)s förare"
-msgstr[1] "%(drivers)s förare"
-
 msgid "Your account has been permanently deleted."
 msgstr "Ditt konto har raderats permanent."
 
@@ -613,6 +607,12 @@ msgstr "Hitta förare"
 
 msgid "Available drivers"
 msgstr "Tillgängliga förare"
+
+#, python-format
+msgid "%(drivers)s driver"
+msgid_plural "%(drivers)s drivers"
+msgstr[0] "%(drivers)s förare"
+msgstr[1] "%(drivers)s förare"
 
 msgid "Find your route"
 msgstr "Hitta din rutt"

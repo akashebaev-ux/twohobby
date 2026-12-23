@@ -200,6 +200,21 @@ class ChatConsumer(AsyncWebsocketConsumer):
     async def answer_call(self, call_id):
         result = await self.mark_answered(call_id)
 
+        if result.get("error") == "no_calls_left":
+            # The caller is still ringing: end it on both sides.
+            event = {
+                "type": "call_end",
+                "username": self.scope["user"].username,
+                "call_id": result["call_id"],
+                "reason": "no_calls_left",
+            }
+            await self.channel_layer.group_send(self.room_group_name, event)
+            await self.channel_layer.group_send(
+                f"user_{self.scope['user'].id}",
+                {**event, "type": "call_cancelled"},
+            )
+            return
+
         if "error" in result:
             await self.send_json({
                 "type": "call_end",
@@ -274,18 +289,18 @@ class ChatConsumer(AsyncWebsocketConsumer):
         calls.end_stale_calls(user, now)
         calls.end_stale_calls(receiver, now)
 
-        if calls.remaining_seconds(user, now) <= 0:
+        if calls.calls_left(user, now) <= 0:
             return {
                 "error": _(
-                    "You have used your 5 minutes of calls for today. "
+                    "You have used all your calls for today. "
                     "Calls are available again after midnight."
                 )
             }
 
-        if calls.remaining_seconds(receiver, now) <= 0:
+        if calls.calls_left(receiver, now) <= 0:
             return {
                 "error": _(
-                    "%(name)s has no call time left today."
+                    "%(name)s has no calls left today."
                 ) % {"name": receiver.username}
             }
 
@@ -339,14 +354,16 @@ class ChatConsumer(AsyncWebsocketConsumer):
             ):
                 return {"error": "missed"}
 
-            limit = min(
-                calls.remaining_seconds(call.caller, now),
-                calls.remaining_seconds(user, now),
-            )
-
-            if limit <= 0:
+            # Checked again: either person may have used their last
+            # call while this one was ringing.
+            if (
+                calls.calls_left(call.caller, now) <= 0
+                or calls.calls_left(user, now) <= 0
+            ):
                 calls.end_call(call, now)
-                return {"error": "time_limit"}
+                return {"error": "no_calls_left", "call_id": call.id}
+
+            limit = calls.CALL_SECONDS
 
             call.answered_at = now
             call.limit_seconds = limit

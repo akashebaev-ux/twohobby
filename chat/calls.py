@@ -8,9 +8,11 @@ from django.utils import timezone
 
 from .models import CallLog
 
-# Each person can talk on calls for this long per day, counting
-# calls they make and calls they answer.
-DAILY_CALL_SECONDS = 5 * 60
+# Each person can have this many calls per day, counting calls they
+# make and calls they answer (a call counts once it is answered)...
+DAILY_CALLS = 2
+# ...and each call lasts at most this long.
+CALL_SECONDS = 3 * 60
 
 # The day starts at midnight Almaty time.
 CALL_DAY_ZONE = ZoneInfo("Asia/Almaty")
@@ -24,17 +26,17 @@ def day_start(now=None):
     return datetime.combine(local.date(), time.min, tzinfo=CALL_DAY_ZONE)
 
 
-def used_seconds(user, now=None):
-    now = now or timezone.now()
-    calls = CallLog.objects.filter(
+def calls_today(user, now=None):
+    """Answered calls the user made or took today."""
+
+    return CallLog.objects.filter(
         Q(caller=user) | Q(receiver=user),
         answered_at__gte=day_start(now),
-    )
-    return sum(call.talk_seconds(now) for call in calls)
+    ).count()
 
 
-def remaining_seconds(user, now=None):
-    return max(0, DAILY_CALL_SECONDS - used_seconds(user, now))
+def calls_left(user, now=None):
+    return max(0, DAILY_CALLS - calls_today(user, now))
 
 
 def end_call(call, now=None):

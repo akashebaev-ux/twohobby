@@ -40,7 +40,7 @@
     <li>Nearby and Encounters, which show people close to you, and likes;</li>
     <li>a community feed with posts and comments;</li>
     <li>private chat with text and photos;</li>
-    <li>voice calls, currently up to {{ daily_call_minutes }} minutes per day;</li>
+    <li>voice calls, currently {{ daily_calls }} calls per day of up to {{ call_minutes }} minutes each;</li>
     <li>RideBody, where people offer and request shared rides around Almaty;</li>
     <li>the interface in English, Russian, Kazakh and Swedish.</li>
 </ul>
@@ -131,7 +131,7 @@
 <ul>
     <li>Private messages are visible only to the people in the conversation. We may access them only where needed to deliver the service, investigate a report about that conversation, protect users or comply with the law.</li>
     <li>Calls are voice only. Where possible, the audio goes directly between the two devices (WebRTC). To make the connection, both devices exchange network addresses, including through a connection-helper (STUN) server run by Google.</li>
-    <li><strong>TwoHobby does not record calls.</strong> We store only who called whom, when, and for how long, so we can apply the daily limit of {{ daily_call_minutes }} minutes.</li>
+    <li><strong>TwoHobby does not record calls.</strong> We store only who called whom, when, and for how long, so we can apply the daily call limit.</li>
     <li>Your browser or app will ask for permission to use the microphone. You can refuse, but calls will not work without it.</li>
     <li>Do not send passwords, bank card details or identity documents in chat.</li>
     <li><strong>Live translation:</strong> when the two people in a call have chosen different languages on TwoHobby, each person's speech is sent through our server to a computer we run ourselves (not a third-party AI service), turned into text, translated into the other person's language and read out to them, with subtitles, instead of the original voice. Each person sees subtitles of what was understood from them. This audio and text are not stored. Automatic translation can be wrong. Do not rely on it for legal, medical, financial or emergency matters.</li>

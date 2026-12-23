@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TwoHobby\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 16:45+0000\n"
+"POT-Creation-Date: 2026-12-23 16:20+0000\n"
 "PO-Revision-Date: 2026-12-21 12:00+0500\n"
 "Last-Translator: TwoHobby\n"
 "Language-Team: ru\n"
@@ -20,15 +20,15 @@ msgid "There is nobody to call in this chat."
 msgstr "В этом чате некому позвонить."
 
 msgid ""
-"You have used your 5 minutes of calls for today. Calls are available again "
-"after midnight."
+"You have used all your calls for today. Calls are available again after "
+"midnight."
 msgstr ""
-"Вы использовали свои 5 минут звонков на сегодня. Звонки снова будут доступны "
-"после полуночи."
+"Вы использовали все звонки на сегодня. Звонки снова будут доступны после "
+"полуночи."
 
 #, python-format
-msgid "%(name)s has no call time left today."
-msgstr "У %(name)s на сегодня не осталось времени для звонков."
+msgid "%(name)s has no calls left today."
+msgstr "У %(name)s на сегодня не осталось звонков."
 
 #, python-format
 msgid "%(name)s is on another call."
@@ -398,14 +398,6 @@ msgstr "Рядом"
 msgid "%(distance)s km away"
 msgstr "%(distance)s км от вас"
 
-#, python-format
-msgid "%(drivers)s driver"
-msgid_plural "%(drivers)s drivers"
-msgstr[0] "%(drivers)s водитель"
-msgstr[1] "%(drivers)s водителя"
-msgstr[2] "%(drivers)s водителей"
-msgstr[3] "%(drivers)s водителя"
-
 msgid "Your account has been permanently deleted."
 msgstr "Ваш аккаунт удалён навсегда."
 
@@ -618,6 +610,14 @@ msgstr "Найти водителей"
 
 msgid "Available drivers"
 msgstr "Доступные водители"
+
+#, python-format
+msgid "%(drivers)s driver"
+msgid_plural "%(drivers)s drivers"
+msgstr[0] "%(drivers)s водитель"
+msgstr[1] "%(drivers)s водителя"
+msgstr[2] "%(drivers)s водителей"
+msgstr[3] "%(drivers)s водителя"
 
 msgid "Find your route"
 msgstr "Найдите свой маршрут"

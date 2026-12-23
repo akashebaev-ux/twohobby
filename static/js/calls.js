@@ -6,7 +6,8 @@ roomId, currentUser, gettext, interpolate */
  * Voice calls in a chat room (WebRTC, audio only).
  *
  * The server keeps track of each call (ringing, answered, ended)
- * and of each person's 5 minutes of calls per day; this script
+ * and of each person's calls per day (2 calls of up to 3 minutes,
+ * see chat/calls.py); this script
  * runs one call at a time per page and talks to the other phone
  * directly once connected.
  */
@@ -52,7 +53,8 @@ roomId, currentUser, gettext, interpolate */
         declined: gettext("Call declined"),
         no_answer: gettext("No answer"),
         missed: gettext("This call is no longer available"),
-        time_limit: gettext("Today's call time is used up"),
+        time_limit: gettext("Call time is up"),
+        no_calls_left: gettext("One of you has no calls left today."),
         failed: gettext("Couldn't connect the call. Please try again."),
         no_microphone: gettext("The other person's microphone is off"),
     };

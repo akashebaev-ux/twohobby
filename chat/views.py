@@ -9,7 +9,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 
 from matches.models import BlockedUser
 
-from .calls import DAILY_CALL_SECONDS
+from .calls import CALL_SECONDS, DAILY_CALLS
 from .models import ChatMessage, ChatRoom
 
 
@@ -92,7 +92,8 @@ def room(request, room_id):
         "is_blocked": is_blocked,
         "call_config": {
             "ice_servers": settings.WEBRTC_ICE_SERVERS,
-            "daily_minutes": DAILY_CALL_SECONDS // 60,
+            "daily_calls": DAILY_CALLS,
+            "call_minutes": CALL_SECONDS // 60,
         },
     })
 

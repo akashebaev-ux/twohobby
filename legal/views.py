@@ -7,7 +7,7 @@ from django.shortcuts import redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import get_language
 
-from chat.calls import DAILY_CALL_SECONDS
+from chat.calls import CALL_SECONDS, DAILY_CALLS
 
 from .forms import AcceptTermsForm
 
@@ -44,7 +44,8 @@ def legal_page(request):
         "legal_version": settings.LEGAL_VERSION,
         "text_template": f"legal/text_{language}.html",
         "is_draft": not settings.LEGAL_PUBLISHED,
-        "daily_call_minutes": DAILY_CALL_SECONDS // 60,
+        "daily_calls": DAILY_CALLS,
+        "call_minutes": CALL_SECONDS // 60,
     })
 
 

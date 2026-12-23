@@ -94,14 +94,16 @@ class CallMessageLanguageTests(TransactionTestCase):
         other = User.objects.create_user("other", password="x")
         room = ChatRoom.objects.create()
         room.users.add(caller, other)
-        now = timezone.now()
-        CallLog.objects.create(
-            caller=caller,
-            receiver=other,
-            answered_at=now - timedelta(minutes=5),
-            ended_at=now,
-            limit_seconds=300,
-        )
+        now = timezone.localtime().replace(hour=12, minute=0)
+
+        for _ in range(2):
+            CallLog.objects.create(
+                caller=caller,
+                receiver=other,
+                answered_at=now - timedelta(minutes=3),
+                ended_at=now,
+                limit_seconds=180,
+            )
 
         async def run():
             communicator = WebsocketCommunicator(
@@ -123,4 +125,4 @@ class CallMessageLanguageTests(TransactionTestCase):
         response = async_to_sync(run)()
 
         self.assertEqual(response["type"], "call_limit")
-        self.assertIn("5 минут", response["message"])
+        self.assertIn("все звонки", response["message"])

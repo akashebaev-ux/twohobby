@@ -41,7 +41,7 @@
     <li>I närheten och Möten, som visar personer nära dig, och gillningar;</li>
     <li>ett gemenskapsflöde med inlägg och kommentarer;</li>
     <li>privat chatt med text och foton;</li>
-    <li>röstsamtal, för närvarande upp till {{ daily_call_minutes }} minuter per dag;</li>
+    <li>röstsamtal, för närvarande {{ daily_calls }} samtal per dag på upp till {{ call_minutes }} minuter vardera;</li>
     <li>RideBody, där personer erbjuder och söker samåkning i Almaty;</li>
     <li>gränssnittet på engelska, ryska, kazakiska och svenska.</li>
 </ul>
@@ -137,7 +137,7 @@
 <ul>
     <li>Privata meddelanden syns bara för dem som deltar i konversationen. Vi tar del av dem bara när det behövs för att leverera tjänsten, utreda en anmälan om just den konversationen, skydda användare eller följa lagen.</li>
     <li>Samtal är bara röst. När det går skickas ljudet direkt mellan de två enheterna (WebRTC). För att koppla upp samtalet utbyter enheterna nätverksadresser, bland annat via en uppkopplingsserver (STUN) som drivs av Google.</li>
-    <li><strong>TwoHobby spelar inte in samtal.</strong> Vi sparar bara vem som ringde vem, när och hur länge, så att vi kan tillämpa gränsen på {{ daily_call_minutes }} minuter per dag.</li>
+    <li><strong>TwoHobby spelar inte in samtal.</strong> Vi sparar bara vem som ringde vem, när och hur länge, så att vi kan tillämpa den dagliga samtalsgränsen.</li>
     <li>Din webbläsare eller app ber om tillgång till mikrofonen. Du kan säga nej, men då fungerar inte samtal.</li>
     <li>Skicka inte lösenord, kortuppgifter eller id-handlingar i chatten.</li>
     <li><strong>Direktöversättning:</strong> när de två i ett samtal har valt olika språk på TwoHobby skickas vars och ens tal via vår server till en dator som vi själva driver (inte en AI-tjänst från tredje part), görs om till text, översätts till den andra personens språk och läses upp för hen, med undertexter, i stället för den ursprungliga rösten. Var och en ser undertexter av hur det de sa uppfattades. Ljudet och texten sparas inte. Automatisk översättning kan bli fel. Lita inte på den i juridiska, medicinska, ekonomiska eller akuta frågor.</li>

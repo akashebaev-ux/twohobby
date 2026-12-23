@@ -12,9 +12,10 @@ from config.asgi import application
 
 
 def answered_call(
-    caller, receiver, seconds, limit=300, ended=True, now=None
+    caller, receiver, seconds, limit=180, ended=True, now=None
 ):
-    now = now or timezone.now()
+    # Midday by default, so the call is today whenever the test runs.
+    now = now or timezone.localtime().replace(hour=12, minute=0)
     answered = now - timedelta(seconds=seconds)
     return CallLog.objects.create(
         caller=caller,
@@ -29,30 +30,30 @@ class CallAllowanceTests(TestCase):
     def setUp(self):
         self.a = User.objects.create_user("a", password="x")
         self.b = User.objects.create_user("b", password="x")
+        self.c = User.objects.create_user("c", password="x")
 
-    def test_full_allowance_with_no_calls(self):
-        self.assertEqual(calls.remaining_seconds(self.a), 300)
+    def test_two_calls_a_day(self):
+        self.assertEqual(calls.DAILY_CALLS, 2)
+        self.assertEqual(calls.CALL_SECONDS, 180)
+        self.assertEqual(calls.calls_left(self.a), 2)
 
     def test_calls_made_and_answered_both_count(self):
         answered_call(self.a, self.b, 60)
-        answered_call(self.b, self.a, 90)
+        answered_call(self.c, self.a, 90)
 
-        self.assertEqual(calls.remaining_seconds(self.a), 150)
-        self.assertEqual(calls.remaining_seconds(self.b), 150)
+        self.assertEqual(calls.calls_left(self.a), 0)
+        self.assertEqual(calls.calls_left(self.b), 1)
+        self.assertEqual(calls.calls_left(self.c), 1)
 
-    def test_call_never_counts_beyond_its_limit(self):
-        # Midday, so the call started today whenever the test runs.
-        noon = timezone.localtime().replace(hour=12, minute=0)
-        answered_call(
-            self.a, self.b, 1000, limit=120, ended=False, now=noon
-        )
+    def test_a_short_call_still_counts(self):
+        answered_call(self.a, self.b, 5)
 
-        self.assertEqual(calls.used_seconds(self.a, now=noon), 120)
+        self.assertEqual(calls.calls_left(self.a), 1)
 
     def test_unanswered_calls_are_free(self):
         CallLog.objects.create(caller=self.a, receiver=self.b)
 
-        self.assertEqual(calls.remaining_seconds(self.a), 300)
+        self.assertEqual(calls.calls_left(self.a), 2)
 
     def test_yesterdays_calls_do_not_count(self):
         call = answered_call(self.a, self.b, 200)
@@ -61,7 +62,7 @@ class CallAllowanceTests(TestCase):
             ended_at=calls.day_start() - timedelta(hours=1),
         )
 
-        self.assertEqual(calls.remaining_seconds(self.a), 300)
+        self.assertEqual(calls.calls_left(self.a), 2)
 
 
 class CallFlowTests(TransactionTestCase):
@@ -101,7 +102,7 @@ class CallFlowTests(TransactionTestCase):
 
         accepted = await caller.receive_json_from()
         self.assertEqual(accepted["type"], "call_accept")
-        self.assertEqual(accepted["limit_seconds"], 300)
+        self.assertEqual(accepted["limit_seconds"], 180)
         await answerer.receive_json_from()
 
         await caller.send_json_to(
@@ -128,30 +129,60 @@ class CallFlowTests(TransactionTestCase):
             await communicator.disconnect()
 
     async def test_no_call_once_allowance_is_used(self):
-        await database_sync_to_async(answered_call)(self.a, self.b, 300)
+        for _ in range(2):
+            await database_sync_to_async(answered_call)(self.a, self.b, 60)
 
         caller = await self.connect(f"/ws/chat/{self.room.id}/", self.a)
         await caller.send_json_to({"type": "call_invite"})
         response = await caller.receive_json_from()
 
         self.assertEqual(response["type"], "call_limit")
-        self.assertIn("5 minutes", response["message"])
+        self.assertIn("all your calls", response["message"])
         await caller.disconnect()
 
-    async def test_limit_is_the_smaller_allowance(self):
-        await database_sync_to_async(answered_call)(self.b, self.b, 200)
+    async def test_cannot_call_someone_without_calls_left(self):
+        other = await database_sync_to_async(User.objects.create_user)(
+            "other", password="x"
+        )
 
+        for _ in range(2):
+            await database_sync_to_async(answered_call)(other, self.b, 60)
+
+        caller = await self.connect(f"/ws/chat/{self.room.id}/", self.a)
+        await caller.send_json_to({"type": "call_invite"})
+        response = await caller.receive_json_from()
+
+        self.assertEqual(response["type"], "call_limit")
+        self.assertIn("answerer has no calls left", response["message"])
+        await caller.disconnect()
+
+    async def test_last_call_used_while_ringing(self):
         caller = await self.connect(f"/ws/chat/{self.room.id}/", self.a)
         answerer = await self.connect(f"/ws/chat/{self.room.id}/", self.b)
 
         await caller.send_json_to({"type": "call_invite"})
         call_id = (await caller.receive_json_from())["call_id"]
+
+        other = await database_sync_to_async(User.objects.create_user)(
+            "other", password="x"
+        )
+
+        for _ in range(2):
+            await database_sync_to_async(answered_call)(other, self.b, 60)
+
         await answerer.send_json_to(
             {"type": "call_accept", "call_id": call_id}
         )
 
-        accepted = await caller.receive_json_from()
-        self.assertEqual(accepted["limit_seconds"], 100)
+        # Both sides hear that the call is over; the caller stops ringing.
+        for page in (caller, answerer):
+            ended = await page.receive_json_from()
+            self.assertEqual(ended["type"], "call_end")
+            self.assertEqual(ended["reason"], "no_calls_left")
+
+        call = await database_sync_to_async(CallLog.objects.get)(pk=call_id)
+        self.assertIsNone(call.answered_at)
+        self.assertIsNotNone(call.ended_at)
 
         for communicator in (caller, answerer):
             await communicator.disconnect()
